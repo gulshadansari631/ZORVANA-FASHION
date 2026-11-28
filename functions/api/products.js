@@ -60,7 +60,8 @@ export async function onRequest({ request, env }) {
         images: parseJSON(p.images, p.image ? [p.image] : []),
         highlights: parseJSON(p.highlights, {}),
         additional_details: parseJSON(p.additional_details, {}),
-        sizes: parseJSON(p.sizes, [])
+        sizes: parseJSON(p.sizes, []),
+season: p.season || "All Season"
       }));
 
       return Response.json(products);
