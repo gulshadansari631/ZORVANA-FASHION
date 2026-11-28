@@ -38,7 +38,8 @@ export async function onRequest({ request, env }) {
       ["images", "TEXT DEFAULT '[]'"],
       ["highlights", "TEXT DEFAULT '{}'"],
       ["additional_details", "TEXT DEFAULT '{}'"],
-      ["sizes", "TEXT DEFAULT '[]'"]
+     ["sizes", "TEXT DEFAULT '[]'"],
+["season", "TEXT DEFAULT 'All Season'"]
     ];
 
     for (const [name, type] of migrations) {
