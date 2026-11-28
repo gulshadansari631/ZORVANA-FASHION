@@ -107,10 +107,10 @@ export async function onRequest({ request, env }) {
         ? [...new Set(p.sizes.map(String).filter(size => allowedSizes.includes(size)))]
         : [];
 
-      const values = [
+        const values = [
         String(p.name).trim(),
         String(p.category),
-                String(p.product_type || ""),
+        String(p.product_type || ""),
         String(p.variant_group_id || ""),
         mainImage,
         JSON.stringify(images.length ? images : (mainImage ? [mainImage] : [])),
@@ -121,8 +121,9 @@ export async function onRequest({ request, env }) {
         Math.max(0, Number(p.stock) || 0),
         JSON.stringify(p.highlights || {}),
         JSON.stringify(p.additional_details || {}),
-        JSON.stringify(sizes)
-      ];
+        JSON.stringify(sizes),
+        ["Summer", "Winter", "All Season"].includes(p.season) ? p.season : "All Season"
+      ];    
 
       if (request.method === "POST") {
         const result = await env.DB.prepare(`
