@@ -911,6 +911,7 @@ function editProduct(id){
  document.getElementById("productName").value=p.name||"";
  document.getElementById("productCategory").value=p.category||"";
  document.getElementById("productType").value=p.product_type||"";
+   document.getElementById("productSeason").value=p.season||"All Season";
    document.getElementById("variantGroupId").value=p.variant_group_id||"";
  document.getElementById("productPrice").value=p.selling_price??"";
  document.getElementById("productMRP").value=p.mrp??"";
@@ -1372,6 +1373,7 @@ async function saveProduct(){
        variant_group_id:document.getElementById("variantGroupId").value.trim(),
    category,
    sizes:Array.from(document.querySelectorAll('input[name="productSize"]:checked')).map(box=>box.value),
+       season:document.getElementById("productSeason").value,
    images,
    image:images[0],
    selling_price:price,
