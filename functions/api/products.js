@@ -19,6 +19,7 @@ export async function onRequest({ request, env }) {
         description TEXT,
         stock INTEGER DEFAULT 0,
         highlights TEXT DEFAULT '{}',
+        season TEXT DEFAULT 'All Season',
         additional_details TEXT DEFAULT '{}',
         sizes TEXT DEFAULT '[]',
         created_at TEXT DEFAULT CURRENT_TIMESTAMP
