@@ -61,6 +61,7 @@ export async function onRequest({ request, env }) {
         highlights: parseJSON(p.highlights, {}),
         additional_details: parseJSON(p.additional_details, {}),
         sizes: parseJSON(p.sizes, []),
+                season: p.season || "All Season"
 season: p.season || "All Season"
       }));
 
