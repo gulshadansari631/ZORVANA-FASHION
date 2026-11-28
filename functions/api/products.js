@@ -147,7 +147,7 @@ export async function onRequest({ request, env }) {
         UPDATE products SET
                 name=?, category=?, product_type=?, variant_group_id=?, image=?, images=?,
         selling_price=?, mrp=?, discount=?, description=?, stock=?,
-        highlights=?, additional_details=?, sizes=?
+                highlights=?, additional_details=?, sizes=?, season=?
         WHERE id=?
       `).bind(...values, Number(p.id)).run();
 
