@@ -637,28 +637,27 @@ function filterCategory(c,btn){
  if(btn)btn.classList.add('active');
  $('sectionTitle').textContent=c==='All'?'Latest Products':c+' Collection';
  const items=c==='All'?allProducts:allProducts.filter(p=>categoryIs(p,c));
- function filterSeason(season, btn){
-  document.querySelectorAll('#seasonNav button').forEach(b=>b.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-
-  const items = season === 'All'
-    ? allProducts
-    : allProducts.filter(p =>
-        p.season === season || !p.season || p.season === 'All Season'
-      );
-
-  $('sectionTitle').textContent =
-    season === 'All' ? 'All Products' : season + ' Collection';
-
-  renderGrid('productGrid',items,'Is season mein abhi products nahi hain.');
-  document.querySelectorAll('.home-section').forEach(s=>s.style.display='none');
-  $('shop').scrollIntoView({behavior:'smooth'});
-}
  renderGrid('productGrid',items,'Is category mein abhi products nahi hain.');
  document.querySelectorAll('.home-section').forEach(s=>s.style.display='none');
  $('shop').scrollIntoView({behavior:'smooth'});
  setNav('categories');
 }
+
+function filterSeason(season,btn){
+ document.querySelectorAll('#seasonNav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+
+ const items=season==='All'
+  ? allProducts
+  : allProducts.filter(p=>p.season===season || !p.season || p.season==='All Season');
+
+ $('sectionTitle').textContent=season==='All'?'All Products':season+' Collection';
+ renderGrid('productGrid',items,'Is season mein abhi products nahi hain.');
+ document.querySelectorAll('.home-section').forEach(s=>s.style.display='none');
+ $('shop').scrollIntoView({behavior:'smooth'});
+ setNav('categories');
+}
+
 function selectCategory(c){
  const b=[...document.querySelectorAll('#categoryNav button')].find(x=>x.textContent.trim().toLowerCase()===c.toLowerCase());
  filterCategory(c,b);
