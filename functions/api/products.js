@@ -33,6 +33,7 @@ export async function onRequest({ request, env }) {
 
     const migrations = [
       ["product_type", "TEXT DEFAULT ''"],
+      ["season", "TEXT DEFAULT 'All Season'"],
             ["variant_group_id", "TEXT DEFAULT ''"],
       ["images", "TEXT DEFAULT '[]'"],
       ["highlights", "TEXT DEFAULT '{}'"],
