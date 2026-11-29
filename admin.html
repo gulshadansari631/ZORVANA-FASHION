@@ -739,9 +739,6 @@ document.getElementById("productDiscount").value=p.discount||"";
 document.getElementById("productStock").value=p.stock??"";
 document.getElementById("productDescription").value=p.description||"";
 
- 
- document.getElementById("productDescription").value=p.description||"";
-
  const savedSizes=Array.isArray(p.sizes)?p.sizes.map(String):[];
 
  document.querySelectorAll('input[name="productSize"]').forEach(box=>{
