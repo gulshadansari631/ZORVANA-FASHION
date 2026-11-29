@@ -163,7 +163,10 @@ export async function onRequest({ request, env }) {
         WHERE id=?
       `).bind(...values, Number(p.id)).run();
 
-      return Response.json({ success: true });
+            return Response.json({ success: true });
+    }
+
+  } catch (error) {
 
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
