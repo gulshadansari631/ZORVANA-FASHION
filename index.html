@@ -630,7 +630,12 @@ async function loadProducts(){
  }
 }
 function setNav(name){
- function filterCategory(c,btn){
+ document.querySelectorAll('[data-nav]').forEach(b=>{
+  b.classList.toggle('active',b.dataset.nav===name);
+ });
+}
+
+function filterCategory(c,btn){
  document.querySelectorAll('#categoryNav button').forEach(b=>b.classList.remove('active'));
  if(btn)btn.classList.add('active');
 
@@ -639,13 +644,12 @@ function setNav(name){
  const seasons=['Summer','Winter','Monsoon','Spring / Autumn','All Season'];
 
  const items = c === 'All'
-   ? allProducts
-   : seasons.includes(c)
-     ? allProducts.filter(p => String(p.season || 'All Season').toLowerCase() === c.toLowerCase())
-     : allProducts.filter(p => categoryIs(p,c));
+  ? allProducts
+  : seasons.includes(c)
+   ? allProducts.filter(p=>String(p.season||'All Season').toLowerCase()===c.toLowerCase())
+   : allProducts.filter(p=>categoryIs(p,c));
 
  renderGrid('productGrid',items,'Is category mein abhi products nahi hain.');
-
  document.querySelectorAll('.home-section').forEach(s=>s.style.display='none');
  $('shop').scrollIntoView({behavior:'smooth'});
  setNav('categories');
