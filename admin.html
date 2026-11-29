@@ -596,9 +596,18 @@ auth.onAuthStateChanged(async user => {
   }
 
   try {
-    await user.reload();
+ await user.reload();
 
-    const token = await user.getIdToken(true);
+if (!user.emailVerified) {
+  showLoginMessage(
+    "Please verify your email before accessing the admin panel.",
+    true
+  );
+  await auth.signOut();
+  return;
+}
+
+const token = await user.getIdToken(true);
 
     const response = await originalFetch("/api/adaccess", {
       method: "POST",
