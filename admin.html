@@ -691,7 +691,7 @@ async function updateUserAccess(uid, status) {
   const message = document.getElementById("userAccessMessage");
 
   try {
-    const response = await fetch("/api/admin/access", {
+    const response = await fetch("/api/adaccess", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "decision", uid, status })
