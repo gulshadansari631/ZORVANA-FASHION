@@ -644,7 +644,7 @@ function logout() {
 }
 async function checkOwnerAccessTab() {
   try {
-    const response = await fetch("/api/admin/access");
+    const response = await fetch("/api/adaccess");
 
     if (response.ok) {
       document.getElementById("userAccessTab").style.display = "inline-block";
