@@ -107,13 +107,14 @@ export async function onRequest({ request, env }) {
         : [];
 
       const values = [
+              const values = [
         String(p.name).trim(),
         String(p.category),
-                String(p.product_type || ""),
+        String(p.product_type || ""),
+        String(p.season || "All Season"),
         String(p.variant_group_id || ""),
         mainImage,
         JSON.stringify(images.length ? images : (mainImage ? [mainImage] : [])),
-        String(p.season || "All Season"),
         Number(p.selling_price),
         Number(p.mrp) || 0,
         String(p.discount || ""),
