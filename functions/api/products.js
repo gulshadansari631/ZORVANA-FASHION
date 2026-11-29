@@ -144,27 +144,27 @@ export async function onRequest({ request, env }) {
       }
 
       await env.DB.prepare(`
+              await env.DB.prepare(`
         UPDATE products SET
-                name=?, category=?, product_type=?, variant_group_id=?, image=?, images=?,
-        UPDATE products SET
-        name=?, category=?, product_type=?, season=?, variant_group_id=?, image=?, images=?,
-        selling_price=?, mrp=?, discount=?, description=?, stock=?,
-        highlights=?, additional_details=?, sizes=?
+          name=?,
+          category=?,
+          product_type=?,
+          season=?,
+          variant_group_id=?,
+          image=?,
+          images=?,
+          selling_price=?,
+          mrp=?,
+          discount=?,
+          description=?,
+          stock=?,
+          highlights=?,
+          additional_details=?,
+          sizes=?
         WHERE id=?
-      return Response.json({ success: true });
-    }
-
-    if (request.method === "DELETE") {
-      const p = await request.json();
-
-      await env.DB.prepare(
-        "DELETE FROM products WHERE id=?"
-      ).bind(Number(p.id)).run();
+      `).bind(...values, Number(p.id)).run();
 
       return Response.json({ success: true });
-    }
-
-    return new Response("Method not allowed", { status: 405 });
 
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
