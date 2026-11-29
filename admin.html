@@ -727,11 +727,18 @@ function editProduct(id){
  showAdminTab("products");
  existingProductImages=p.images|| (p.image?[p.image]:[]);
 
- document.getElementById("productName").value=p.name||"";
- document.getElementById("productCategory").value=p.category||"";
- document.getElementById("productType").value=p.product_type||"";
-   document.getElementById("variantGroupId").value=p.variant_group_id||"";
- document.getElementById("productPrice").value=p.selling_price??"";
+ 
+document.getElementById("productName").value=p.name||"";
+document.getElementById("productCategory").value=p.category||"";
+document.getElementById("productType").value=p.product_type||"";
+document.getElementById("productSeason").value=p.season||"All Season";
+document.getElementById("variantGroupId").value=p.variant_group_id||"";
+document.getElementById("productPrice").value=p.selling_price??"";
+document.getElementById("productMRP").value=p.mrp??"";
+document.getElementById("productDiscount").value=p.discount||"";
+document.getElementById("productStock").value=p.stock??"";
+document.getElementById("productDescription").value=p.description||"";
+
  document.getElementById("productMRP").value=p.mrp??"";
  document.getElementById("productDiscount").value=p.discount||"";
  document.getElementById("productStock").value=p.stock??"";
