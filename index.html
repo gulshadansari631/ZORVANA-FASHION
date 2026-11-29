@@ -630,16 +630,26 @@ async function loadProducts(){
  }
 }
 function setNav(name){
- document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===name));
-}
-function filterCategory(c,btn){
+ function filterCategory(c,btn){
  document.querySelectorAll('#categoryNav button').forEach(b=>b.classList.remove('active'));
  if(btn)btn.classList.add('active');
+
  $('sectionTitle').textContent=c==='All'?'Latest Products':c+' Collection';
- const items=c==='All'?allProducts:allProducts.filter(p=>categoryIs(p,c));
+
+ const seasons=['Summer','Winter','Monsoon','Spring / Autumn','All Season'];
+
+ const items = c === 'All'
+   ? allProducts
+   : seasons.includes(c)
+     ? allProducts.filter(p => String(p.season || 'All Season').toLowerCase() === c.toLowerCase())
+     : allProducts.filter(p => categoryIs(p,c));
+
  renderGrid('productGrid',items,'Is category mein abhi products nahi hain.');
+
  document.querySelectorAll('.home-section').forEach(s=>s.style.display='none');
  $('shop').scrollIntoView({behavior:'smooth'});
+ setNav('categories');
+}
  setNav('categories');
 }
 function selectCategory(c){
