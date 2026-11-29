@@ -113,6 +113,7 @@ export async function onRequest({ request, env }) {
         String(p.variant_group_id || ""),
         mainImage,
         JSON.stringify(images.length ? images : (mainImage ? [mainImage] : [])),
+        String(p.season || "All Season"),
         Number(p.selling_price),
         Number(p.mrp) || 0,
         String(p.discount || ""),
