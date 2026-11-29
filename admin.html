@@ -662,7 +662,7 @@ async function loadUserAccess() {
   message.textContent = "";
 
   try {
-    const response = await fetch("/api/admin/access");
+    const response = await fetch("/api/adaccess");
     const data = await response.json();
 
     if (!response.ok) throw new Error(data.error || "Loading failed");
