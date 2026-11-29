@@ -166,7 +166,6 @@ export async function onRequest({ request, env }) {
             return Response.json({ success: true });
     }
 
-  } catch (error) {
 
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
