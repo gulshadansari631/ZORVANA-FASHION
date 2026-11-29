@@ -68,11 +68,16 @@ export async function verifyFirebaseUser(request, env) {
       return null;
     }
 
-    return {
-      uid: user.localId,
-      email: (user.email || "").trim().toLowerCase(),
-      emailVerified: true
-    };
+  if (user.emailVerified !== true) {
+  console.error("FIREBASE_AUTH_ERROR: Email not verified");
+  return null;
+}
+
+return {
+  uid: user.localId,
+  email: (user.email || "").trim().toLowerCase(),
+  emailVerified: true
+};
   } catch (error) {
     console.error("FIREBASE_AUTH_ERROR", error?.message || "Unknown error");
     return null;
