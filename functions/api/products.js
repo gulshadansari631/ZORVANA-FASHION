@@ -143,7 +143,6 @@ export async function onRequest({ request, env }) {
         return Response.json({ error: "Product ID required" }, { status: 400 });
       }
 
-      await env.DB.prepare(`
               await env.DB.prepare(`
         UPDATE products SET
           name=?,
