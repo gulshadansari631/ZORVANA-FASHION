@@ -650,8 +650,6 @@ function setNav(name){
  $('shop').scrollIntoView({behavior:'smooth'});
  setNav('categories');
 }
- setNav('categories');
-}
 function selectCategory(c){
  const b=[...document.querySelectorAll('#categoryNav button')].find(x=>x.textContent.trim().toLowerCase()===c.toLowerCase());
  filterCategory(c,b);
