@@ -105,6 +105,8 @@ export async function onRequest({ request, env }) {
       const sizes = Array.isArray(p.sizes)
         ? [...new Set(p.sizes.map(String).filter(size => allowedSizes.includes(size)))]
         : [];
+
+      
               const values = [
         String(p.name).trim(),
         String(p.category),
