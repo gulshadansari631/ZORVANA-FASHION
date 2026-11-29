@@ -1145,6 +1145,7 @@ async function saveProduct(){
  const name=document.getElementById("productName").value.trim();
  const category=document.getElementById("productCategory").value;
  const productType=document.getElementById("productType").value;
+ const season=document.getElementById("productSeason").value;
  const price=document.getElementById("productPrice").value;
 
  if(!name||!category||!productType||!price||(!editingProductId&&!files.length)){
