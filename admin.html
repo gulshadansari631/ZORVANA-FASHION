@@ -609,29 +609,47 @@ if (!user.emailVerified) {
 
 const token = await user.getIdToken(true);
 
-    const response = await originalFetch("/api/adaccess", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + token
-      },
-      body: JSON.stringify({
-        action: "request"
-      })
-    });
+// First verify the owner using the old working login route.
+const ownerResponse = await originalFetch("/api/admin/login", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer " + token
+  },
+  body: JSON.stringify({})
+});
 
-    const result = await response.json();
+const ownerResult = await ownerResponse.json();
 
-    if (!response.ok || result.status !== "approved") {
-      loginBox.style.display = "block";
-      dashboard.style.display = "none";
+let result = ownerResult;
 
-      message.textContent =
-        result.message || result.error || "Admin login failed. Please try again.";
+// If not the owner, continue with the new access request system.
+if (!ownerResponse.ok || !ownerResult.success) {
 
-      await auth.signOut();
-      return;
-    }
+  const accessResponse = await originalFetch("/api/adaccess", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
+    },
+    body: JSON.stringify({
+      action: "request"
+    })
+  });
+
+  result = await accessResponse.json();
+
+  if (!accessResponse.ok || result.status !== "approved") {
+    loginBox.style.display = "block";
+    dashboard.style.display = "none";
+
+    message.textContent =
+      result.message || result.error || "Admin login failed. Please try again.";
+
+    await auth.signOut();
+    return;
+  }
+}
 
     adminEmail = user.email;
     adminPassword = "firebase-auth";
