@@ -125,7 +125,6 @@ export async function onRequest({ request, env }) {
         JSON.stringify(sizes)
       ];
 
-      if (request.method === "POST") {
               if (request.method === "POST") {
         const result = await env.DB.prepare(`
           INSERT INTO products
