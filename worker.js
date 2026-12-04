@@ -1,33 +1,31 @@
 
-import products from "./functions/api/products.js";
-import orders from "./functions/api/orders.js";
-import addresses from "./functions/api/addresses.js";
-import pincode from "./functions/api/pincode.js";
+import * as products from "./functions/api/products.js";
+import * as orders from "./functions/api/orders.js";
+import * as addresses from "./functions/api/addresses.js";
+import * as pincode from "./functions/api/pincode.js";
 
-import adminLogin from "./functions/api/admin/login.js";
-import adminAccess from "./functions/api/admin/access/index.js";
-import adAccess from "./functions/api/adaccess/index.js";
-import adminPushToken from "./functions/api/admin/push-token.js";
-import adminPasswordReset from "./functions/api/admin/password-reset.js";
+import * as adminLogin from "./functions/api/admin/login.js";
+import * as adminAccess from "./functions/api/admin/access/index.js";
+import * as adAccess from "./functions/api/adaccess/index.js";
+import * as adminPushToken from "./functions/api/admin/push-token.js";
+import * as adminPasswordReset from "./functions/api/admin/password-reset.js";
 
-import deliveryAssign from "./functions/api/delivery/assign.js";
-import deliveryBoys from "./functions/api/delivery/boys.js";
-import deliveryLogin from "./functions/api/delivery/login.js";
-import deliveryOrders from "./functions/api/delivery/orders.js";
-import deliveryProfile from "./functions/api/delivery/profile.js";
+import * as deliveryAssign from "./functions/api/delivery/assign.js";
+import * as deliveryBoys from "./functions/api/delivery/boys.js";
+import * as deliveryLogin from "./functions/api/delivery/login.js";
+import * as deliveryOrders from "./functions/api/delivery/orders.js";
+import * as deliveryProfile from "./functions/api/delivery/profile.js";
 
 const routes = {
   "/api/products": products,
   "/api/orders": orders,
   "/api/addresses": addresses,
   "/api/pincode": pincode,
-
   "/api/admin/login": adminLogin,
   "/api/admin/access": adminAccess,
   "/api/adaccess": adAccess,
   "/api/admin/push-token": adminPushToken,
   "/api/admin/password-reset": adminPasswordReset,
-
   "/api/delivery/assign": deliveryAssign,
   "/api/delivery/boys": deliveryBoys,
   "/api/delivery/login": deliveryLogin,
@@ -38,24 +36,16 @@ const routes = {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const path =
-      url.pathname.length > 1
-        ? url.pathname.replace(/\/+$/, "")
-        : url.pathname;
-
+    const path = url.pathname.replace(/\/+$/, "") || "/";
     const route = routes[path];
 
     if (route) {
-      const methodHandler =
-        route[`onRequest${request.method[0] + request.method.slice(1).toLowerCase()}`];
-
-      const handler = methodHandler || route.onRequest;
+      const handler =
+        route[`onRequest${request.method[0]}${request.method.slice(1).toLowerCase()}`] ||
+        route.onRequest;
 
       if (!handler) {
-        return new Response("Method not allowed", {
-          status: 405,
-          headers: { Allow: "GET, POST, PUT, PATCH, DELETE, OPTIONS" }
-        });
+        return new Response("Method not allowed", { status: 405 });
       }
 
       try {
