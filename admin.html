@@ -609,7 +609,7 @@ if (!user.emailVerified) {
 
 const token = await user.getIdToken(true);
 
-// First verify the owner using the old working login route.
+// Owner-only login: no database access-request fallback.
 const ownerResponse = await originalFetch("/api/admin/login", {
   method: "POST",
   headers: {
@@ -621,34 +621,15 @@ const ownerResponse = await originalFetch("/api/admin/login", {
 
 const ownerResult = await ownerResponse.json();
 
-let result = ownerResult;
+if (!ownerResponse.ok || !ownerResult.success || !ownerResult.owner) {
+  loginBox.style.display = "block";
+  dashboard.style.display = "none";
 
-// If not the owner, continue with the new access request system.
-if (!ownerResponse.ok || !ownerResult.success) {
+  message.textContent =
+    ownerResult.error || "Sirf owner Gmail se admin login karein.";
 
-  const accessResponse = await originalFetch("/api/adaccess", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": "Bearer " + token
-    },
-    body: JSON.stringify({
-      action: "request"
-    })
-  });
-
-  result = await accessResponse.json();
-
-  if (!accessResponse.ok || result.status !== "approved") {
-    loginBox.style.display = "block";
-    dashboard.style.display = "none";
-
-    message.textContent =
-      result.message || result.error || "Admin login failed. Please try again.";
-
-    await auth.signOut();
-    return;
-  }
+  await auth.signOut();
+  return;
 }
 
     adminEmail = user.email;
