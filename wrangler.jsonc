@@ -8,5 +8,12 @@
     "directory": ".",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zorvana-fashion-db",
+      "database_id": "f0c2b0f3-c9b0-438b-8f7d-792452e393a0"
+    }
+  ]
 }
