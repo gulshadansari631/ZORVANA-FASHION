@@ -1,0 +1,12 @@
+
+{
+  "$schema": "https://schema.workers.cloudflare.com/wrangler.json",
+  "name": "zorvana-fashion",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-05",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}
