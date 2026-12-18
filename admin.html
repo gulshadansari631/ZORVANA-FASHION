@@ -96,7 +96,9 @@ button{padding:11px 15px;border:0;border-radius:6px;background:#2874f0;color:whi
   <button type="button" onclick="login()">LOGIN</button>
   <button type="button" onclick="loginGoogle()">LOGIN WITH GOOGLE</button>
   <button type="button" onclick="forgotAdminPassword()">FORGOT PASSWORD?</button>
-
+<button type="button" onclick="resendVerificationEmail()">
+  RESEND VERIFICATION EMAIL
+</button>
   <p id="message"></p>
 </div>
 
@@ -468,7 +470,27 @@ async function loginEmail() {
       error.message || "Email Login failed";
   }
 }
+async function resendVerificationEmail() {
+  try {
+    const { auth, authSdk } = await firebaseReady;
+    const user = auth.currentUser;
 
+    if (!user) {
+      document.getElementById("message").textContent =
+        "Pehle Gmail aur password se login karo.";
+      return;
+    }
+
+    await authSdk.sendEmailVerification(user);
+
+    document.getElementById("message").textContent =
+      "Verification email sent. Gmail inbox aur Spam check karo.";
+
+  } catch (error) {
+    document.getElementById("message").textContent =
+      error.message || "Verification email send nahi hua.";
+  }
+}
 async function forgotAdminPassword() {
   const email = document.getElementById("email").value.trim();
 
