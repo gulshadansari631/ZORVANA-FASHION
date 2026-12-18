@@ -972,11 +972,16 @@ sizeOptions.innerHTML=ss.length
   renderGrid('relatedProducts',related,'');
  $('productModal').classList.add('show');
  document.body.style.overflow='hidden';
- if(update && !modalWasOpen){
- const u=new URL(location.href);
- u.searchParams.set('product',id);
- history.pushState({productModal:true},'',u);
+ if(update){
+  const u=new URL(location.href);
+  u.searchParams.set('product',id);
+
+  if(modalWasOpen){
+    history.replaceState({productModal:true},'',u);
+  }else{
+    history.pushState({productModal:true},'',u);
   }
+ }
   }
 function chooseSize(s,b){
  selectedSize=s;
