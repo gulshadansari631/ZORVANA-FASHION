@@ -119,7 +119,7 @@ button{padding:11px 15px;border:0;border-radius:6px;background:#2874f0;color:whi
 
 <form id="productForm" onsubmit="event.preventDefault();saveProduct()">
 <input id="productName" placeholder="Product Name" required>
-<select id="productCategory" required>
+<select id="productCategory" required onchange="updateProductTypes()">
   <option value="">Select Main Category</option>
   <option value="Men">Men</option>
   <option value="Women">Women</option>
