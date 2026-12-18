@@ -931,6 +931,7 @@ function openProduct(id,update=true){
   return;
  }
  currentProduct=p;
+ window.dispatchEvent(new CustomEvent('zorvana:product-opened',{detail:{product:p}}));
  selectedSize='';
  $('productModal').classList.add('show');
  document.body.style.overflow='hidden';
