@@ -956,6 +956,7 @@ function cancelEditProduct(){
  existingProductImages=[];
  document.getElementById("productForm").reset();
  document.getElementById("imagePreview").innerHTML="";
+ updateProductTypes();
  document.getElementById("formHeading").textContent="Add New Product";
  document.getElementById("saveProductButton").textContent="ADD PRODUCT";
  document.getElementById("cancelEditButton").style.display="none";
