@@ -1011,19 +1011,18 @@ function toggleSizeGuide(){
  }
  box.innerHTML=`<h4>${title}</h4><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="size-guide-note">Measurements are approximate. Actual fit may vary by product.</p>`;
 }
-function closeProduct(){
-  if(history.state?.productModal){
-    history.back();
-    return;
-  }
 
+function closeProduct(){
   $('productModal').classList.remove('show');
   document.body.style.overflow='';
+
   const u=new URL(location.href);
   u.searchParams.delete('product');
   history.replaceState({},'',u);
+
   currentProduct=null;
 }
+ 
  window.addEventListener('popstate',()=>{
  if($('productModal').classList.contains('show')){
   $('productModal').classList.remove('show');
