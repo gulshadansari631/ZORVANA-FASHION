@@ -1021,13 +1021,6 @@ function closeProduct(){
   currentProduct=null;
 }
  
- window.addEventListener('popstate',()=>{
- if($('productModal').classList.contains('show')){
-  $('productModal').classList.remove('show');
-  document.body.style.overflow='';
-  currentProduct=null;
- }
-});
 function sizeOK(p){if(sizes(p).length&&!selectedSize){alert('Please select a size first.');return false}return true}
 function quickAdd(id){
  const p=allProducts.find(x=>String(x.id)===String(id));
