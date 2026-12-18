@@ -437,22 +437,50 @@ const PRODUCT_TYPES_BY_CATEGORY = {
   "Daily Use": ["Cleaning Supplies","Personal Hygiene","Household Essentials","Travel Accessories","Other Daily Use"]
 };
 
-const SEASONAL_PRODUCT_TYPES = {
-  "Summer": ["T-Shirts","Shorts","Cotton Hijab","Chiffon Hijab","Sunglasses","Sandals","Slippers","Flip-Flops","Sunscreen"],
-  "Winter": ["Jackets","Hoodies","Sweatshirts","Boots","Blankets","Sweaters","Thermal Wear","Woollen Caps","Gloves","Scarves"],
-  "Monsoon": ["Raincoats","Umbrellas","Waterproof Bags","Rain Boots"],
-  "Spring / Autumn": ["Light Jackets","Cardigans","Full Sleeve Shirts"]
+const SEASONAL_PRODUCT_TYPES_BY_CATEGORY = {
+  "Men": {
+    "Summer": ["T-Shirts", "Shorts"],
+    "Winter": ["Jackets", "Hoodies", "Sweatshirts", "Sweaters", "Thermal Wear", "Blazers"],
+    "Monsoon": ["Raincoats"],
+    "Spring / Autumn": ["Light Jackets", "Full Sleeve Shirts"]
+  },
+  "Women": {
+    "Summer": ["Tops", "Dresses", "Cotton Dresses"],
+    "Winter": ["Winter Dresses", "Sweaters", "Cardigans", "Winter Kurtis", "Winter Shawls"],
+    "Monsoon": ["Raincoats"],
+    "Spring / Autumn": ["Light Jackets", "Cardigans"]
+  },
+  "Kids": {
+    "Summer": ["Baby Clothes", "Boys Wear", "Girls Wear"],
+    "Winter": ["Winter Wear", "Winter Dresses", "Sweaters", "Thermal Wear", "Kids Footwear"],
+    "Monsoon": ["Raincoats", "Rain Boots"],
+    "Spring / Autumn": ["Light Jackets"]
+  },
+  "Islamic Fashion": {
+    "Summer": ["Cotton Hijab", "Chiffon Hijab", "Jersey Hijab", "Instant Hijab"],
+    "Winter": ["Abaya", "Jilbab", "Khimar", "Modest Dresses", "Winter Abaya"],
+    "Monsoon": ["Abaya", "Jilbab"],
+    "Spring / Autumn": ["Abaya", "Modest Dresses"]
+  },
+  "Footwear": {
+    "Summer": ["Sandals", "Slippers", "Flip-Flops", "Flats"],
+    "Winter": ["Boots", "Shoes"],
+    "Monsoon": ["Boots", "Slippers"],
+    "Spring / Autumn": ["Shoes", "Sneakers"]
+  },
+  "Accessories": {
+    "Summer": ["Sunglasses", "Caps"],
+    "Winter": ["Woollen Caps", "Gloves", "Scarves"],
+    "Monsoon": ["Waterproof Bags", "Bags"],
+    "Spring / Autumn": ["Bags", "Watches"]
+  },
+  "Home & Kitchen": {
+    "Summer": ["Bedsheets", "Curtains"],
+    "Winter": ["Blankets", "Pillows"],
+    "Monsoon": ["Floor Mats"],
+    "Spring / Autumn": ["Home Decor"]
+  }
 };
-
-const COMMON_PRODUCT_TYPES = [
-  "Jeans","Shirts","Trousers","Dresses","Kurtis","Sarees",
-  "Abaya","Hijab","Jilbab","Niqab","Prayer Dress",
-  "Mobiles","Earphones","Headphones","Chargers","Cables",
-  "Power Banks","Speakers","Smartwatches","Watches",
-  "Bags","Backpacks","Wallets","Jewellery",
-  "Shoes","Sneakers","Flats","Home Decor",
-  "Cookware","Books","Notebooks","Perfume"
-];
 
 function updateProductTypes(selectedType = "") {
   const category = document.getElementById("productCategory").value;
@@ -460,14 +488,27 @@ function updateProductTypes(selectedType = "") {
   const typeSelect = document.getElementById("productType");
 
   const categoryTypes = PRODUCT_TYPES_BY_CATEGORY[category] || [];
-  const seasonalTypes = SEASONAL_PRODUCT_TYPES[season] || [];
+  const seasonalTypes = SEASONAL_PRODUCT_TYPES_BY_CATEGORY[category]?.[season] || [];
 
   let availableTypes = season === "All Season"
     ? categoryTypes
-    : categoryTypes.filter(type =>
-        COMMON_PRODUCT_TYPES.includes(type) ||
-        seasonalTypes.includes(type)
-      );
+    : seasonalTypes;
+
+  if (selectedType && !availableTypes.includes(selectedType)) {
+    availableTypes.push(selectedType);
+  }
+
+  typeSelect.innerHTML = '<option value="">Select Product Type</option>';
+
+  availableTypes.forEach(type => {
+    const option = document.createElement("option");
+    option.value = type;
+    option.textContent = type;
+    typeSelect.appendChild(option);
+  });
+
+  typeSelect.value = selectedType;
+}
 
   if (selectedType && !availableTypes.includes(selectedType)) {
     availableTypes.push(selectedType);
