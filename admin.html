@@ -146,29 +146,125 @@ button{padding:11px 15px;border:0;border-radius:6px;background:#2874f0;color:whi
  <option value="Spring / Autumn">Spring / Autumn</option>
 </select>
 
-<select id="productType">
- <option value="">Select Product Type</option>
- <option value="Jackets">Jackets</option>
- <option value="Hoodies">Hoodies</option>
- <option value="T-Shirts">T-Shirts</option>
- <option value="Shirts">Shirts</option>
- <option value="Jeans">Jeans</option>
- <option value="Shoes">Shoes</option>
- <option value="Dresses">Dresses</option>
- <option value="Tops">Tops</option>
- <option value="Kurtis">Kurtis</option>
- <option value="Sarees">Sarees</option>
- <option value="Baby Clothes">Baby Clothes</option>
- <option value="Boys Wear">Boys Wear</option>
- <option value="Girls Wear">Girls Wear</option>
- <option value="Watches">Watches</option>
- <option value="Bags">Bags</option>
- <option value="Sunglasses">Sunglasses</option>
- <option value="Mobiles">Mobiles</option>
- <option value="Earphones">Earphones</option>
- <option value="Chargers">Chargers</option>
- <option value="Speakers">Speakers</option>
- <option value="Other Electronics">Other Electronics</option>
+
+<select id="productType" required>
+  <option value="">Select Product Type</option>
+
+  <optgroup label="Men">
+    <option>Jackets</option><option>Hoodies</option>
+    <option>Sweatshirts</option><option>T-Shirts</option>
+    <option>Shirts</option><option>Jeans</option>
+    <option>Trousers</option><option>Shorts</option>
+    <option>Track Pants</option><option>Ethnic Wear</option>
+    <option>Kurtas</option><option>Blazers</option>
+    <option>Suits</option><option>Innerwear</option>
+  </optgroup>
+
+  <optgroup label="Women">
+    <option>Dresses</option><option>Tops</option>
+    <option>Kurtis</option><option>Sarees</option>
+    <option>Lehengas</option><option>Salwar Suits</option>
+    <option>Jeans</option><option>Leggings</option>
+    <option>Skirts</option><option>Co-ord Sets</option>
+    <option>Tunics</option><option>Blouses</option>
+    <option>Nightwear</option><option>Innerwear</option>
+  </optgroup>
+
+  <optgroup label="Islamic Fashion">
+    <option>Abaya</option><option>Open Abaya</option>
+    <option>Closed Abaya</option><option>Dubai Abaya</option>
+    <option>Kimono Abaya</option><option>Jilbab</option>
+    <option>Khimar</option><option>Hijab</option>
+    <option>Jersey Hijab</option><option>Chiffon Hijab</option>
+    <option>Cotton Hijab</option><option>Instant Hijab</option>
+    <option>Hijab Caps</option><option>Hijab Undercaps</option>
+    <option>Hijab Pins</option><option>Niqab</option>
+    <option>Burqa</option><option>Prayer Dress</option>
+    <option>Namaz Chadar</option><option>Modest Dresses</option>
+    <option>Modest Co-ord Sets</option><option>Modest Skirts</option>
+  </optgroup>
+
+  <optgroup label="Kids & Baby">
+    <option>Baby Clothes</option><option>Boys Wear</option>
+    <option>Girls Wear</option><option>Kids Dresses</option>
+    <option>Kids Ethnic Wear</option><option>Kids Islamic Wear</option>
+    <option>Kids Footwear</option><option>Baby Accessories</option>
+  </optgroup>
+
+  <optgroup label="Footwear">
+    <option>Shoes</option><option>Sneakers</option>
+    <option>Running Shoes</option><option>Sports Shoes</option>
+    <option>Formal Shoes</option><option>Loafers</option>
+    <option>Boots</option><option>Sandals</option>
+    <option>Slippers</option><option>Flip-Flops</option>
+    <option>Heels</option><option>Flats</option>
+    <option>Clogs</option>
+  </optgroup>
+
+  <optgroup label="Electronics">
+    <option>Mobiles</option><option>Earphones</option>
+    <option>Headphones</option><option>Chargers</option>
+    <option>Cables</option><option>Power Banks</option>
+    <option>Speakers</option><option>Smartwatches</option>
+    <option>Mobile Accessories</option><option>Other Electronics</option>
+  </optgroup>
+
+  <optgroup label="Accessories">
+    <option>Bags</option><option>Backpacks</option>
+    <option>Wallets</option><option>Watches</option>
+    <option>Sunglasses</option><option>Belts</option>
+    <option>Caps</option><option>Jewellery</option>
+    <option>Hair Accessories</option><option>Other Accessories</option>
+  </optgroup>
+
+  <optgroup label="Home & Kitchen">
+    <option>Bedsheets</option><option>Blankets</option>
+    <option>Pillows</option><option>Curtains</option>
+    <option>Floor Mats</option><option>Cookware</option>
+    <option>Kitchen Tools</option><option>Water Bottles</option>
+    <option>Storage Boxes</option><option>Home Decor</option>
+  </optgroup>
+
+  <optgroup label="Beauty & Personal Care">
+    <option>Face Wash</option><option>Moisturizers</option>
+    <option>Sunscreen</option><option>Hair Oil</option>
+    <option>Shampoo</option><option>Makeup</option>
+    <option>Perfume</option><option>Grooming Accessories</option>
+  </optgroup>
+
+  <optgroup label="Sports & Fitness">
+    <option>Volleyball</option><option>Football</option>
+    <option>Cricket Kits</option><option>Badminton</option>
+    <option>Yoga Mats</option><option>Gym Accessories</option>
+    <option>Sportswear</option>
+  </optgroup>
+
+  <optgroup label="Books & Stationery">
+    <option>Books</option><option>Notebooks</option>
+    <option>Pens</option><option>Pencils</option>
+    <option>School Bags</option><option>Art Supplies</option>
+    <option>Office Stationery</option>
+  </optgroup>
+
+  <optgroup label="Automobile Accessories">
+    <option>Bike Covers</option><option>Car Covers</option>
+    <option>Seat Covers</option><option>Car Mats</option>
+    <option>Mobile Holders</option><option>Vehicle Cleaning Accessories</option>
+  </optgroup>
+
+  <optgroup label="Pet Supplies">
+    <option>Pet Clothes</option><option>Pet Collars</option>
+    <option>Pet Leashes</option><option>Pet Toys</option>
+    <option>Pet Beds</option><option>Pet Feeding Bowls</option>
+  </optgroup>
+
+  <optgroup label="Daily Use">
+    <option>Cleaning Supplies</option><option>Personal Hygiene</option>
+    <option>Household Essentials</option><option>Travel Accessories</option>
+    <option>Other Daily Use</option>
+  </optgroup>
+</select>
+
  <option value="Other Accessories">Other Accessories</option>
 </select>
 <label for="variantGroupId">Variant Group ID</label>
