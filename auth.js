@@ -1243,4 +1243,180 @@ window.openProfile = function() {
   window.openProfile=accountPage;
   window.zorvanaShowOrders=ordersPage;
   window.zorvanaShowAccount=accountPage;
+  
+// ================= CUSTOMER REVIEWS SYSTEM =================
+
+let reviewProduct = null;
+
+const REVIEW_CLOUDINARY = "opngws1m";
+const REVIEW_UPLOAD_PRESET = "zorvana_products";
+
+function reviewEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+async function loadProductReviews(productId) {
+  const list = document.getElementById("reviewsList");
+  const average = document.getElementById("reviewAverage");
+  const count = document.getElementById("reviewCount");
+
+  if (!list || !average || !count) return;
+
+  list.innerHTML = "Loading reviews...";
+
+  try {
+    const response = await fetch(
+      `/api/reviews?product_id=${encodeURIComponent(productId)}`
+    );
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Reviews could not load");
+    }
+
+    average.textContent = `${Number(data.average_rating || 0).toFixed(1)} ★`;
+    count.textContent = `${data.total || 0} Customer Reviews`;
+
+    if (!data.reviews || !data.reviews.length) {
+      list.innerHTML = "<p>No reviews yet. Be the first to review!</p>";
+      return;
+    }
+
+    list.innerHTML = data.reviews.map(review => `
+      <article style="border-bottom:1px solid #ddd;padding:14px 0">
+        <strong>${reviewEscape(review.customer_name)}</strong>
+        <div style="color:#d99b16;margin:6px 0">
+          ${"★".repeat(Number(review.rating))}
+          ${"☆".repeat(5 - Number(review.rating))}
+        </div>
+        <p>${reviewEscape(review.comment)}</p>
+        ${review.image_url ? `
+          <img
+            src="${reviewEscape(review.image_url)}"
+            alt="Customer review photo"
+            loading="lazy"
+            style="width:110px;height:110px;object-fit:cover;border-radius:8px"
+          >
+        ` : ""}
+        <small>Verified purchase</small>
+      </article>
+    `).join("");
+
+  } catch (error) {
+    list.innerHTML = `<p>${reviewEscape(error.message)}</p>`;
+  }
+}
+
+async function submitCustomerReview() {
+  const message = document.getElementById("reviewMessage");
+  const button = document.getElementById("submitReviewBtn");
+  const comment = document.getElementById("reviewComment").value.trim();
+  const rating = Number(document.getElementById("reviewRating").value);
+  const photo = document.getElementById("reviewPhoto").files[0];
+
+  try {
+    if (!reviewProduct?.id) {
+      throw new Error("Please open a product first.");
+    }
+
+    if (!currentUser) {
+      throw new Error("Please login before submitting a review.");
+    }
+
+    if (!comment) {
+      throw new Error("Please write your review.");
+    }
+
+    if (photo && !photo.type.startsWith("image/")) {
+      throw new Error("Please select a valid image.");
+    }
+
+    if (photo && photo.size > 5 * 1024 * 1024) {
+      throw new Error("Photo must be smaller than 5 MB.");
+    }
+
+    button.disabled = true;
+    message.textContent = "Submitting review...";
+
+    let imageUrl = "";
+
+    if (photo) {
+      message.textContent = "Uploading photo...";
+
+      const formData = new FormData();
+      formData.append("file", photo);
+      formData.append("upload_preset", REVIEW_UPLOAD_PRESET);
+
+      const uploadResponse = await fetch(
+        `https://api.cloudinary.com/v1_1/${REVIEW_CLOUDINARY}/image/upload`,
+        { method: "POST", body: formData }
+      );
+
+      const uploaded = await uploadResponse.json();
+
+      if (!uploadResponse.ok) {
+        throw new Error(uploaded.error?.message || "Photo upload failed.");
+      }
+
+      imageUrl = uploaded.secure_url;
+    }
+
+    const token = await currentUser.getIdToken();
+
+    const response = await fetch("/api/reviews", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        product_id: Number(reviewProduct.id),
+        rating,
+        comment,
+        image_url: imageUrl
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Review submission failed.");
+    }
+
+    document.getElementById("reviewComment").value = "";
+    document.getElementById("reviewPhoto").value = "";
+    document.getElementById("reviewRating").value = "5";
+
+    message.textContent = "Review published successfully!";
+
+    await loadProductReviews(reviewProduct.id);
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+document.addEventListener("zorvana:product-opened", event => {
+  reviewProduct = event.detail?.product || null;
+
+  if (reviewProduct?.id) {
+    loadProductReviews(reviewProduct.id);
+  }
+});
+
+document.getElementById("submitReviewBtn")?.addEventListener(
+  "click",
+  submitCustomerReview
+);
+
+// ================= END CUSTOMER REVIEWS =================
+
 })();
