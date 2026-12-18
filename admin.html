@@ -510,21 +510,6 @@ function updateProductTypes(selectedType = "") {
   typeSelect.value = selectedType;
 }
 
-  if (selectedType && !availableTypes.includes(selectedType)) {
-    availableTypes.push(selectedType);
-  }
-
-  typeSelect.innerHTML = '<option value="">Select Product Type</option>';
-
-  availableTypes.forEach(type => {
-    const option = document.createElement("option");
-    option.value = type;
-    option.textContent = type;
-    typeSelect.appendChild(option);
-  });
-
-  typeSelect.value = selectedType;
-}
 
 const CLOUDINARY_NAME = "opngws1m";
 const UPLOAD_PRESET = "zorvana_products";
