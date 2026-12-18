@@ -352,7 +352,8 @@ export async function onRequest(context) {
 
   if (request.method === "PATCH") {
     try {
-      const customerUid = await verifyCustomer(request, env);
+      const isAdmin = await verifyAdmin(request, env);
+const customerUid = isAdmin ? null : await verifyCustomer(request, env);
 
       if (customerUid) {
         const body = await request.json();
@@ -388,7 +389,7 @@ export async function onRequest(context) {
         return Response.json({ success: true, message: "Order cancelled successfully" });
       }
 
-      if (!await verifyAdmin(request, env)) {
+      if (!isAdmin) {
         return Response.json({ error: "Unauthorized" }, { status: 401 });
       }
 
