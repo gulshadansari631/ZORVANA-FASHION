@@ -379,11 +379,13 @@ async function finishAdminLogin(user) {
   adminUser = user;
   adminEmail = (user.email || "").trim().toLowerCase();
   adminPassword = "";
-
- await user.reload();
-  if (!user.emailVerified) {
-    document.getElementById("message").textContent =
-      "Email verify karo. Verification link apne email mein check karo.";
+ if (!user.emailVerified) {
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("loginBox").style.display = "block";
+  document.getElementById("message").textContent =
+    "Email verification required. Please verify your Gmail.";
+  return;
+}
     return;
   }
 
