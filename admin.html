@@ -113,6 +113,7 @@ button{padding:11px 15px;border:0;border-radius:6px;background:#2874f0;color:whi
  <button onclick="showAdminTab('delivery')">DELIVERY MANAGEMENT</button>
 </div>
 <button onclick="showAdminTab('allProducts')">ALL PRODUCTS</button>
+ <button onclick="showAdminTab('reviews')">CUSTOMER REVIEWS</button>
 <section id="productsSection">
 <div class="order">
 <h3 id="formHeading">Add New Product</h3>
@@ -406,6 +407,11 @@ Loading summary...
 <div id="deliveryBoys">
 Loading delivery partners...
 </div>
+ <section id="reviewsSection" style="display:none">
+  <h3>Customer Reviews</h3>
+  <button onclick="loadAdminReviews()">Refresh Reviews</button>
+  <div id="adminReviewsList">Loading reviews...</div>
+</section>
 </section>
 </div>
 </div>
