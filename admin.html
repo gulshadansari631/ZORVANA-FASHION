@@ -420,14 +420,15 @@ let allProducts = [];
 let editingProductId = null;
 let existingProductImages = [];
 
+
 const PRODUCT_TYPES_BY_CATEGORY = {
-  "Men": ["Jackets","Hoodies","Sweatshirts","T-Shirts","Shirts","Jeans","Trousers","Shorts","Track Pants","Ethnic Wear","Kurtas","Blazers","Suits","Innerwear"],
-  "Women": ["Dresses","Tops","Kurtis","Sarees","Lehengas","Salwar Suits","Jeans","Leggings","Skirts","Co-ord Sets","Tunics","Blouses","Nightwear","Innerwear"],
-  "Islamic Fashion": ["Abaya","Open Abaya","Closed Abaya","Dubai Abaya","Kimono Abaya","Jilbab","Khimar","Hijab","Jersey Hijab","Chiffon Hijab","Cotton Hijab","Instant Hijab","Hijab Caps","Hijab Undercaps","Hijab Pins","Niqab","Burqa","Prayer Dress","Namaz Chadar","Modest Dresses","Modest Co-ord Sets","Modest Skirts"],
-  "Kids": ["Baby Clothes","Boys Wear","Girls Wear","Kids Dresses","Kids Ethnic Wear","Kids Islamic Wear","Kids Footwear","Baby Accessories"],
-  "Footwear": ["Shoes","Sneakers","Running Shoes","Sports Shoes","Formal Shoes","Loafers","Boots","Sandals","Slippers","Flip-Flops","Heels","Flats","Clogs"],
+  "Men": ["Jackets","Hoodies","Sweatshirts","T-Shirts","Shirts","Jeans","Trousers","Shorts","Track Pants","Ethnic Wear","Kurtas","Blazers","Suits","Innerwear","Sweaters","Thermal Wear","Shawls","Winter Shawls","Raincoats","Light Jackets","Full Sleeve Shirts"],
+  "Women": ["Dresses","Tops","Kurtis","Sarees","Lehengas","Salwar Suits","Jeans","Leggings","Skirts","Co-ord Sets","Tunics","Blouses","Nightwear","Innerwear","Sweaters","Cardigans","Winter Dresses","Winter Kurtis","Winter Shawls","Jackets","Cotton Dresses","Raincoats","Light Jackets"],
+  "Islamic Fashion": ["Abaya","Open Abaya","Closed Abaya","Dubai Abaya","Kimono Abaya","Jilbab","Khimar","Hijab","Jersey Hijab","Chiffon Hijab","Cotton Hijab","Instant Hijab","Hijab Caps","Hijab Undercaps","Hijab Pins","Niqab","Burqa","Prayer Dress","Namaz Chadar","Modest Dresses","Modest Co-ord Sets","Modest Skirts","Winter Abaya"],
+  "Kids": ["Baby Clothes","Boys Wear","Girls Wear","Kids Dresses","Kids Ethnic Wear","Kids Islamic Wear","Kids Footwear","Baby Accessories","Boys T-Shirts","Boys Shirts","Boys Jeans","Boys Trousers","Boys Shorts","Boys Track Pants","Girls Tops","Girls Dresses","Girls Frocks","Girls Kurtis","Girls Jeans","Girls Leggings","Girls Skirts","Baby Rompers","Baby Sets","Hoodies","Sweatshirts","Jackets","Sweaters","Winter Wear","Winter Dresses","Winter Tracksuits","Thermal Wear","Winter Rompers","Baby Sweaters","Warm Booties","Raincoats","Rain Boots"],
+  "Footwear": ["Shoes","Sneakers","Running Shoes","Sports Shoes","Formal Shoes","Loafers","Boots","Sandals","Slippers","Flip-Flops","Heels","Flats","Clogs","Socks"],
   "Electronics": ["Mobiles","Earphones","Headphones","Chargers","Cables","Power Banks","Speakers","Smartwatches","Mobile Accessories","Other Electronics"],
-  "Accessories": ["Bags","Backpacks","Wallets","Watches","Sunglasses","Belts","Caps","Jewellery","Hair Accessories","Other Accessories"],
+  "Accessories": ["Bags","Backpacks","Wallets","Watches","Sunglasses","Belts","Caps","Jewellery","Hair Accessories","Other Accessories","Woollen Caps","Gloves","Scarves","Shawls","Waterproof Bags"],
   "Home & Kitchen": ["Bedsheets","Blankets","Pillows","Curtains","Floor Mats","Cookware","Kitchen Tools","Water Bottles","Storage Boxes","Home Decor"],
   "Beauty & Personal Care": ["Face Wash","Moisturizers","Sunscreen","Hair Oil","Shampoo","Makeup","Perfume","Grooming Accessories"],
   "Sports & Fitness": ["Volleyball","Football","Cricket Kits","Badminton","Yoga Mats","Gym Accessories","Sportswear"],
@@ -439,46 +440,88 @@ const PRODUCT_TYPES_BY_CATEGORY = {
 
 const SEASONAL_PRODUCT_TYPES_BY_CATEGORY = {
   "Men": {
-    "Summer": ["T-Shirts", "Shorts"],
-    "Winter": ["Jackets", "Hoodies", "Sweatshirts", "Sweaters", "Thermal Wear", "Blazers"],
-    "Monsoon": ["Raincoats"],
-    "Spring / Autumn": ["Light Jackets", "Full Sleeve Shirts"]
+    "Summer": ["T-Shirts","Shirts","Jeans","Trousers","Shorts","Track Pants","Kurtas","Ethnic Wear"],
+    "Winter": ["Jackets","Hoodies","Sweatshirts","Shirts","Jeans","Trousers","Track Pants","Sweaters","Thermal Wear","Shawls","Winter Shawls","Blazers","Suits"],
+    "Monsoon": ["Raincoats","Jackets","Track Pants","Shoes"],
+    "Spring / Autumn": ["Light Jackets","Full Sleeve Shirts","Shirts","Jeans","Trousers","Kurtas"]
   },
   "Women": {
-    "Summer": ["Tops", "Dresses", "Cotton Dresses"],
-    "Winter": ["Winter Dresses", "Sweaters", "Cardigans", "Winter Kurtis", "Winter Shawls"],
-    "Monsoon": ["Raincoats"],
-    "Spring / Autumn": ["Light Jackets", "Cardigans"]
+    "Summer": ["Tops","Dresses","Cotton Dresses","Kurtis","Sarees","Jeans","Leggings","Skirts","Tunics"],
+    "Winter": ["Winter Dresses","Sweaters","Cardigans","Winter Kurtis","Winter Shawls","Jackets","Jeans","Leggings","Co-ord Sets"],
+    "Monsoon": ["Raincoats","Kurtis","Tops","Jeans"],
+    "Spring / Autumn": ["Light Jackets","Cardigans","Dresses","Kurtis","Tunics"]
   },
   "Kids": {
-    "Summer": ["Baby Clothes", "Boys Wear", "Girls Wear"],
-    "Winter": ["Winter Wear", "Winter Dresses", "Sweaters", "Thermal Wear", "Kids Footwear"],
-    "Monsoon": ["Raincoats", "Rain Boots"],
-    "Spring / Autumn": ["Light Jackets"]
+    "Summer": ["Baby Clothes","Boys Wear","Girls Wear","Boys T-Shirts","Boys Shirts","Boys Jeans","Boys Shorts","Girls Tops","Girls Dresses","Girls Frocks","Girls Kurtis","Girls Jeans","Girls Skirts","Baby Rompers","Baby Sets"],
+    "Winter": ["Hoodies","Sweatshirts","Jackets","Sweaters","Winter Wear","Winter Dresses","Winter Tracksuits","Thermal Wear","Winter Rompers","Baby Sweaters","Warm Booties","Kids Footwear"],
+    "Monsoon": ["Raincoats","Rain Boots","Boys Wear","Girls Wear"],
+    "Spring / Autumn": ["Light Jackets","Full Sleeve Shirts","Boys Shirts","Girls Dresses","Baby Clothes"]
   },
   "Islamic Fashion": {
-    "Summer": ["Cotton Hijab", "Chiffon Hijab", "Jersey Hijab", "Instant Hijab"],
-    "Winter": ["Abaya", "Jilbab", "Khimar", "Modest Dresses", "Winter Abaya"],
-    "Monsoon": ["Abaya", "Jilbab"],
-    "Spring / Autumn": ["Abaya", "Modest Dresses"]
+    "Summer": ["Cotton Hijab","Chiffon Hijab","Jersey Hijab","Instant Hijab","Hijab Caps","Modest Dresses","Modest Skirts"],
+    "Winter": ["Abaya","Open Abaya","Closed Abaya","Dubai Abaya","Jilbab","Khimar","Winter Abaya","Modest Dresses","Modest Co-ord Sets"],
+    "Monsoon": ["Abaya","Jilbab","Niqab","Burqa"],
+    "Spring / Autumn": ["Abaya","Kimono Abaya","Jilbab","Khimar","Modest Dresses"]
   },
   "Footwear": {
-    "Summer": ["Sandals", "Slippers", "Flip-Flops", "Flats"],
-    "Winter": ["Boots", "Shoes"],
-    "Monsoon": ["Boots", "Slippers"],
-    "Spring / Autumn": ["Shoes", "Sneakers"]
+    "Summer": ["Sandals","Slippers","Flip-Flops","Flats","Clogs"],
+    "Winter": ["Boots","Shoes","Sneakers","Socks"],
+    "Monsoon": ["Boots","Slippers","Clogs"],
+    "Spring / Autumn": ["Shoes","Sneakers","Flats","Loafers"]
+  },
+  "Electronics": {
+    "Summer": ["Mobiles","Earphones","Chargers","Cables","Power Banks","Speakers","Smartwatches"],
+    "Winter": ["Mobiles","Headphones","Chargers","Power Banks","Smartwatches"],
+    "Monsoon": ["Mobiles","Waterproof Mobile Accessories","Chargers"],
+    "Spring / Autumn": ["Mobiles","Earphones","Headphones","Smartwatches"]
   },
   "Accessories": {
-    "Summer": ["Sunglasses", "Caps"],
-    "Winter": ["Woollen Caps", "Gloves", "Scarves"],
-    "Monsoon": ["Waterproof Bags", "Bags"],
-    "Spring / Autumn": ["Bags", "Watches"]
+    "Summer": ["Sunglasses","Caps","Bags","Backpacks","Watches"],
+    "Winter": ["Woollen Caps","Gloves","Scarves","Shawls","Bags"],
+    "Monsoon": ["Waterproof Bags","Bags","Backpacks"],
+    "Spring / Autumn": ["Bags","Watches","Belts","Jewellery"]
   },
   "Home & Kitchen": {
-    "Summer": ["Bedsheets", "Curtains"],
-    "Winter": ["Blankets", "Pillows"],
-    "Monsoon": ["Floor Mats"],
-    "Spring / Autumn": ["Home Decor"]
+    "Summer": ["Bedsheets","Curtains","Pillows","Water Bottles"],
+    "Winter": ["Blankets","Pillows","Bedsheets"],
+    "Monsoon": ["Floor Mats","Curtains","Storage Boxes"],
+    "Spring / Autumn": ["Home Decor","Curtains","Bedsheets"]
+  },
+  "Beauty & Personal Care": {
+    "Summer": ["Face Wash","Moisturizers","Sunscreen","Perfume"],
+    "Winter": ["Moisturizers","Hair Oil","Shampoo","Perfume"],
+    "Monsoon": ["Face Wash","Shampoo","Hair Oil"],
+    "Spring / Autumn": ["Face Wash","Moisturizers","Makeup","Perfume"]
+  },
+  "Sports & Fitness": {
+    "Summer": ["Volleyball","Football","Badminton","Yoga Mats","Sportswear"],
+    "Winter": ["Cricket Kits","Gym Accessories","Sportswear"],
+    "Monsoon": ["Indoor Sports","Gym Accessories"],
+    "Spring / Autumn": ["Volleyball","Football","Cricket Kits","Badminton","Sportswear"]
+  },
+  "Books & Stationery": {
+    "Summer": ["Books","Notebooks","Pens","Pencils","School Bags"],
+    "Winter": ["Books","Notebooks","Pens","Pencils","Office Stationery"],
+    "Monsoon": ["Books","Notebooks","School Bags"],
+    "Spring / Autumn": ["Books","Notebooks","Art Supplies","Office Stationery"]
+  },
+  "Automobile Accessories": {
+    "Summer": ["Car Covers","Bike Covers","Mobile Holders"],
+    "Winter": ["Car Covers","Bike Covers","Seat Covers"],
+    "Monsoon": ["Bike Covers","Car Covers","Car Mats","Vehicle Cleaning Accessories"],
+    "Spring / Autumn": ["Seat Covers","Car Mats","Mobile Holders"]
+  },
+  "Pet Supplies": {
+    "Summer": ["Pet Clothes","Pet Collars","Pet Leashes","Pet Feeding Bowls"],
+    "Winter": ["Pet Clothes","Pet Beds","Pet Feeding Bowls"],
+    "Monsoon": ["Pet Clothes","Pet Leashes","Pet Beds"],
+    "Spring / Autumn": ["Pet Toys","Pet Collars","Pet Leashes"]
+  },
+  "Daily Use": {
+    "Summer": ["Personal Hygiene","Household Essentials","Travel Accessories"],
+    "Winter": ["Personal Hygiene","Household Essentials","Travel Accessories"],
+    "Monsoon": ["Cleaning Supplies","Household Essentials","Travel Accessories"],
+    "Spring / Autumn": ["Cleaning Supplies","Personal Hygiene","Household Essentials"]
   }
 };
 
