@@ -170,8 +170,22 @@
     }
   }, true);
 
-  window.addEventListener("popstate", function (event) {
-  if (event.state?.productModal) return;
+  window.addEventListener("popstate", function () {
+  const productId = new URLSearchParams(location.search).get("product");
+
+  if (productId) {
+    window.openProduct?.(productId, false);
+    return;
+  }
+
+  const modal = document.getElementById("productModal");
+
+  if (modal?.classList.contains("show")) {
+    modal.classList.remove("show");
+    document.body.style.overflow = "";
+    window.currentProduct = null;
+    return;
+  }
 
   const previous = backStack.pop();
   restorePage(previous);
