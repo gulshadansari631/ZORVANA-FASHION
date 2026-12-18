@@ -518,6 +518,32 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
 </div>
    </div>
   </div>
+ <section id="customerReviews" class="customer-reviews">
+  <h3>Customer Reviews & Ratings</h3>
+  <div id="reviewAverage">0.0 ★</div>
+  <p id="reviewCount">No reviews yet</p>
+
+  <h4>Write Your Review</h4>
+  <select id="reviewRating">
+    <option value="5">5 Stars</option>
+    <option value="4">4 Stars</option>
+    <option value="3">3 Stars</option>
+    <option value="2">2 Stars</option>
+    <option value="1">1 Star</option>
+  </select>
+
+  <textarea id="reviewComment"
+    placeholder="Write your experience..."></textarea>
+
+  <input id="reviewPhoto" type="file" accept="image/*">
+
+  <button type="button" id="submitReviewBtn">
+    SUBMIT REVIEW
+  </button>
+
+  <p id="reviewMessage"></p>
+  <div id="reviewsList"></div>
+</section>
  </div>
 </div>
 <div class="checkout" id="checkoutPanel"><div class="checkout-box">
