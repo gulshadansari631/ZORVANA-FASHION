@@ -170,9 +170,11 @@
     }
   }, true);
 
-  window.addEventListener("popstate", function () {
-    const previous = backStack.pop();
-    restorePage(previous);
-  });
+  window.addEventListener("popstate", function (event) {
+  if (event.state?.productModal) return;
+
+  const previous = backStack.pop();
+  restorePage(previous);
+});
 
 })();
