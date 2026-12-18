@@ -379,13 +379,6 @@ async function finishAdminLogin(user) {
   adminUser = user;
   adminEmail = (user.email || "").trim().toLowerCase();
   adminPassword = "";
- if (!user.emailVerified) {
-  document.getElementById("dashboard").style.display = "none";
-  document.getElementById("loginBox").style.display = "block";
-  document.getElementById("message").textContent =
-    "Email verification required. Please verify your Gmail.";
-  return;
-}
 
   try {
     const response = await originalFetch("/api/admin/login", {
