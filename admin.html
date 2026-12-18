@@ -1679,6 +1679,99 @@ async function saveProduct(){
     }
   });
 })();
+ 
+async function loadAdminReviews(){
+  const box = document.getElementById("adminReviewsList");
+  box.textContent = "Loading all product reviews...";
+
+  try {
+    const productsResponse = await fetch("/api/products");
+    if (!productsResponse.ok) {
+      throw new Error("Products load nahi hue");
+    }
+
+    const products = await productsResponse.json();
+
+    const results = await Promise.all(
+      products.map(async product => {
+        const response = await fetch(
+          "/api/reviews?product_id=" + encodeURIComponent(product.id)
+        );
+
+        if (!response.ok) {
+          throw new Error("Reviews load nahi hue: " + (product.name || product.id));
+        }
+
+        const data = await response.json();
+
+        return (data.reviews || []).map(review => ({
+          ...review,
+          product_name: product.name || "Product"
+        }));
+      })
+    );
+
+    const reviews = results.flat();
+
+    if (!reviews.length) {
+      box.textContent = "No customer reviews found.";
+      return;
+    }
+
+    reviews.sort((a, b) =>
+      new Date(b.created_at) - new Date(a.created_at)
+    );
+
+    box.innerHTML = reviews.map(review => `
+      <div style="border:1px solid #ccc;padding:12px;margin:12px 0;border-radius:8px">
+        <h4>${safe(review.product_name)}</h4>
+        <strong>${safe(review.customer_name)}</strong>
+        <div style="color:#e6a400;font-size:20px">
+          ${"★".repeat(Number(review.rating))}
+          ${"☆".repeat(5-Number(review.rating))}
+        </div>
+        <p>${safe(review.comment)}</p>
+        ${review.image_url
+          ? `<img src="${safe(review.image_url)}" alt="Review photo" style="max-width:150px;border-radius:8px">`
+          : ""}
+        <small>${safe(review.created_at || "")}</small>
+        <br>
+        <button
+          onclick="deleteCustomerReview(${Number(review.id)})"
+          style="background:#c62828;color:white;padding:8px;margin-top:8px">
+          Delete Review
+        </button>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    box.textContent = error.message;
+  }
+}
+
+async function deleteCustomerReview(id){
+  if (!confirm("Are you sure you want to delete this review?")) return;
+
+  try {
+    const response = await fetch(
+      "/api/reviews?id=" + encodeURIComponent(id),
+      { method: "DELETE" }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Review delete failed");
+    }
+
+    alert("Review deleted successfully!");
+    await loadAdminReviews();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
 restoreAdminSession();
 </script>
 
