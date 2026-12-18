@@ -795,15 +795,17 @@ function safe(value){
 }
 
 function showAdminTab(tab){
- document.getElementById("productsSection").style.display=tab==="products"?"block":"none";
- document.getElementById("ordersSection").style.display=tab==="orders"?"block":"none";
- document.getElementById("deliverySection").style.display=tab==="delivery"?"block":"none";
- document.getElementById("allProductsSection").style.display=tab==="allProducts"?"block":"none";
+  document.getElementById("productsSection").style.display=tab==="products"?"block":"none";
+  document.getElementById("ordersSection").style.display=tab==="orders"?"block":"none";
+  document.getElementById("deliverySection").style.display=tab==="delivery"?"block":"none";
+  document.getElementById("allProductsSection").style.display=tab==="allProducts"?"block":"none";
+  document.getElementById("reviewsSection").style.display=tab==="reviews"?"block":"none";
 
- if(tab==="products") loadProducts();
- if(tab==="allProducts") loadProducts();
- if(tab==="orders") loadOrders();
- if(tab==="delivery") loadDeliveryBoys();
+  if(tab==="products") loadProducts();
+  if(tab==="allProducts") loadProducts();
+  if(tab==="orders") loadOrders();
+  if(tab==="delivery") loadDeliveryBoys();
+  if(tab==="reviews") loadAdminReviews();
 }
 async function loadDeliveryBoys(){
  const box=document.getElementById("deliveryBoys");
