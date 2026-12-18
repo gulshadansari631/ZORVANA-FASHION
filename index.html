@@ -891,6 +891,7 @@ function goHome(){
  setNav('home');
  window.scrollTo({top:0,behavior:'smooth'});
 }
+ }
 function focusSearch(){$('searchInput').focus();window.scrollTo({top:0,behavior:'smooth'});setNav('search')}
 function goCategories(){goHome();setNav('categories');setTimeout(()=>$('categoryNav').scrollIntoView({behavior:'smooth'}),100)}
 function goSearch(){goHome();setNav('search');setTimeout(focusSearch,100)}
