@@ -386,8 +386,6 @@ async function finishAdminLogin(user) {
     "Email verification required. Please verify your Gmail.";
   return;
 }
-    return;
-  }
 
   try {
     const response = await originalFetch("/api/admin/login", {
