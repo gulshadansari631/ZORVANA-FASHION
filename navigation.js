@@ -128,7 +128,6 @@
     "selectCategory",
     "searchProducts",
     "showAllProducts",
-    "openProduct",
     "buyCurrentProduct",
     "checkoutCart"
   ].forEach(wrapFunction);
