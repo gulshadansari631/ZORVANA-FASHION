@@ -1024,7 +1024,6 @@ function closeProduct(){
   history.replaceState({},'',u);
   currentProduct=null;
 }
-}
  window.addEventListener('popstate',()=>{
  if($('productModal').classList.contains('show')){
   $('productModal').classList.remove('show');
