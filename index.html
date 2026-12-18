@@ -978,10 +978,7 @@ sizeOptions.innerHTML=ss.length
   const u=new URL(location.href);
   u.searchParams.set('product',id);
 
-  if(modalWasOpen){
-    history.replaceState({productModal:true},'',u);
-  }else{
-    history.pushState({productModal:true},'',u);
+history.pushState({productModal:true},'',u);
   }
  }
   }
