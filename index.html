@@ -641,12 +641,17 @@ function filterCategory(c,btn){
 
  $('sectionTitle').textContent=c==='All'?'Latest Products':c+' Collection';
 
- const seasons=['Summer','Winter','Monsoon','Spring / Autumn','All Season'];
+  const seasons=['Summer','Winter','Monsoon','Spring / Autumn','All Season'];
 
  const items = c === 'All'
   ? allProducts
   : seasons.includes(c)
-   ? allProducts.filter(p=>String(p.season||'All Season').toLowerCase()===c.toLowerCase())
+   ? allProducts.filter(p => {
+      const productSeason = String(p.season || 'All Season').toLowerCase();
+      return c === 'All Season'
+       ? productSeason === 'All Season'
+       : productSeason === c.toLowerCase() || productSeason === 'all season';
+     })
    : allProducts.filter(p=>categoryIs(p,c));
 
  renderGrid('productGrid',items,'Is category mein abhi products nahi hain.');
