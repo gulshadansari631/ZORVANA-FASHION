@@ -881,6 +881,7 @@ function showAllProducts(){
  $('sectionTitle').textContent='All Products';
  renderGrid('productGrid',allProducts,'No products available.');
  $('shop').scrollIntoView({behavior:'smooth'});
+}
 function goShop(){$('shop').scrollIntoView({behavior:'smooth'})}
 function goHome(){
  document.body.classList.remove('zv-page-mode','zv-account-view','zv-orders-view','zv-detail-view','orders-view');
@@ -891,7 +892,6 @@ function goHome(){
  setNav('home');
  window.scrollTo({top:0,behavior:'smooth'});
 }
- }
 function focusSearch(){$('searchInput').focus();window.scrollTo({top:0,behavior:'smooth'});setNav('search')}
 function goCategories(){goHome();setNav('categories');setTimeout(()=>$('categoryNav').scrollIntoView({behavior:'smooth'}),100)}
 function goSearch(){goHome();setNav('search');setTimeout(focusSearch,100)}
