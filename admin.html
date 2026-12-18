@@ -378,6 +378,7 @@ async function finishAdminLogin(user) {
   adminEmail = (user.email || "").trim().toLowerCase();
   adminPassword = "";
 
+ await user.reload();
   if (!user.emailVerified) {
     document.getElementById("message").textContent =
       "Email verify karo. Verification link apne email mein check karo.";
