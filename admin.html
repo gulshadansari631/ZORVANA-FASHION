@@ -1046,9 +1046,7 @@ async function loadProducts(){
  }
 }
 
-  box.textContent=error.message;
- }
-}
+
 function editProduct(id){
  const p=allProducts.find(item=>Number(item.id)===id);
  if(!p) return;
