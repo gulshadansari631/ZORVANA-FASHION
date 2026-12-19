@@ -969,6 +969,33 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
   <button onclick="showGenderFilter()">♙ Gender</button>
   <button onclick="showProductFilters()">☷ Filters</button>
 </div>
+ <div id="filterOverlay" class="filter-overlay">
+  <div class="filter-panel">
+    <div class="filter-header">
+      <h2>FILTERS</h2>
+      <button onclick="closeFilters()">✕</button>
+    </div>
+
+    <div class="filter-body">
+      <div class="filter-tabs">
+        <button class="active" onclick="openFilterTab('category',this)">Category</button>
+        <button onclick="openFilterTab('gender',this)">Gender</button>
+        <button onclick="openFilterTab('size',this)">Size</button>
+        <button onclick="openFilterTab('price',this)">Price</button>
+        <button onclick="openFilterTab('rating',this)">Rating</button>
+        <button onclick="openFilterTab('country',this)">Country Of Origin</button>
+      </div>
+
+      <div id="filterOptions" class="filter-options"></div>
+    </div>
+
+    <div class="filter-footer">
+      <span id="filterCount">Products</span>
+      <button onclick="clearFilters()">Clear Filters</button>
+      <button onclick="applyFilters()">Done</button>
+    </div>
+  </div>
+ </div>
 <main class="wrap" id="shop">
   <div class="products" id="productGrid">
     <div class="empty">Loading products...</div>
