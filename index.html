@@ -1421,21 +1421,28 @@ function openFilterTab(type,btn){
       </label>
     `).join('');
 
-  $('filterOptions').querySelectorAll('input').forEach(input=>{
-    input.onchange=()=>{
-      const key=input.dataset.filter;
-      selectedFilters[key] ||= [];
+$('filterOptions').querySelectorAll('input').forEach(input=>{
+  input.onchange=()=>{
+    const key=input.dataset.filter;
+    selectedFilters[key] ||= [];
 
-      if(input.checked){
-        if(!selectedFilters[key].includes(input.value))
-          selectedFilters[key].push(input.value);
-      }else{
-        selectedFilters[key]=selectedFilters[key]
-          .filter(v=>v!==input.value);
-      }
-    };
-  });
-}
+    if(key==='sort'){
+      selectedFilters.sort = input.checked ? [input.value] : [];
+      $('filterOptions').querySelectorAll('input').forEach(other=>{
+        if(other!==input) other.checked=false;
+      });
+      return;
+    }
+
+    if(input.checked){
+      if(!selectedFilters[key].includes(input.value))
+        selectedFilters[key].push(input.value);
+    }else{
+      selectedFilters[key]=selectedFilters[key]
+        .filter(v=>v!==input.value);
+    }
+  };
+});
 
 function clearFilters(){
   selectedFilters={};
