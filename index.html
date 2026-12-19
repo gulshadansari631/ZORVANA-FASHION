@@ -987,6 +987,7 @@ function card(p){
  <h3>${escapeHtml(p.name||'Fashion Product')}</h3>
  <div><span class="price">${money(p.selling_price)}</span><span class="mrp">${p.mrp?money(p.mrp):''}</span></div>
  <div class="card-bottom">
+ <span class="rating" data-product-rating="${escapeHtml(id)}" hidden></span>
  <button class="add-small" onclick="event.stopPropagation();quickAdd('${escapeHtml(id)}')">🛒</button>
  </div>
  </div>
