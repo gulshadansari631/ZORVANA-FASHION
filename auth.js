@@ -1261,10 +1261,15 @@ function reviewEscape(value) {
   })[char]);
 }
 
+
 async function loadProductReviews(productId) {
   const list = document.getElementById("reviewsList");
   const average = document.getElementById("reviewAverage");
   const count = document.getElementById("reviewCount");
+  const totalText = document.getElementById("reviewTotal");
+  const breakdown = document.getElementById("reviewBreakdown");
+  const photos = document.getElementById("reviewPhotos");
+  const viewAll = document.getElementById("viewAllReviews");
 
   if (!list || !average || !count) return;
 
@@ -1280,33 +1285,105 @@ async function loadProductReviews(productId) {
       throw new Error(data.message || "Reviews could not load");
     }
 
-    average.textContent = `${Number(data.average_rating || 0).toFixed(1)} ★`;
-    count.textContent = `${data.total || 0} Customer Reviews`;
+    const reviews = data.reviews || [];
+    const total = Number(data.total || 0);
+    const ratingCounts = data.rating_counts || {};
 
-    if (!data.reviews || !data.reviews.length) {
-      list.innerHTML = "<p>No reviews yet. Be the first to review!</p>";
+    average.textContent =
+      `${Number(data.average_rating || 0).toFixed(1)} ★`;
+    count.textContent = `${total} Customer Reviews`;
+
+    if (totalText) {
+      totalText.textContent = `${total} reviews`;
+    }
+
+    // Rating bars: 5 stars to 1 star
+    if (breakdown) {
+      const rows = breakdown.querySelectorAll(".review-bar-row");
+      const ratings = [5, 4, 3, 2, 1];
+
+      rows.forEach((row, index) => {
+        const rating = ratings[index];
+        const number = Number(ratingCounts[rating] || 0);
+        const percentage = total ? (number / total) * 100 : 0;
+
+        const bar = row.querySelector(".review-bar i");
+        const label = row.querySelector("b");
+
+        if (bar) bar.style.width = `${percentage}%`;
+        if (label) label.textContent = number;
+      });
+    }
+
+    // Customer photo gallery
+    if (photos) {
+      const photoReviews = reviews.filter(review => review.image_url);
+
+      photos.innerHTML = photoReviews.length
+        ? photoReviews.map(review => `
+            <img
+              src="${reviewEscape(review.image_url)}"
+              alt="Customer review photo"
+              loading="lazy"
+              style="width:100px;height:100px;object-fit:cover;border-radius:8px"
+            >
+          `).join("")
+        : "<p>No customer photos yet.</p>";
+    }
+
+    if (!reviews.length) {
+      list.innerHTML =
+        "<p>No reviews yet. Be the first to review!</p>";
+
+      if (viewAll) viewAll.style.display = "none";
       return;
     }
 
-    list.innerHTML = data.reviews.map(review => `
-      <article style="border-bottom:1px solid #ddd;padding:14px 0">
-        <strong>${reviewEscape(review.customer_name)}</strong>
-        <div style="color:#d99b16;margin:6px 0">
-          ${"★".repeat(Number(review.rating))}
-          ${"☆".repeat(5 - Number(review.rating))}
-        </div>
-        <p>${reviewEscape(review.comment)}</p>
-        ${review.image_url ? `
-          <img
-            src="${reviewEscape(review.image_url)}"
-            alt="Customer review photo"
-            loading="lazy"
-            style="width:110px;height:110px;object-fit:cover;border-radius:8px"
-          >
-        ` : ""}
-        <small>Verified purchase</small>
-      </article>
-    `).join("");
+    // First 3 reviews initially
+    list.innerHTML = reviews.map((review, index) => {
+      const rating = Math.min(
+        5,
+        Math.max(1, Number(review.rating) || 1)
+      );
+
+      const date = review.created_at
+        ? new Date(review.created_at).toLocaleDateString()
+        : "";
+
+      return `
+        <article
+          ${index >= 3 ? "hidden" : ""}
+          style="border-bottom:1px solid #ddd;padding:14px 0"
+        >
+          <strong>${reviewEscape(review.customer_name)}</strong>
+
+          <div style="color:#d99b16;margin:6px 0">
+            ${"★".repeat(rating)}${"☆".repeat(5 - rating)}
+          </div>
+
+          <p>${reviewEscape(review.comment)}</p>
+
+          ${review.image_url ? `
+            <img
+              src="${reviewEscape(review.image_url)}"
+              alt="Customer review photo"
+              loading="lazy"
+              style="width:110px;height:110px;object-fit:cover;border-radius:8px"
+            >
+          ` : ""}
+
+          <small>
+            Verified purchase
+            ${date ? " • " + reviewEscape(date) : ""}
+          </small>
+        </article>
+      `;
+    }).join("");
+
+    if (viewAll) {
+      viewAll.style.display = reviews.length > 3 ? "block" : "none";
+      viewAll.textContent = "VIEW ALL REVIEWS";
+    }
 
   } catch (error) {
     list.innerHTML = `<p>${reviewEscape(error.message)}</p>`;
