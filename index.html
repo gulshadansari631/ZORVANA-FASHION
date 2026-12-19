@@ -1598,7 +1598,7 @@ $('subcategoryList').innerHTML=list.map(type=>{
   String(p.product_type||'').trim().toLowerCase()===type.toLowerCase()
  );
 
- $('sectionTitle').textContent=type+' Collection';
+ if($('sectionTitle'))$('sectionTitle').textContent=type+' Collection';
  renderGrid('productGrid',items,'Is category mein abhi products nahi hain.');
 
  document.querySelectorAll('.home-section').forEach(s=>s.style.display='none');
