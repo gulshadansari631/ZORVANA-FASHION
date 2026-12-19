@@ -1133,11 +1133,12 @@ async function deleteProduct(id){
 async function showOrders(data){
  const box=document.getElementById("orders");
 
- if(!Array.isArray(data)||data.length===0){
+if(!Array.isArray(data)||data.length===0){
   box.innerHTML="<p>No orders found.</p>";
   return;
- }
+}
 
+box.innerHTML="Loading delivery partners...";
  box.innerHTML="Loading delivery partners...";
 
  let partners=[];
