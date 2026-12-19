@@ -1178,7 +1178,7 @@ window.openProfile = function() {
     const statusForDate=["Confirmed","Shipped","Out for Delivery","Delivered"];
 
     const track=cancelled
-      ?'<div class="zv-status" style="color:#c62828">Order Cancelled</div>'
+  ?""
       :`<div class="zv-track">${
         stages.map((stage,i)=>`
           <div class="zv-track-step ${idx>=i?"done":""}">
