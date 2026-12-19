@@ -394,10 +394,27 @@ CLEAR ALL OLD ORDERS
   Loading cancelled orders...
 </div>
 </section>
- <section id="allProductsSection" style="display:none">
+ 
+<section id="allProductsSection" style="display:none">
   <h3>All Products</h3>
   <button onclick="loadProducts()">Refresh Products</button>
+
+  <select id="adminProductCategoryFilter"
+    onchange="filterAdminProducts()"
+    style="width:100%;padding:12px;margin:12px 0;border:1px solid #ccc;border-radius:6px;">
+    <option value="All">All Products</option>
+    <option value="Men">Men</option>
+    <option value="Women">Women</option>
+    <option value="Kids">All Kids</option>
+    <option value="Boys">Kids - Boys</option>
+    <option value="Girls">Kids - Girls</option>
+    <option value="Islamic Fashion">Islamic Fashion</option>
+    <option value="Other">Other Categories</option>
+  </select>
+
   <div id="allProductList">Loading products...</div>
+</section>
+
 </section>
 <section id="deliverySection" style="display:none">
  
