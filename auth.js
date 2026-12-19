@@ -913,15 +913,16 @@ window.openProfile = function() {
 (function () {
   const css = document.createElement("style");
   css.textContent = `
-  body.zv-page-mode{background:#f5f5f5!important}
-  body.zv-page-mode .topbar,
-  body.zv-page-mode header,
-  body.zv-page-mode .hero,
-  body.zv-page-mode .quick-cats,
-  body.zv-page-mode #shop,
-  body.zv-page-mode .offer-banner,
-  body.zv-page-mode .service-strip,
-  body.zv-page-mode footer{display:none!important}
+body.zv-page-mode .topbar,
+body.zv-page-mode header,
+body.zv-page-mode .hero,
+body.zv-page-mode .quick-cats,
+body.zv-page-mode .subcategory-panel,
+body.zv-page-mode .shop-toolbar,
+body.zv-page-mode #shop,
+body.zv-page-mode .offer-banner,
+body.zv-page-mode .service-strip,
+body.zv-page-mode footer{display:none!important}
 
   #zvPage{display:none;max-width:760px;min-height:80vh;
     margin:auto;padding:16px 13px 95px;color:#222}
