@@ -1288,7 +1288,19 @@ async function loadProductReviews(productId) {
     const reviews = data.reviews || [];
     const total = Number(data.total || 0);
     const ratingCounts = data.rating_counts || {};
+    // Update product details rating from customer reviews
+    const detailRating = document.getElementById("detailRating");
+    const detailRatingCount = document.getElementById("detailRatingCount");
 
+    if (detailRating && total > 0) {
+      detailRating.textContent = Number(data.average_rating || 0).toFixed(1);
+    }
+
+    if (detailRatingCount) {
+      detailRatingCount.textContent = total > 0
+        ? `${total} Customer Ratings`
+        : "Customer Rating";
+    }
     average.textContent =
       `${Number(data.average_rating || 0).toFixed(1)} ★`;
     count.textContent = `${total} Customer Reviews`;
