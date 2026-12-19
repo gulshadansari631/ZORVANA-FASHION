@@ -134,6 +134,90 @@ button{
 
 #message{color:#ff6b6b}
 #productMessage{color:#4ade80}
+ /* ADMIN DASHBOARD LAYOUT */
+.admin-layout{
+  display:grid;
+  grid-template-columns:240px minmax(0,1fr);
+  gap:20px;
+  align-items:start;
+}
+
+.admin-sidebar{
+  background:#111c2e;
+  border:1px solid #26344c;
+  border-radius:12px;
+  padding:18px;
+  position:sticky;
+  top:12px;
+}
+
+.admin-sidebar h2{
+  color:#f5c518;
+  margin-top:0;
+}
+
+.admin-sidebar small{
+  color:#9aa8bd;
+}
+
+.admin-sidebar nav{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:22px;
+}
+
+.admin-sidebar nav button{
+  width:100%;
+  text-align:left;
+  padding:13px;
+  background:#1b2940;
+  color:#e5eaf3;
+}
+
+.admin-sidebar nav button:hover{
+  background:#f5b900;
+  color:#101827;
+}
+
+.admin-main{
+  min-width:0;
+  background:#0d1728;
+  border:1px solid #26344c;
+  border-radius:12px;
+  padding:20px;
+}
+
+@media(max-width:700px){
+  .container{
+    margin:10px auto;
+    padding:8px;
+  }
+
+  .admin-layout{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .admin-sidebar{
+    position:static;
+  }
+
+  .admin-sidebar nav{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+  }
+
+  .admin-sidebar nav button{
+    font-size:12px;
+    padding:11px 7px;
+  }
+
+  .admin-main{
+    padding:12px;
+  }
+}
 </style>
 </head>
 <body>
@@ -165,16 +249,25 @@ button{
 
 
 <div class="dashboard" id="dashboard" style="display:none">
-<button class="logout" onclick="logout()">LOGOUT</button>
-<h2>Store Management</h2>
+<div class="admin-layout">
 
-<div class="tabs">
-<button onclick="showAdminTab('products')">PRODUCT MANAGEMENT</button>
-<button onclick="showAdminTab('orders')">ORDER MANAGEMENT</button>
- <button onclick="showAdminTab('delivery')">DELIVERY MANAGEMENT</button>
-</div>
-<button onclick="showAdminTab('allProducts')">ALL PRODUCTS</button>
- <button onclick="showAdminTab('reviews')">CUSTOMER REVIEWS</button>
+  <aside class="admin-sidebar">
+    <h2>ZORVANA</h2>
+    <small>FASHION ADMIN</small>
+
+    <nav>
+      <button onclick="showAdminTab('products')">▦ Dashboard / Products</button>
+      <button onclick="showAdminTab('allProducts')">▣ All Products</button>
+      <button onclick="showAdminTab('orders')">▤ Orders</button>
+      <button onclick="showAdminTab('delivery')">🚚 Delivery</button>
+      <button onclick="showAdminTab('reviews')">☆ Customer Reviews</button>
+    </nav>
+
+    <button class="logout" onclick="logout()">LOGOUT</button>
+  </aside>
+
+  <main class="admin-main">
+    <h2>Store Management</h2>
 <section id="productsSection">
 <div class="order">
 <h3 id="formHeading">Add New Product</h3>
@@ -509,6 +602,8 @@ Loading delivery partners...
   <button onclick="loadAdminReviews()">Refresh Reviews</button>
   <div id="adminReviewsList">Loading reviews...</div>
  </section>
+   </main>
+</div>
 </div>
 </div>
 
