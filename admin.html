@@ -1130,13 +1130,47 @@ async function deleteProduct(id){
     alert(error.message);
   }
 }
+
 async function showOrders(data){
  const box=document.getElementById("orders");
+ const cancelledBox=document.getElementById("cancelledOrders");
 
-if(!Array.isArray(data)||data.length===0){
-  box.innerHTML="<p>No orders found.</p>";
-  return;
-}
+ if(!Array.isArray(data)){
+   box.innerHTML="<p>No orders found.</p>";
+   if(cancelledBox) cancelledBox.innerHTML="<p>No cancelled orders.</p>";
+   return;
+ }
+
+ const cancelledOrders=data.filter(o =>
+   String(o.status||"").toLowerCase()==="cancelled"
+ );
+
+ data=data.filter(o =>
+   String(o.status||"").toLowerCase()!=="cancelled"
+ );
+
+ if(cancelledBox){
+   cancelledBox.innerHTML=cancelledOrders.length
+     ? cancelledOrders.map(o=>`
+       <div class="order">
+         <h3>Order #${safe(o.id)}</h3>
+         ${o.product_image?`<img src="${safe(o.product_image)}" style="width:100px;height:100px;object-fit:contain">`:""}
+         <p><b>Product:</b> ${safe(o.product)}</p>
+         <p><b>Price:</b> ${safe(o.product_price||"Not available")}</p>
+         <p><b>Customer:</b> ${safe(o.customer_name)}</p>
+         <p><b>Phone:</b> ${safe(o.phone)}</p>
+         <p><b>Status:</b> Cancelled</p>
+         <p><b>Cancellation Reason:</b> ${safe(o.cancel_reason||"Not provided")}</p>
+       </div>
+     `).join("")
+     : "<p>No cancelled orders.</p>";
+ }
+
+ if(data.length===0){
+   box.innerHTML="<p>No active orders.</p>";
+   return;
+ }
+
 
 box.innerHTML="Loading delivery partners...";
  box.innerHTML="Loading delivery partners...";
