@@ -1219,7 +1219,7 @@ function showGenderFilter(){
    [p.category,p.product_type,p.name].join(' ')
   ));
  }else if(choice==='2'){
-  items=items.filter(p=>/women|girl/i.test(
+  items=items.filter(p=>/women|girls?/i.test(
    [p.category,p.product_type,p.name].join(' ')
   ));
  }else if(choice==='3'){
