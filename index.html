@@ -781,6 +781,39 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
   <button onclick="filterCategory('All Season',this)">All Season</button>
 </nav>
 </header>
+ 
+<div id="categoryMenuOverlay" class="category-menu-overlay"
+     onclick="closeCategoryMenu()"></div>
+
+<aside id="categoryMenuDrawer" class="category-menu-drawer">
+  <div class="category-menu-header">
+    <div class="category-menu-logo">
+      ZORVANA <small>FASHION</small>
+    </div>
+    <button type="button" onclick="closeCategoryMenu()">✕</button>
+  </div>
+
+  <h3>SHOP BY CATEGORY</h3>
+
+  <div class="category-menu-list">
+    <button onclick="chooseMenuCategory('All')">All Products</button>
+    <button onclick="chooseMenuCategory('Men')">Men</button>
+    <button onclick="chooseMenuCategory('Women')">Women</button>
+    <button onclick="chooseMenuCategory('Kids')">Kids</button>
+    <button onclick="chooseMenuCategory('Islamic Fashion')">Islamic Fashion</button>
+    <button onclick="chooseMenuCategory('Footwear')">Footwear</button>
+    <button onclick="chooseMenuCategory('Electronics')">Electronics</button>
+    <button onclick="chooseMenuCategory('Accessories')">Accessories</button>
+    <button onclick="chooseMenuCategory('Home & Kitchen')">Home & Kitchen</button>
+    <button onclick="chooseMenuCategory('Beauty & Personal Care')">Beauty & Personal Care</button>
+    <button onclick="chooseMenuCategory('Sports & Fitness')">Sports & Fitness</button>
+    <button onclick="chooseMenuCategory('Books & Stationery')">Books & Stationery</button>
+    <button onclick="chooseMenuCategory('Automobile Accessories')">Automobile Accessories</button>
+    <button onclick="chooseMenuCategory('Pet Supplies')">Pet Supplies</button>
+    <button onclick="chooseMenuCategory('Daily Use')">Daily Use</button>
+  </div>
+</aside>
+
 <section class="hero">
  <div class="hero-content"><h1>New Arrival<br>Winter Collection</h1><p>Jackets • Hoodies • Sweatshirts</p><button onclick="goShop()">SHOP NOW →</button></div>
  <div class="hero-mark">✦</div>
