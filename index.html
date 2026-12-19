@@ -977,7 +977,7 @@ function categoryIs(p,c){return String(p.category||'').trim().toLowerCase()===c.
 
 function card(p){
  const id=String(p.id),discount=Number(p.discount||0);
- return `<article class="card" onclick="openProduct('${escapeHtml(id)}')">
+ return `<article class="card" data-product-id="${escapeHtml(id)}" onclick="openProduct('${escapeHtml(id)}')">
  <div class="card-img">
  <img loading="lazy" src="${productImage(p)}" alt="${escapeHtml(p.name)}">
  ${discount?`<span class="discount-tag">${discount}% OFF</span>`:''}
