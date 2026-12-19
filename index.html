@@ -1105,21 +1105,90 @@ function selectCategory(c){
  );
 }
  function showCategorySubcategories(category){
- const subcategories={
-  Men:["Jackets","Hoodies","Sweatshirts","T-Shirts","Shirts","Jeans","Trousers","Shorts","Track Pants","Ethnic Wear","Kurtas","Blazers","Suits","Innerwear","Sweaters","Thermal Wear","Shawls","Winter Shawls","Raincoats","Light Jackets","Full Sleeve Shirts"],
-  Women:["Dresses","Tops","Kurtis","Sarees","Lehengas","Salwar Suits","Jeans","Leggings","Skirts","Co-ord Sets","Tunics","Blouses","Nightwear","Innerwear","Sweaters","Cardigans","Winter Dresses","Winter Kurtis","Winter Shawls","Jackets","Cotton Dresses","Raincoats","Light Jackets"],
-  Kids:["Baby Clothes","Boys Wear","Girls Wear","Kids Dresses","Kids Ethnic Wear","Kids Islamic Wear","Kids Footwear","Baby Accessories","Boys T-Shirts","Boys Shirts","Boys Jeans","Boys Trousers","Boys Shorts","Boys Track Pants","Girls Tops","Girls Dresses","Girls Frocks","Girls Kurtis","Girls Jeans","Girls Leggings","Girls Skirts","Baby Rompers","Baby Sets","Hoodies","Sweatshirts","Jackets","Light Jackets","Full Sleeve Shirts","Sweaters","Winter Wear","Winter Dresses","Winter Tracksuits","Thermal Wear","Winter Rompers","Baby Sweaters","Warm Booties","Raincoats","Rain Boots"],
-  "Islamic Fashion":["Abaya","Open Abaya","Closed Abaya","Dubai Abaya","Kimono Abaya","Jilbab","Khimar","Hijab","Jersey Hijab","Chiffon Hijab","Cotton Hijab","Instant Hijab","Hijab Caps","Hijab Undercaps","Hijab Pins","Niqab","Burqa","Prayer Dress","Namaz Chadar","Modest Dresses","Modest Co-ord Sets","Modest Skirts","Winter Abaya"],
-  Footwear:["Shoes","Sneakers","Running Shoes","Sports Shoes","Formal Shoes","Loafers","Boots","Sandals","Slippers","Flip-Flops","Heels","Flats","Clogs","Socks"],
-  Electronics:["Mobiles","Earphones","Headphones","Chargers","Cables","Power Banks","Speakers","Smartwatches","Mobile Accessories","Waterproof Mobile Accessories","Other Electronics"],
-  Accessories:["Bags","Sunglasses","Caps","Watches","Belts","Jewellery","Woollen Caps","Gloves","Scarves","Shawls","Backpacks","Waterproof Bags"],
-  "Home & Kitchen":["Bedsheets","Curtains","Pillows","Water Bottles","Blankets","Floor Mats","Storage Boxes","Home Decor"],
-  "Beauty & Personal Care":["Face Wash","Moisturizers","Sunscreen","Perfume","Hair Oil","Shampoo","Makeup"],
-  "Sports & Fitness":["Volleyball","Football","Cricket Kits","Badminton","Yoga Mats","Gym Accessories","Sportswear","Indoor Sports"],
-  "Books & Stationery":["Books","Notebooks","Pens","Pencils","School Bags","Office Stationery","Art Supplies"],
-  "Automobile Accessories":["Car Covers","Bike Covers","Mobile Holders","Seat Covers","Car Mats","Vehicle Cleaning Accessories"],
-  "Pet Supplies":["Pet Clothes","Pet Collars","Pet Leashes","Pet Feeding Bowls","Pet Beds","Pet Toys"],
-  "Daily Use":["Personal Hygiene","Household Essentials","Travel Accessories","Cleaning Supplies"]
+ 
+const subcategories={
+ Men:[
+  "Jackets","Hoodies","Sweatshirts","T-Shirts","Polo T-Shirts",
+  "Shirts","Jeans","Trousers","Shorts","Cargo Pants","Joggers",
+  "Track Pants","Ethnic Wear","Kurtas","Blazers","Suits",
+  "Formal Wear","Innerwear","Vests","Sweaters","Thermal Wear",
+  "Shawls","Winter Shawls","Raincoats","Light Jackets",
+  "Full Sleeve Shirts","Tracksuits","Watches","Belts"
+ ],
+ Women:[
+  "Dresses","Tops","Kurtis","Sarees","Lehengas","Salwar Suits",
+  "Jeans","Jeggings","Leggings","Palazzo","Skirts","Co-ord Sets",
+  "Tunics","Blouses","Dupattas","Anarkali Suits","Nightwear",
+  "Innerwear","Maternity Wear","Sweaters","Cardigans",
+  "Winter Dresses","Winter Kurtis","Winter Shawls","Jackets",
+  "Cotton Dresses","Raincoats","Light Jackets","Women Footwear"
+ ],
+ Kids:[
+  "Baby Clothes","Boys Wear","Girls Wear","Kids Dresses",
+  "Kids Ethnic Wear","Kids Islamic Wear","Kids Footwear",
+  "Baby Accessories","Boys T-Shirts","Boys Shirts","Boys Jeans",
+  "Boys Trousers","Boys Shorts","Boys Track Pants","Girls Tops",
+  "Girls Dresses","Girls Frocks","Girls Kurtis","Girls Jeans",
+  "Girls Leggings","Girls Skirts","Baby Rompers","Baby Sets",
+  "Baby Shoes","School Uniforms","Kids Nightwear","Kids Socks",
+  "Baby Blankets","Hoodies","Sweatshirts","Jackets","Light Jackets",
+  "Full Sleeve Shirts","Sweaters","Winter Wear","Winter Dresses",
+  "Winter Tracksuits","Thermal Wear","Winter Rompers",
+  "Baby Sweaters","Warm Booties","Raincoats","Rain Boots"
+ ],
+ "Islamic Fashion":[
+  "Abaya","Open Abaya","Closed Abaya","Dubai Abaya","Kimono Abaya",
+  "Abaya Sets","Abaya Dresses","Jilbab","Khimar","Hijab",
+  "Jersey Hijab","Chiffon Hijab","Cotton Hijab","Instant Hijab",
+  "Hijab Sets","Hijab Caps","Hijab Undercaps","Hijab Pins","Niqab",
+  "Burqa","Prayer Dress","Namaz Chadar","Prayer Mats","Prayer Caps",
+  "Modest Dresses","Modest Co-ord Sets","Modest Skirts","Winter Abaya"
+ ],
+ Footwear:[
+  "Shoes","Sneakers","Running Shoes","Sports Shoes","Formal Shoes",
+  "Loafers","Boots","Sandals","Slippers","Flip-Flops","Heels",
+  "Flats","Clogs","Socks"
+ ],
+ Electronics:[
+  "Mobiles","Earphones","Headphones","Chargers","Cables","Power Banks",
+  "Speakers","Smartwatches","Mobile Accessories",
+  "Waterproof Mobile Accessories","Other Electronics"
+ ],
+ Accessories:[
+  "Bags","Sunglasses","Caps","Watches","Belts","Jewellery",
+  "Woollen Caps","Gloves","Scarves","Shawls","Backpacks",
+  "Waterproof Bags"
+ ],
+ "Home & Kitchen":[
+  "Bedsheets","Curtains","Pillows","Water Bottles","Blankets",
+  "Floor Mats","Storage Boxes","Home Decor"
+ ],
+ "Beauty & Personal Care":[
+  "Face Wash","Moisturizers","Sunscreen","Perfume","Hair Oil",
+  "Shampoo","Makeup"
+ ],
+ "Sports & Fitness":[
+  "Volleyball","Football","Cricket Kits","Badminton","Yoga Mats",
+  "Gym Accessories","Sportswear","Indoor Sports"
+ ],
+ "Books & Stationery":[
+  "Books","Notebooks","Pens","Pencils","School Bags",
+  "Office Stationery","Art Supplies"
+ ],
+ "Automobile Accessories":[
+  "Car Covers","Bike Covers","Mobile Holders","Seat Covers",
+  "Car Mats","Vehicle Cleaning Accessories"
+ ],
+ "Pet Supplies":[
+  "Pet Clothes","Pet Collars","Pet Leashes","Pet Feeding Bowls",
+  "Pet Beds","Pet Toys"
+ ],
+ "Daily Use":[
+  "Personal Hygiene","Household Essentials","Travel Accessories",
+  "Cleaning Supplies"
+ ]
+};
+
 };
 
  const list=subcategories[category]||[];
