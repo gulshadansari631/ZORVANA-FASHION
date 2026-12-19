@@ -1215,7 +1215,35 @@ window.openProfile = function() {
         <div class="zv-status">${cancelled?"Order Cancelled":safe(status)}</div>
         ${track}
       </section>
+      ${["PIN Verification Pending", "Confirmed"].includes(status) ? `
+        <section class="zv-panel">
+          <button id="detailCancelBtn"
+            style="background:#d32f2f;color:white;padding:12px;border:0;border-radius:6px;width:100%">
+            CANCEL ORDER
+          </button>
 
+          <div id="detailCancelPanel" style="display:none">
+            <select id="detailCancelReason"
+              style="width:100%;padding:12px;margin-top:12px">
+              <option value="">Select cancellation reason</option>
+              <option>Ordered by mistake</option>
+              <option>Found a better price</option>
+              <option>Delivery taking too long</option>
+              <option>Want to change product or size</option>
+              <option>Other</option>
+            </select>
+
+            <textarea id="detailCancelOther"
+              placeholder="Enter your reason"
+              style="width:100%;padding:10px;margin-top:8px;box-sizing:border-box"></textarea>
+
+            <button id="detailConfirmCancel"
+              style="background:#d32f2f;color:white;padding:12px;border:0;border-radius:6px;width:100%;margin-top:8px">
+              CONFIRM CANCELLATION
+            </button>
+          </div>
+        </section>
+      ` : ""}
       ${o.expected_delivery&&!cancelled?`
         <section class="zv-panel">
           <div class="zv-detail-label">EXPECTED DELIVERY</div>
