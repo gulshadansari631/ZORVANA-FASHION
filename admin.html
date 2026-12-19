@@ -950,6 +950,80 @@ async function updateDeliveryStatus(id,status){
   alert(error.message);
  }
 }
+
+function filterAdminProducts(){
+ const box=document.getElementById("allProductList");
+ const filter=document.getElementById("adminProductCategoryFilter");
+ const selected=filter ? filter.value : "All";
+
+ const filtered=allProducts.filter(p=>{
+  const category=String(p.category||"").toLowerCase();
+  const type=String(p.product_type||"").toLowerCase();
+  const name=String(p.name||"").toLowerCase();
+
+  if(selected==="All") return true;
+  if(selected==="Men") return category==="men";
+  if(selected==="Women") return category==="women";
+
+  if(selected==="Kids") return category==="kids";
+
+  if(selected==="Boys")
+   return category==="kids" && (type.includes("boy") || name.includes("boy"));
+
+  if(selected==="Girls")
+   return category==="kids" && (type.includes("girl") || name.includes("girl"));
+
+  if(selected==="Islamic Fashion")
+   return category==="islamic fashion";
+
+  if(selected==="Other")
+   return !["men","women","kids","islamic fashion"].includes(category);
+
+  return true;
+ });
+
+ box.innerHTML="";
+
+ if(!filtered.length){
+  box.innerHTML="<p>No products found in this category.</p>";
+  return;
+ }
+
+ filtered.forEach(p=>{
+  const div=document.createElement("div");
+  div.className="admin-product-card";
+
+  const img=document.createElement("img");
+  img.src=p.image||"";
+  img.className="admin-product-image";
+  img.alt=p.name||"Product";
+
+  const heading=document.createElement("h3");
+  heading.textContent=p.name||"";
+
+  const info=document.createElement("p");
+  info.textContent=
+   "Category: "+(p.category||"")+
+   "\nType: "+(p.product_type||"")+
+   "\nSelling Price: ₹"+(p.selling_price||0)+
+   "\nMRP: ₹"+(p.mrp||0)+
+   "\nStock: "+(p.stock||0);
+
+  const edit=document.createElement("button");
+  edit.className="edit";
+  edit.textContent="EDIT";
+  edit.onclick=()=>editProduct(Number(p.id));
+
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="DELETE";
+  del.onclick=()=>deleteProduct(Number(p.id));
+
+  div.append(img,heading,info,edit,del);
+  box.appendChild(div);
+ });
+}
+
 async function loadProducts(){
  const box=document.getElementById("allProductList");
  box.textContent="Loading products...";
@@ -965,42 +1039,13 @@ async function loadProducts(){
    return;
   }
 
-  box.innerHTML="";
+  filterAdminProducts();
 
-    allProducts.forEach(p=>{
-   const div=document.createElement("div");
-   div.className="admin-product-card";
-
-   const img=document.createElement("img");
-   img.src=p.image||"";
-   img.className="admin-product-image";
-   img.alt=p.name||"Product";
-
-   const heading=document.createElement("h3");
-   heading.textContent=p.name||"";
-
-   const info=document.createElement("p");
-   info.textContent=
-    "Category: "+(p.category||"")+
-    "\nSelling Price: ₹"+(p.selling_price||0)+
-    "\nMRP: ₹"+(p.mrp||0)+
-    "\nStock: "+(p.stock||0);
-
-   const edit=document.createElement("button");
-   edit.className="edit";
-   edit.textContent="EDIT";
-   edit.onclick=()=>editProduct(Number(p.id));
-
-   const del=document.createElement("button");
-   del.className="delete";
-   del.textContent="DELETE";
-   del.onclick=()=>deleteProduct(Number(p.id));
-
-   div.append(img,heading,info,edit,del);
-     document.getElementById("productType").value=p.product_type||"";
-   box.appendChild(div);
-  });
  }catch(error){
+  box.textContent=error.message;
+ }
+}
+
   box.textContent=error.message;
  }
 }
