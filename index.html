@@ -1289,6 +1289,34 @@ const subcategoryPhotos={
  'Other Accessories':'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80'
 };
 
+Object.assign(subcategoryPhotos,{
+ 'Polo T-Shirts':subcategoryPhotos['T-Shirts'],
+ 'Cargo Pants':subcategoryPhotos['Jeans'],
+ 'Joggers':subcategoryPhotos['Track Pants']||subcategoryPhotos['Jeans'],
+ 'Formal Wear':subcategoryPhotos['Shirts'],
+ 'Vests':subcategoryPhotos['T-Shirts'],
+ 'Tracksuits':subcategoryPhotos['Hoodies'],
+
+ 'Jeggings':subcategoryPhotos['Jeans'],
+ 'Palazzo':subcategoryPhotos['Dresses'],
+ 'Dupattas':subcategoryPhotos['Sarees'],
+ 'Anarkali Suits':subcategoryPhotos['Dresses'],
+ 'Maternity Wear':subcategoryPhotos['Dresses'],
+ 'Women Footwear':subcategoryPhotos['Other Accessories'],
+
+ 'Baby Shoes':subcategoryPhotos['Baby Clothes'],
+ 'School Uniforms':subcategoryPhotos['Boys Wear'],
+ 'Kids Nightwear':subcategoryPhotos['Baby Clothes'],
+ 'Kids Socks':subcategoryPhotos['Baby Clothes'],
+ 'Baby Blankets':subcategoryPhotos['Baby Clothes'],
+
+ 'Abaya Sets':subcategoryPhotos['Girls Wear'],
+ 'Abaya Dresses':subcategoryPhotos['Girls Wear'],
+ 'Hijab Sets':subcategoryPhotos['Girls Wear'],
+ 'Prayer Mats':subcategoryPhotos['Other Accessories'],
+ 'Prayer Caps':subcategoryPhotos['Other Accessories']
+});
+
 $('subcategoryList').innerHTML=list.map(type=>{
  const product=allProducts.find(p=>
   String(p.product_type||'').trim().toLowerCase()===type.toLowerCase()
