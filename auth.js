@@ -745,7 +745,7 @@ document.getElementById("myOrdersBtn").onclick = async () => {
         item.appendChild(reason);
       }
 
-      if (status === "Confirmed") {
+      if (["PIN Verification Pending", "Confirmed"].includes(status)) {
         const cancelButton = document.createElement("button");
         cancelButton.textContent = "CANCEL ORDER";
         cancelButton.style.cssText =
