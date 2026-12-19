@@ -1529,5 +1529,53 @@ document.getElementById("viewAllReviews")?.addEventListener("click", function ()
   }
 });
 // ================= END CUSTOMER REVIEWS =================
+// LOAD ACTUAL RATINGS ON PRODUCT CARDS
+const productCardRatingCache = new Map();
 
+async function loadProductCardRatings(root = document) {
+  const ratingElements = root.querySelectorAll("[data-product-rating]");
+
+  for (const element of ratingElements) {
+    const productId = element.dataset.productRating;
+    if (!productId || element.dataset.ratingLoaded) continue;
+
+    element.dataset.ratingLoaded = "true";
+
+    try {
+      let data = productCardRatingCache.get(productId);
+
+      if (!data) {
+        const response = await fetch(
+          `/api/reviews?product_id=${encodeURIComponent(productId)}`
+        );
+        data = await response.json();
+
+        if (!response.ok || !data.success) continue;
+
+        productCardRatingCache.set(productId, data);
+      }
+
+      const total = Number(data.total || 0);
+
+      if (total > 0) {
+        element.textContent =
+          `⭐ ${Number(data.average_rating).toFixed(1)} (${total})`;
+        element.hidden = false;
+      }
+    } catch (error) {
+      console.error("Product card rating error:", error);
+    }
+  }
+}
+
+loadProductCardRatings();
+
+const productCardRatingObserver = new MutationObserver(() => {
+  loadProductCardRatings();
+});
+
+productCardRatingObserver.observe(document.body, {
+  childList: true,
+  subtree: true
+});
 })();
