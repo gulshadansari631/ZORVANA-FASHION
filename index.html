@@ -1524,7 +1524,33 @@ function goHome(){
 function focusSearch(){$('searchInput').focus();window.scrollTo({top:0,behavior:'smooth'});setNav('search')}
 function goCategories(){goHome();setNav('categories');setTimeout(()=>$('categoryNav').scrollIntoView({behavior:'smooth'}),100)}
 function goSearch(){goHome();setNav('search');setTimeout(focusSearch,100)}
-function toggleMenu(){goCategories()}
+
+function toggleMenu(){
+  const drawer=document.getElementById('categoryMenuDrawer');
+  const overlay=document.getElementById('categoryMenuOverlay');
+
+  drawer.classList.toggle('show');
+  overlay.classList.toggle('show');
+
+  document.body.style.overflow=
+    drawer.classList.contains('show')?'hidden':'';
+}
+
+function closeCategoryMenu(){
+  document.getElementById('categoryMenuDrawer').classList.remove('show');
+  document.getElementById('categoryMenuOverlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+
+function chooseMenuCategory(category){
+  closeCategoryMenu();
+
+  const button=[...document.querySelectorAll('#categoryNav button')]
+    .find(b=>b.textContent.trim().toLowerCase()===category.toLowerCase());
+
+  filterCategory(category,button||null);
+}
+
 
 function openProduct(id,update=true){
   const modalWasOpen=$('productModal').classList.contains('show');
