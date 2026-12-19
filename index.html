@@ -1435,6 +1435,129 @@ function showProductFilters(){
  renderGrid('productGrid',items,'No products found.');
  $('shop').scrollIntoView({behavior:'smooth'});
 }
+ 
+let selectedFilters = {};
+
+function showProductFilters(){
+  selectedFilters = {};
+  openFilterPanel();
+}
+
+function closeFilters(){
+  $('filterOverlay').classList.remove('show');
+}
+
+function openFilterPanel(){
+  $('filterOverlay').classList.add('show');
+  openFilterTab('category',
+    document.querySelector('.filter-tabs button'));
+}
+
+function openFilterTab(type,btn){
+  document.querySelectorAll('.filter-tabs button')
+    .forEach(b=>b.classList.remove('active'));
+
+  if(btn)btn.classList.add('active');
+
+  const options = {
+    category: ['Men','Women','Kids','Islamic Fashion',
+      'Footwear','Accessories','Electronics','Home & Kitchen'],
+    gender: ['Men','Women','Boys','Girls','Kids'],
+    size: [...new Set(allProducts.flatMap(p=>p.sizes||[]))],
+    price: ['Under ₹500','₹500 - ₹1000','Above ₹1000'],
+    rating: ['4★ & above','3★ & above','2★ & above'],
+    country: ['India']
+  };
+
+  const list = options[type] || [];
+
+  $('filterOptions').innerHTML =
+    '<h3>'+type.charAt(0).toUpperCase()+type.slice(1)+'</h3>' +
+    list.map(value=>`
+      <label>
+        <input type="checkbox"
+          value="${escapeHtml(value)}"
+          data-filter="${type}"
+          ${selectedFilters[type]?.includes(value)?'checked':''}>
+        ${escapeHtml(value)}
+      </label>
+    `).join('');
+
+  $('filterOptions').querySelectorAll('input').forEach(input=>{
+    input.onchange=()=>{
+      const key=input.dataset.filter;
+      selectedFilters[key] ||= [];
+
+      if(input.checked){
+        if(!selectedFilters[key].includes(input.value))
+          selectedFilters[key].push(input.value);
+      }else{
+        selectedFilters[key]=selectedFilters[key]
+          .filter(v=>v!==input.value);
+      }
+    };
+  });
+}
+
+function clearFilters(){
+  selectedFilters={};
+  openFilterTab('category',
+    document.querySelector('.filter-tabs button'));
+}
+
+function applyFilters(){
+  let items=[...allProducts];
+
+  if(selectedFilters.category?.length){
+    items=items.filter(p=>
+      selectedFilters.category.includes(p.category));
+  }
+
+  if(selectedFilters.gender?.length){
+    items=items.filter(p=>{
+      const value=[p.category,p.product_type,p.name]
+        .join(' ').toLowerCase();
+
+      return selectedFilters.gender.some(g=>{
+        if(g==='Men')return /men(?![a-z])|boys/.test(value);
+        if(g==='Women')return /women|girls/.test(value);
+        if(g==='Boys')return /boys/.test(value);
+        if(g==='Girls')return /girls/.test(value);
+        return /kids|child|baby/.test(value);
+      });
+    });
+  }
+
+  if(selectedFilters.size?.length){
+    items=items.filter(p=>
+      (p.sizes||[]).some(s=>selectedFilters.size.includes(s)));
+  }
+
+  if(selectedFilters.price?.length){
+    items=items.filter(p=>{
+      const price=Number(p.selling_price||0);
+      return selectedFilters.price.some(v=>{
+        if(v==='Under ₹500')return price<500;
+        if(v==='₹500 - ₹1000')return price>=500&&price<=1000;
+        return price>1000;
+      });
+    });
+  }
+
+  if(selectedFilters.country?.length){
+    items=items.filter(p=>
+      selectedFilters.country.some(c=>
+        String(p.additional_details?.['Country of Origin']||'')
+          .trim().toLowerCase()===c.toLowerCase()
+      )
+    );
+  }
+
+  renderGrid('productGrid',items,'No products found.');
+  closeFilters();
+  $('shop').scrollIntoView({behavior:'smooth'});
+}
+
 function filterCategory(c,btn){
  document.querySelectorAll('#categoryNav button').forEach(b=>b.classList.remove('active'));
  document.body.classList.remove(
