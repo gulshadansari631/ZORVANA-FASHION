@@ -1052,29 +1052,47 @@ function setNav(name){
  });
 }
 
+
 function filterCategory(c,btn){
  document.querySelectorAll('#categoryNav button').forEach(b=>b.classList.remove('active'));
  if(btn)btn.classList.add('active');
 
+ const categoriesWithSubcategories=[
+  'Men','Women','Kids','Islamic Fashion','Footwear',
+  'Electronics','Accessories','Home & Kitchen',
+  'Beauty & Personal Care','Sports & Fitness',
+  'Books & Stationery','Automobile Accessories',
+  'Pet Supplies','Daily Use'
+ ];
+
+ if(categoriesWithSubcategories.includes(c)){
+  showCategorySubcategories(c);
+  return;
+ }
+
+ $('subcategoryPanel').classList.remove('show');
+
  $('sectionTitle').textContent=c==='All'?'Latest Products':c+' Collection';
 
-  const seasons=['Summer','Winter','Monsoon','Spring / Autumn','All Season'];
+ const seasons=['Summer','Winter','Monsoon','Spring / Autumn','All Season'];
 
- const items = c === 'All'
-  ? allProducts
-  : seasons.includes(c)
-   ? allProducts.filter(p => {
-      const productSeason = String(p.season || 'All Season').toLowerCase();
-      return c === 'All Season'
-       ? productSeason === 'All Season'
-       : productSeason === c.toLowerCase() || productSeason === 'all season';
-     })
-   : allProducts.filter(p=>categoryIs(p,c));
+ const items=c==='All'
+  ?allProducts
+  :seasons.includes(c)
+   ?allProducts.filter(p=>{
+      const productSeason=String(p.season||'All Season').toLowerCase();
+      return c==='All Season'
+       ?productSeason==='All Season'
+       :productSeason===c.toLowerCase()||productSeason==='all season';
+    })
+   :allProducts.filter(p=>categoryIs(p,c));
 
  renderGrid('productGrid',items,'Is category mein abhi products nahi hain.');
  document.querySelectorAll('.home-section').forEach(s=>s.style.display='none');
  $('shop').scrollIntoView({behavior:'smooth'});
  setNav('categories');
+}
+
 }
 function selectCategory(c){
  const b=[...document.querySelectorAll('#categoryNav button')].find(x=>x.textContent.trim().toLowerCase()===c.toLowerCase());
