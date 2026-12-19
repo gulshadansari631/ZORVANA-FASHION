@@ -1097,7 +1097,7 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
 let allProducts=[],currentProduct=null,selectedSize='',wishlist=[];
 try{wishlist=JSON.parse(localStorage.getItem('zorvana_wishlist')||'[]');if(!Array.isArray(wishlist))wishlist=[]}catch(e){wishlist=[]}
 let cart=[];try{cart=JSON.parse(localStorage.getItem('zorvana_cart')||'[]');if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
-const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);if($('year'))$('year').textContent=new Date().getFullYear();
 
 function money(v){return '₹'+Number(v||0).toLocaleString('en-IN')}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
