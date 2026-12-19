@@ -1392,14 +1392,20 @@ function openFilterTab(type,btn){
   if(btn)btn.classList.add('active');
 
   const options = {
-    category: ['Men','Women','Kids','Islamic Fashion',
-      'Footwear','Accessories','Electronics','Home & Kitchen'],
-    gender: ['Men','Women','Boys','Girls','Kids'],
-    size: [...new Set(allProducts.flatMap(p=>p.sizes||[]))],
-    price: ['Under ₹500','₹500 - ₹1000','Above ₹1000'],
-    rating: ['4★ & above','3★ & above','2★ & above'],
-    country: ['India']
-  };
+  sort: [
+    'Price: Low to High',
+    'Price: High to Low',
+    'Newest First',
+    'Oldest First'
+  ],
+  category: ['Men','Women','Kids','Islamic Fashion',
+    'Footwear','Accessories','Electronics','Home & Kitchen'],
+  gender: ['Men','Women','Boys','Girls','Kids'],
+  size: [...new Set(allProducts.flatMap(p=>p.sizes||[]))],
+  price: ['Under ₹500','₹500 - ₹1000','Above ₹1000'],
+  rating: ['4★ & above','3★ & above','2★ & above'],
+  country: ['India']
+};
 
   const list = options[type] || [];
 
