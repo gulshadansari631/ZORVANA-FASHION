@@ -1481,7 +1481,7 @@ async function submitCustomerReview() {
   }
 }
 
-document.addEventListener("zorvana:product-opened", event => {
+window.addEventListener("zorvana:product-opened", event => {
   reviewProduct = event.detail?.product || null;
 
   if (reviewProduct?.id) {
