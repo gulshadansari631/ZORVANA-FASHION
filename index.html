@@ -388,6 +388,166 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
  .checkout{padding:0}.checkout-box{margin:0;border-radius:0;min-height:100vh;padding:22px 15px}
 }
 @media(min-width:701px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
+ 
+/* ===== ZORVANA CUSTOMER REVIEWS DESIGN ===== */
+.customer-reviews{
+  width:100%;
+  margin:24px 0 0;
+  padding:22px 18px;
+  background:#fff;
+  border-top:8px solid #f5f5f5;
+  color:#292929;
+}
+.customer-reviews h3{
+  font-size:22px;
+  margin:8px 0 22px;
+}
+.customer-reviews h4{
+  font-size:17px;
+  margin:18px 0 12px;
+}
+.review-summary{
+  display:grid;
+  grid-template-columns:145px 1fr;
+  gap:22px;
+  align-items:center;
+}
+.review-score{
+  border:1px solid #ddd;
+  border-radius:13px;
+  overflow:hidden;
+  text-align:center;
+  padding-bottom:12px;
+}
+.review-score strong{
+  display:block;
+  background:#078c69;
+  color:#fff;
+  font-size:32px;
+  padding:20px 5px;
+}
+.review-score span,.review-score small{
+  display:block;
+  color:#777;
+  margin-top:9px;
+  font-size:13px;
+}
+.review-breakdown{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+.review-bar-row{
+  display:grid;
+  grid-template-columns:75px 1fr 28px;
+  gap:8px;
+  align-items:center;
+  font-size:13px;
+  color:#555;
+}
+.review-bar-row b{
+  text-align:right;
+  color:#888;
+  font-weight:400;
+}
+.review-bar{
+  height:7px;
+  background:#e9e9ed;
+  border-radius:20px;
+  overflow:hidden;
+}
+.review-bar i{
+  display:block;
+  width:0;
+  height:100%;
+  background:#078c69;
+  border-radius:20px;
+}
+.review-photos-section{
+  margin-top:26px;
+  padding-top:18px;
+  border-top:1px solid #ddd;
+}
+.review-photos{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
+}
+.review-photos img{
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:10px;
+}
+.review-write{
+  margin-top:24px;
+  padding:16px;
+  background:#f8f8f8;
+  border-radius:12px;
+}
+.review-write select,
+.review-write textarea,
+.review-write input{
+  display:block;
+  width:100%;
+  margin:10px 0;
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:7px;
+  background:#fff;
+}
+.review-write textarea{
+  min-height:100px;
+  resize:vertical;
+}
+.review-write button{
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:7px;
+  background:#078c69;
+  color:#fff;
+  font-weight:700;
+}
+.reviews-list article{
+  padding:18px 0;
+  border-bottom:1px solid #ddd;
+}
+.reviews-list article strong{
+  font-size:15px;
+}
+.reviews-list article small{
+  color:#888;
+}
+#viewAllReviews{
+  margin-top:18px;
+  padding:12px 0;
+  border:0;
+  background:none;
+  color:#92278f;
+  font-weight:800;
+  font-size:15px;
+}
+@media(max-width:600px){
+  .customer-reviews{
+    padding:20px 12px;
+    margin-top:18px;
+  }
+  .customer-reviews h3{font-size:20px}
+  .review-summary{
+    grid-template-columns:112px 1fr;
+    gap:12px;
+  }
+  .review-score strong{font-size:27px;padding:18px 3px}
+  .review-bar-row{
+    grid-template-columns:65px 1fr 23px;
+    gap:5px;
+    font-size:11px;
+  }
+  .review-breakdown{gap:14px}
+  .review-photos{gap:7px}
+}
+
 </style>
 </head>
 <body>
