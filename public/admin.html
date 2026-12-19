@@ -1571,9 +1571,11 @@ async function saveProduct(){
         throw new Error("Notifications supported nahi hain.");
       }
 
-      if (!adminEmail || !adminPassword) {
-        throw new Error("Pehle Admin login karo.");
-      }
+  const currentUser = auth.currentUser;
+
+if (!currentUser || !currentUser.emailVerified) {
+  throw new Error("Admin session nahi mila. Dobara login karein.");
+}    
 
       adminPushOptInRequested = true;
 
