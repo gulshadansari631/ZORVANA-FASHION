@@ -1200,7 +1200,18 @@ async function deleteProduct(id){
     alert(error.message);
   }
 }
+function showOrderGroup(group){
+  const activeView = document.getElementById("activeOrdersView");
+  const cancelledView = document.getElementById("cancelledOrdersView");
 
+  if(group === "cancelled"){
+    activeView.style.display = "none";
+    cancelledView.style.display = "block";
+  } else {
+    cancelledView.style.display = "none";
+    activeView.style.display = "block";
+  }
+}
 async function showOrders(data){
  const box=document.getElementById("orders");
  const cancelledBox=document.getElementById("cancelledOrders");
