@@ -55,18 +55,40 @@ export async function onRequestGet({ request, env }) {
       ORDER BY created_at DESC, id DESC
     `).bind(productId).all();
 
+   
     const reviews = result.results || [];
     const total = reviews.length;
     const average = total
       ? reviews.reduce((sum, review) => sum + review.rating, 0) / total
       : 0;
 
+    const ratingResult = await env.DB.prepare(`
+      SELECT rating, COUNT(*) AS count
+      FROM reviews
+      WHERE product_id = ?
+      GROUP BY rating
+    `).bind(productId).all();
+
+    const ratingCounts = {
+      1: 0,
+      2: 0,
+      3: 0,
+      4: 0,
+      5: 0
+    };
+
+    for (const row of (ratingResult.results || [])) {
+      ratingCounts[row.rating] = row.count;
+    }
+
     return json({
       success: true,
       reviews,
       total,
-      average_rating: Number(average.toFixed(1))
+      average_rating: Number(average.toFixed(1)),
+      rating_counts: ratingCounts
     });
+ 
   } catch (error) {
     return json({
       success: false,
