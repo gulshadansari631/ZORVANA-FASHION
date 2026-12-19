@@ -517,35 +517,52 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
  <div id="relatedProducts" class="products"></div>
 </div>
    </div>
+  
+<section id="customerReviews" class="customer-reviews">
+  <h3>Customer Ratings & Reviews</h3>
+
+  <div class="review-summary">
+    <div class="review-score">
+      <strong id="reviewAverage">0.0 ★</strong>
+      <span id="reviewCount">0 ratings</span>
+      <small id="reviewTotal">0 reviews</small>
+    </div>
+
+    <div class="review-breakdown" id="reviewBreakdown">
+      <div class="review-bar-row"><span>Very Good</span><div class="review-bar"><i></i></div><b>0</b></div>
+      <div class="review-bar-row"><span>Good</span><div class="review-bar"><i></i></div><b>0</b></div>
+      <div class="review-bar-row"><span>Okay</span><div class="review-bar"><i></i></div><b>0</b></div>
+      <div class="review-bar-row"><span>Bad</span><div class="review-bar"><i></i></div><b>0</b></div>
+      <div class="review-bar-row"><span>Very Bad</span><div class="review-bar"><i></i></div><b>0</b></div>
+    </div>
   </div>
- <section id="customerReviews" class="customer-reviews">
-  <h3>Customer Reviews & Ratings</h3>
-  <div id="reviewAverage">0.0 ★</div>
-  <p id="reviewCount">No reviews yet</p>
 
-  <h4>Write Your Review</h4>
-  <select id="reviewRating">
-    <option value="5">5 Stars</option>
-    <option value="4">4 Stars</option>
-    <option value="3">3 Stars</option>
-    <option value="2">2 Stars</option>
-    <option value="1">1 Star</option>
-  </select>
+  <div class="review-photos-section">
+    <h4>Real Customer Photos</h4>
+    <div id="reviewPhotos" class="review-photos"></div>
+  </div>
 
-  <textarea id="reviewComment"
-    placeholder="Write your experience..."></textarea>
+  <div class="review-write">
+    <h4>Write Your Review</h4>
+    <select id="reviewRating">
+      <option value="5">5 Stars</option>
+      <option value="4">4 Stars</option>
+      <option value="3">3 Stars</option>
+      <option value="2">2 Stars</option>
+      <option value="1">1 Star</option>
+    </select>
+    <textarea id="reviewComment" placeholder="Write your experience..."></textarea>
+    <input id="reviewPhoto" type="file" accept="image/*">
+    <button type="button" id="submitReviewBtn">SUBMIT REVIEW</button>
+    <p id="reviewMessage"></p>
+  </div>
 
-  <input id="reviewPhoto" type="file" accept="image/*">
-
-  <button type="button" id="submitReviewBtn">
-    SUBMIT REVIEW
-  </button>
-
-  <p id="reviewMessage"></p>
-  <div id="reviewsList"></div>
+  <div id="reviewsList" class="reviews-list"></div>
+  <button type="button" id="viewAllReviews" style="display:none">VIEW ALL REVIEWS</button>
 </section>
- </div>
 </div>
+</div>
+
 <div class="checkout" id="checkoutPanel"><div class="checkout-box">
  <button class="close" onclick="closeCheckout()">×</button><h2>Complete Your Order</h2>
  <form name="orders" id="orderForm">
