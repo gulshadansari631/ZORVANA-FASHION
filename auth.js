@@ -1493,7 +1493,29 @@ document.getElementById("submitReviewBtn")?.addEventListener(
   "click",
   submitCustomerReview
 );
+// VIEW ALL REVIEWS BUTTON
+document.getElementById("viewAllReviews")?.addEventListener("click", function () {
+  const list = document.getElementById("reviewsList");
+  if (!list) return;
 
+  const hiddenReviews = list.querySelectorAll("article[hidden]");
+
+  if (hiddenReviews.length) {
+    hiddenReviews.forEach(review => {
+      review.hidden = false;
+    });
+
+    this.textContent = "SHOW LESS";
+  } else {
+    const reviews = list.querySelectorAll("article");
+
+    reviews.forEach((review, index) => {
+      review.hidden = index >= 3;
+    });
+
+    this.textContent = "VIEW ALL REVIEWS";
+  }
+});
 // ================= END CUSTOMER REVIEWS =================
 
 })();
