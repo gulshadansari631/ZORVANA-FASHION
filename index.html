@@ -1207,15 +1207,7 @@ const subcategories={
 };
 
  const list=subcategories[category]||[];
-  if(category==='Islamic Fashion'){
-  $('subcategoryPanel').classList.remove('show');
-  $('subcategoryList').innerHTML='';
-  $('sectionTitle').textContent='Islamic Fashion Products';
-  renderGrid('productGrid',getMainCategoryProducts(category),'No Islamic Fashion products available.');
-  $('shop').scrollIntoView({behavior:'smooth'});
-  setNav('categories');
-  return;
-  }
+  
 
  $('subcategoryTitle').textContent=category+' Categories';
 
