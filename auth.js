@@ -1214,6 +1214,7 @@ window.openProfile = function() {
         </div>
         <div class="zv-status">${cancelled?"Order Cancelled":safe(status)}</div>
         ${track}
+        
       </section>
       ${["PIN Verification Pending", "Confirmed"].includes(status) ? `
         <section class="zv-panel">
@@ -1263,7 +1264,68 @@ window.openProfile = function() {
         <b>Order Updates</b>${history}
       </section>
     `);
+    const detailCancelBtn = document.getElementById("detailCancelBtn");
+    const detailCancelPanel = document.getElementById("detailCancelPanel");
+    const detailConfirmCancel = document.getElementById("detailConfirmCancel");
 
+    if (detailCancelBtn && detailCancelPanel && detailConfirmCancel) {
+      detailCancelBtn.onclick = () => {
+        detailCancelPanel.style.display =
+          detailCancelPanel.style.display === "none" ? "block" : "none";
+      };
+
+      detailConfirmCancel.onclick = async () => {
+        const selectedReason =
+          document.getElementById("detailCancelReason").value;
+
+        const otherReason =
+          document.getElementById("detailCancelOther").value.trim();
+
+        const reason = selectedReason === "Other"
+          ? otherReason
+          : selectedReason;
+
+        if (!reason) {
+          alert("Please select or enter a cancellation reason.");
+          return;
+        }
+
+        if (!confirm("Are you sure you want to cancel this order?")) return;
+
+        detailConfirmCancel.disabled = true;
+        detailConfirmCancel.textContent = "PLEASE WAIT...";
+
+        try {
+          const cancelToken = await currentUser.getIdToken();
+
+          const response = await fetch("/api/orders", {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + cancelToken
+            },
+            body: JSON.stringify({
+              id: o.id,
+              cancel_reason: reason
+            })
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.error || "Cancellation failed");
+          }
+
+          alert("Order cancelled successfully.");
+          ordersPage();
+
+        } catch (error) {
+          alert(error.message);
+          detailConfirmCancel.disabled = false;
+          detailConfirmCancel.textContent = "CONFIRM CANCELLATION";
+        }
+      };
+    }
     document.getElementById("zvBack").onclick=ordersPage;
   }
 
