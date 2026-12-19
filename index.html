@@ -1215,7 +1215,7 @@ function showGenderFilter(){
  let items=[...allProducts];
 
  if(choice==='1'){
-  items=items.filter(p=>/men|boy/i.test(
+  items=items.filter(p=>/men(?![a-z])|boys?/i.test(
    [p.category,p.product_type,p.name].join(' ')
   ));
  }else if(choice==='2'){
