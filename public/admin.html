@@ -1481,7 +1481,12 @@ async function saveProduct(){
   async function subscribeToAdminPush() {
     if (adminPushRegistrationInProgress) return;
     if (Notification.permission !== "granted") return;
-    if (!adminEmail || !adminPassword) return;
+    const currentUser = auth.currentUser;
+
+if (!currentUser || !currentUser.emailVerified) {
+  status.textContent = "Admin session nahi mila. Dobara login karein.";
+  return;
+}
 
     adminPushRegistrationInProgress = true;
     button.disabled = true;
