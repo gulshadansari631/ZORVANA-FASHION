@@ -1289,6 +1289,13 @@ function showProductFilters(){
 }
 function filterCategory(c,btn){
  document.querySelectorAll('#categoryNav button').forEach(b=>b.classList.remove('active'));
+ document.body.classList.remove(
+  'orders-view',
+  'zv-page-mode',
+  'zv-account-view',
+  'zv-orders-view',
+  'zv-detail-view'
+);
  if(btn)btn.classList.add('active');
 
  const categoriesWithSubcategories=[
