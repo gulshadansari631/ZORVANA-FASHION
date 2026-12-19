@@ -1497,7 +1497,27 @@ function applyFilters(){
       )
     );
   }
+  if(selectedFilters.sort?.length){
+    const sort = selectedFilters.sort[0];
 
+    if(sort==='Price: Low to High'){
+      items.sort((a,b)=>
+        Number(a.selling_price||0)-Number(b.selling_price||0)
+      );
+    }else if(sort==='Price: High to Low'){
+      items.sort((a,b)=>
+        Number(b.selling_price||0)-Number(a.selling_price||0)
+      );
+    }else if(sort==='Newest First'){
+      items.sort((a,b)=>
+        new Date(b.created_at||0)-new Date(a.created_at||0)
+      );
+    }else if(sort==='Oldest First'){
+      items.sort((a,b)=>
+        new Date(a.created_at||0)-new Date(b.created_at||0)
+      );
+    }
+  }
   renderGrid('productGrid',items,'No products found.');
   closeFilters();
   $('shop').scrollIntoView({behavior:'smooth'});
