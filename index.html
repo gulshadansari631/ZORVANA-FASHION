@@ -1375,10 +1375,14 @@ function closeFilters(){
   $('filterOverlay').classList.remove('show');
 }
 
-function openFilterPanel(){
+function openFilterPanel(type='category'){
   $('filterOverlay').classList.add('show');
-  openFilterTab('category',
-    document.querySelector('.filter-tabs button'));
+
+  const btn = document.querySelector(
+    `.filter-tabs button[onclick="openFilterTab('${type}',this)"]`
+  );
+
+  openFilterTab(type,btn);
 }
 
 function openFilterTab(type,btn){
