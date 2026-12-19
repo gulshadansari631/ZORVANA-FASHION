@@ -1214,7 +1214,11 @@ window.openProfile = function() {
         </div>
         <div class="zv-status">${cancelled?"Order Cancelled":safe(status)}</div>
         ${track}
-        
+        ${cancelled && o.cancel_reason ? `
+  <div style="margin-top:8px;color:#555;font-size:13px">
+    <b>Cancellation Reason:</b> ${safe(o.cancel_reason)}
+  </div>
+` : ""}
       </section>
       ${["PIN Verification Pending", "Confirmed"].includes(status) ? `
         <section class="zv-panel">
