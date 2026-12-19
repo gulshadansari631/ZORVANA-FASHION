@@ -1354,86 +1354,13 @@ function setNav(name){
 }
 
 function sortProducts(){
- const choice=prompt(
-  'SORT PRODUCTS:\n1. Price: Low to High\n2. Price: High to Low\n3. Reverse Current Order'
- );
- if(!choice)return;
-
- let items=[...allProducts];
-
- if(choice==='1'){
-  items.sort((a,b)=>Number(a.selling_price||0)-Number(b.selling_price||0));
- }else if(choice==='2'){
-  items.sort((a,b)=>Number(b.selling_price||0)-Number(a.selling_price||0));
- }else if(choice==='3'){
-  items.reverse();
- }else{
-  alert('Please select 1, 2 or 3.');
-  return;
- }
-
- $('sectionTitle').textContent='Sorted Products';
- renderGrid('productGrid',items,'No products available.');
- $('shop').scrollIntoView({behavior:'smooth'});
+  selectedFilters = {};
+  openFilterPanel('sort');
 }
 
 function showGenderFilter(){
- const choice=prompt(
-  'SELECT CATEGORY:\n1. Men\n2. Women\n3. Kids\n4. All Products'
- );
- if(!choice)return;
-
- let items=[...allProducts];
-
- if(choice==='1'){
-  items=items.filter(p=>/men(?![a-z])|boys?/i.test(
-   [p.category,p.product_type,p.name].join(' ')
-  ));
- }else if(choice==='2'){
-  items=items.filter(p=>/women|girls?/i.test(
-   [p.category,p.product_type,p.name].join(' ')
-  ));
- }else if(choice==='3'){
-  items=items.filter(p=>/kids|kid|children|child|baby/i.test(
-   [p.category,p.product_type,p.name].join(' ')
-  ));
- }else if(choice!=='4'){
-  alert('Please select 1, 2, 3 or 4.');
-  return;
- }
-
- $('sectionTitle').textContent='Filtered Products';
- renderGrid('productGrid',items,'No products found.');
- $('shop').scrollIntoView({behavior:'smooth'});
-}
-
-function showProductFilters(){
- const choice=prompt(
-  'FILTER PRODUCTS:\n1. Under ₹500\n2. ₹500 - ₹1000\n3. Above ₹1000\n4. Discounted Products\n5. All Products'
- );
- if(!choice)return;
-
- let items=[...allProducts];
-
- if(choice==='1'){
-  items=items.filter(p=>Number(p.selling_price||0)<500);
- }else if(choice==='2'){
-  items=items.filter(p=>{
-   const price=Number(p.selling_price||0);
-   return price>=500&&price<=1000;
-  });
- }else if(choice==='3'){
-  items=items.filter(p=>Number(p.selling_price||0)>1000);
- }else if(choice==='4'){
-  items=items.filter(p=>Number(p.discount||0)>0);
- }else if(choice!=='5'){
-  alert('Please select 1 to 5.');
-  return;
- }
-
- $('sectionTitle').textContent='Filtered Products';
- renderGrid('productGrid',items,'No products found.');
- $('shop').scrollIntoView({behavior:'smooth'});
+  selectedFilters = {};
+  openFilterPanel('gender');
 }
  
 let selectedFilters = {};
