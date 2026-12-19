@@ -1492,6 +1492,7 @@ if (!currentUser || !currentUser.emailVerified) {
     button.disabled = true;
 
     try {
+     const idToken = await currentUser.getIdToken();
       status.textContent = "Firebase connect ho raha hai...";
 
       if (!window.firebase) {
@@ -1530,8 +1531,7 @@ if (!currentUser || !currentUser.emailVerified) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-Admin-Email": adminEmail,
-          "X-Admin-Password": adminPassword
+          "Authorization": "Bearer " + idToken
         },
         body: JSON.stringify({ token })
       });
