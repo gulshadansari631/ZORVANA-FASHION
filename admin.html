@@ -385,13 +385,23 @@ button{padding:11px 15px;border:0;border-radius:6px;background:#2874f0;color:whi
  <button onclick="clearAllOldOrders()" style="background:#dc2626;color:white;margin:10px 0;">
 CLEAR ALL OLD ORDERS
 </button>
-<h3>Active Orders</h3>
-<div id="orders">Loading orders...</div>
+<div style="display:flex;gap:10px;margin:15px 0;">
+  <button onclick="showOrderGroup('active')">
+    ACTIVE ORDERS
+  </button>
+  <button onclick="showOrderGroup('cancelled')">
+    CANCELLED ORDERS
+  </button>
+</div>
 
-<hr>
-<h3>Cancelled Orders</h3>
-<div id="cancelledOrders">
-  Loading cancelled orders...
+<div id="activeOrdersView">
+  <h3>Active Orders</h3>
+  <div id="orders">Loading orders...</div>
+</div>
+
+<div id="cancelledOrdersView" style="display:none">
+  <h3>Cancelled Orders</h3>
+  <div id="cancelledOrders">Loading cancelled orders...</div>
 </div>
 </section>
  
