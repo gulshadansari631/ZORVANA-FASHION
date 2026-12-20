@@ -157,7 +157,69 @@ body.orders-view{background:#f6f6f6}
   border-radius:5px;
   margin-top:-18px;
 }
+/* ZORVANA CHECKOUT DESIGN */
+#checkoutAddressPanel{
+  border:1px solid #f1c5ce;
+  background:#fff8f9;
+}
 
+#checkoutAddressPanel h3{
+  color:#d71936;
+  font-size:16px;
+  margin-bottom:12px;
+}
+
+#checkoutAddressPanel .addressCard{
+  box-shadow:0 3px 12px #d7193610;
+  transition:all .2s ease;
+}
+
+#checkoutAddressPanel .addressCard.selected{
+  border:2px solid #d71936;
+  background:#fff1f3;
+}
+
+#checkoutAddressPanel .addressAdd{
+  font-weight:700;
+  border-radius:12px;
+}
+
+#checkoutAddressPanel .addressActions button{
+  flex:1;
+  min-width:0;
+}
+
+.zv-checkout-steps{
+  background:#fff1f3;
+  padding:14px 8px;
+  border-radius:12px;
+}
+
+.zv-step{
+  font-weight:700;
+}
+
+#checkoutAddressPanel input:focus,
+#checkoutAddressPanel textarea:focus{
+  outline:none;
+  border:1px solid #d71936;
+  box-shadow:0 0 0 3px #d7193615;
+}
+
+@media(max-width:480px){
+  #checkoutAddressPanel{
+    padding:12px;
+  }
+
+  #checkoutAddressPanel .addressActions{
+    gap:7px;
+  }
+
+  .zv-step{
+    min-width:55px;
+    font-size:11px;
+  }
+}
 `;
 
 document.head.appendChild(style);
