@@ -510,8 +510,13 @@ if (checkoutForm) {
     "pincode"
   ].forEach(name => {
     const field = checkoutForm.querySelector(`[name="${name}"]`);
-    if (field) {
-      
+        if (field) {
+      field.style.display = "none";
+
+      const label = field.previousElementSibling;
+      if (label && label.tagName === "LABEL") {
+        label.style.display = "none";
+      }
     }
   });
   function fillCheckoutAddress(a) {
