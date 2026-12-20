@@ -616,15 +616,23 @@ if (checkoutForm) {
     "pincode"
   ];
 
-  addressFields.forEach(name => {
+   addressFields.forEach(name => {
     const field = form.querySelector(`[name="${name}"]`);
-    if (field) {
-      const wrapper = field.closest(".form-group") || field.parentElement;
-      if (wrapper && wrapper !== addressSection) {
-        addressSection.appendChild(wrapper);
-      }
+    if (!field) return;
+
+    const label = field.previousElementSibling;
+    const wrapper = document.createElement("div");
+    wrapper.className = "zor-field-group";
+
+    if (label && label.tagName === "LABEL") {
+      addressSection.appendChild(wrapper);
+      wrapper.appendChild(label);
+      wrapper.appendChild(field);
+    } else {
+      addressSection.appendChild(wrapper);
+      wrapper.appendChild(field);
     }
-  });
+  }); 
 
   // Payment section
   paymentSection.innerHTML = `
