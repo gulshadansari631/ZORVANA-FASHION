@@ -150,15 +150,20 @@ export async function onRequestPost({ request, env }) {
       return json({ success: false, message: "Product not found" }, 404);
     }
 
+    
     // Only customers with a delivered order can review.
+    // Use product_id for new orders and product name for legacy orders.
     const deliveredOrder = await env.DB.prepare(`
       SELECT customer_name
       FROM orders
       WHERE customer_uid = ?
-        AND product = ?
-        AND LOWER(status) = 'delivered'
+        AND LOWER(TRIM(status)) = 'delivered'
+        AND (
+          product_id = ?
+          OR (product_id IS NULL AND product = ?)
+        )
       LIMIT 1
-    `).bind(user.uid, product.name).first();
+    `).bind(user.uid, productId, product.name).first();
 
     if (!deliveredOrder) {
       return json({
@@ -167,11 +172,26 @@ export async function onRequestPost({ request, env }) {
       }, 403);
     }
 
-    // No one-review restriction: unlimited reviews are allowed.
+    // Allow only one review per customer for each product.
+    const existingReview = await env.DB.prepare(`
+      SELECT id
+      FROM reviews
+      WHERE product_id = ? AND customer_uid = ?
+      LIMIT 1
+    `).bind(productId, user.uid).first();
+
+    if (existingReview) {
+      return json({
+        success: false,
+        message: "You have already reviewed this product"
+      }, 409);
+    }
+
+    // Publish immediately. No admin approval required.
     const result = await env.DB.prepare(`
       INSERT INTO reviews
-        (product_id, customer_uid, customer_name, rating, comment, image_url)
-      VALUES (?, ?, ?, ?, ?, ?)
+        (product_id, customer_uid, customer_name, rating, comment, image_url, status)
+      VALUES (?, ?, ?, ?, ?, ?, 'published')
     `).bind(
       productId,
       user.uid,
@@ -186,6 +206,7 @@ export async function onRequestPost({ request, env }) {
       message: "Review published successfully",
       review_id: result.meta?.last_row_id
     }, 201);
+
   } catch (error) {
     return json({
       success: false,
