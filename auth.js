@@ -511,12 +511,7 @@ if (checkoutForm) {
   ].forEach(name => {
     const field = checkoutForm.querySelector(`[name="${name}"]`);
     if (field) {
-      field.hidden = true;
-
-      const label = field.previousElementSibling;
-      if (label && label.tagName === "LABEL") {
-        label.hidden = true;
-      }
+      
     }
   });
   function fillCheckoutAddress(a) {
