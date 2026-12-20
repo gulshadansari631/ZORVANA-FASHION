@@ -119,6 +119,45 @@ body.orders-view{background:#f6f6f6}
   margin-top:12px;
 }
 
+
+.zv-checkout-steps{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  gap:5px;
+  margin:8px 0 22px;
+}
+.zv-step{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  min-width:58px;
+  color:#d71936;
+  font-size:12px;
+}
+.zv-step span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:#d71936;
+  color:#fff;
+  font-size:17px;
+  font-weight:bold;
+}
+.zv-step-line{
+  height:3px;
+  flex:1;
+  max-width:75px;
+  background:#d71936;
+  border-radius:5px;
+  margin-top:-18px;
+}
+
 `;
 
 document.head.appendChild(style);
