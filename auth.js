@@ -1205,6 +1205,7 @@ const delivered = String(o.status || "").trim().toLowerCase() === "delivered";
     if(!o)return;
 
     const status=o.status||"Pending";
+    const cancelled = String(status).trim().toLowerCase() === "cancelled";
     const idx=statusIndex(status);
     const orderProductName = String(o.product || "")
   .replace(/\s*\(Qty:\s*\d+\)\s*$/i, "")
