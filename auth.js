@@ -417,7 +417,27 @@ if (checkoutForm) {
   }
 
   async function showCheckoutAddresses() {
-    addressPanel.innerHTML = "<h3>Delivering to</h3>";
+    
+addressPanel.innerHTML = `
+  <div class="zv-checkout-steps">
+    <div class="zv-step">
+      <span>✓</span>
+      <b>Address</b>
+    </div>
+    <div class="zv-step-line"></div>
+    <div class="zv-step">
+      <span>✓</span>
+      <b>Payment</b>
+    </div>
+    <div class="zv-step-line"></div>
+    <div class="zv-step">
+      <span>✓</span>
+      <b>Confirm</b>
+    </div>
+  </div>
+  <h3>Delivering to</h3>
+`;
+
 
     if (!currentUser) {
       addressPanel.innerHTML += "<p>Please login to manage saved addresses.</p>";
