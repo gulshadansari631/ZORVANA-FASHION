@@ -522,7 +522,227 @@ if (checkoutForm) {
 
   window.showCheckoutAddresses = showCheckoutAddresses;
 }
+// ===============================
+// THREE STEP CHECKOUT
+// ===============================
 
+(function () {
+  const form = document.querySelector('form[name="orders"]');
+  if (!form) return;
+
+  const orderButton = document.getElementById("orderButton");
+  if (!orderButton) return;
+
+  let currentStep = 1;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .zor-stepper {
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      margin:20px 0;
+    }
+    .zor-step {
+      flex:1;
+      text-align:center;
+      padding:12px 5px;
+      border-radius:8px;
+      background:#eee;
+      color:#555;
+      font-weight:600;
+    }
+    .zor-step.active {
+      background:#16853c;
+      color:white;
+    }
+    .zor-panel {
+      display:none;
+      padding:15px 0;
+    }
+    .zor-panel.active {
+      display:block;
+    }
+    .zor-actions {
+      display:flex;
+      gap:10px;
+      margin-top:20px;
+    }
+    .zor-actions button {
+      flex:1;
+      padding:13px;
+      border:0;
+      border-radius:6px;
+      cursor:pointer;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const stepper = document.createElement("div");
+  stepper.className = "zor-stepper";
+  stepper.innerHTML = `
+    <div class="zor-step active">1. ADDRESS</div>
+    <div class="zor-step">2. PAYMENT</div>
+    <div class="zor-step">3. CONFIRM</div>
+  `;
+
+  const panels = document.createElement("div");
+  panels.innerHTML = `
+    <section class="zor-panel" id="zorAddress"></section>
+    <section class="zor-panel" id="zorPayment"></section>
+    <section class="zor-panel" id="zorConfirm"></section>
+  `;
+
+  form.prepend(stepper);
+  form.insertBefore(panels, orderButton);
+
+  const addressPanel = document.getElementById("checkoutAddressPanel");
+  const addressSection = document.getElementById("zorAddress");
+  const paymentSection = document.getElementById("zorPayment");
+  const confirmSection = document.getElementById("zorConfirm");
+
+  // Move saved address panel into step 1
+  if (addressPanel) {
+    addressSection.prepend(addressPanel);
+  }
+
+  // Move address fields into step 1
+  const addressFields = [
+    "customer_name",
+    "phone",
+    "address",
+    "state",
+    "district",
+    "pincode"
+  ];
+
+  addressFields.forEach(name => {
+    const field = form.querySelector(`[name="${name}"]`);
+    if (field) {
+      const wrapper = field.closest(".form-group") || field.parentElement;
+      if (wrapper && wrapper !== addressSection) {
+        addressSection.appendChild(wrapper);
+      }
+    }
+  });
+
+  // Payment section
+  paymentSection.innerHTML = `
+    <h3>Payment Method</h3>
+    <div class="zor-payment-card">
+      <strong>Cash on Delivery (COD)</strong>
+      <p>Pay when your order is delivered.</p>
+    </div>
+  `;
+
+  // Confirmation section
+  confirmSection.innerHTML = `
+    <h3>Review Your Order</h3>
+    <div id="zorOrderSummary"></div>
+    <p>Please check your delivery details and payment method before placing the order.</p>
+  `;
+
+  const actions = document.createElement("div");
+  actions.className = "zor-actions";
+  actions.innerHTML = `
+    <button type="button" id="zorBack">BACK</button>
+    <button type="button" id="zorNext">CONTINUE</button>
+  `;
+  form.insertBefore(actions, orderButton);
+
+  const steps = [...stepper.querySelectorAll(".zor-step")];
+
+  function showStep(step) {
+    currentStep = step;
+
+    [addressSection, paymentSection, confirmSection].forEach((panel, index) => {
+      panel.classList.toggle("active", index + 1 === step);
+    });
+
+    steps.forEach((item, index) => {
+      item.classList.toggle("active", index + 1 === step);
+    });
+
+    document.getElementById("zorBack").style.display =
+      step === 1 ? "none" : "block";
+
+    document.getElementById("zorNext").style.display =
+      step === 3 ? "none" : "block";
+
+    orderButton.style.display = step === 3 ? "block" : "none";
+
+    if (step === 3) {
+      const summary = document.getElementById("zorOrderSummary");
+      const names = {
+        customer_name: "Name",
+        phone: "Phone",
+        address: "Address",
+        district: "District",
+        state: "State",
+        pincode: "PIN Code"
+      };
+
+      summary.innerHTML = "";
+
+      Object.entries(names).forEach(([name, label]) => {
+        const field = form.querySelector(`[name="${name}"]`);
+        const p = document.createElement("p");
+        p.textContent = label + ": " + (field?.value || "Not entered");
+        summary.appendChild(p);
+      });
+
+      const payment = document.createElement("p");
+      payment.textContent = "Payment: Cash on Delivery";
+      summary.appendChild(payment);
+    }
+  }
+
+  function validateAddress() {
+    for (const name of addressFields) {
+      const field = form.querySelector(`[name="${name}"]`);
+      if (!field || !field.value.trim()) {
+        alert("Please complete all delivery address details.");
+        field?.focus();
+        return false;
+      }
+    }
+
+    const phone = form.querySelector('[name="phone"]').value.trim();
+    const pin = form.querySelector('[name="pincode"]').value.trim();
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+      alert("Enter a valid 10 digit mobile number.");
+      return false;
+    }
+
+    if (!/^[0-9]{6}$/.test(pin)) {
+      alert("Enter a valid 6 digit PIN code.");
+      return false;
+    }
+
+    return true;
+  }
+
+  document.getElementById("zorNext").onclick = () => {
+    if (currentStep === 1 && !validateAddress()) return;
+    showStep(currentStep + 1);
+  };
+
+  document.getElementById("zorBack").onclick = () => {
+    if (currentStep > 1) showStep(currentStep - 1);
+  };
+
+  // Prevent order submission before final confirmation
+  form.addEventListener("submit", event => {
+    if (currentStep !== 3) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      alert("Please complete all 3 checkout steps.");
+    }
+  }, true);
+
+  showStep(1);
+})();
 // LOGIN STATE
 
 function updateLoginUI(user) {
