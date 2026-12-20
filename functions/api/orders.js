@@ -208,15 +208,6 @@ async function saveOrder(env, customerUid, customer, item) {
   return orderId;
 }
 
-  const orderId = result.meta.last_row_id;
-
-  await env.DB.prepare(`
-    INSERT INTO order_tracking (order_id, status)
-    VALUES (?, 'PIN Verification Pending')
-  `).bind(orderId).run();
-
-  return orderId;
-}
 
 export async function onRequest(context) {
   const { request, env } = context;
