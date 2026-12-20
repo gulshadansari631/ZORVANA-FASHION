@@ -1318,6 +1318,64 @@ const withinReturnWindow =
           </div>
         </section>
       ` : ""}
+      
+      ${withinReturnWindow ? `
+        <section class="zv-panel">
+          <b>After Delivery Options</b>
+
+          ${o.post_delivery_cancel_status ? `
+            <p>Cancellation Request: ${safe(o.post_delivery_cancel_status)}</p>
+          ` : `
+            <button id="postCancelBtn"
+              style="background:#d32f2f;color:white;padding:12px;border:0;border-radius:6px;width:100%;margin-top:10px">
+              CANCEL ORDER
+            </button>
+            <div id="postCancelPanel" style="display:none">
+              <select id="postCancelReason" style="width:100%;padding:12px;margin-top:10px">
+                <option value="">Select cancellation reason</option>
+                <option>Ordered by mistake</option>
+                <option>No longer needed</option>
+                <option>Found a better product</option>
+                <option>Other</option>
+              </select>
+              <textarea id="postCancelOther" placeholder="Enter your reason"
+                style="width:100%;padding:10px;margin-top:8px;box-sizing:border-box"></textarea>
+              <button id="postCancelSubmit"
+                style="background:#d32f2f;color:white;padding:12px;border:0;border-radius:6px;width:100%;margin-top:8px">
+                SUBMIT REQUEST
+              </button>
+            </div>
+          `}
+
+          ${o.return_status ? `
+            <p>Return Request: ${safe(o.return_status)}</p>
+          ` : `
+            <button id="returnOrderBtn"
+              style="background:#222;color:white;padding:12px;border:0;border-radius:6px;width:100%;margin-top:10px">
+              RETURN ORDER
+            </button>
+            <div id="returnOrderPanel" style="display:none">
+              <select id="returnReason" style="width:100%;padding:12px;margin-top:10px">
+                <option value="">Select return reason</option>
+                <option>Wrong product received</option>
+                <option>Damaged product received</option>
+                <option>Different from description</option>
+                <option>Size or fitting issue</option>
+                <option>Poor quality</option>
+                <option>Received incomplete product</option>
+                <option>Other</option>
+              </select>
+              <textarea id="returnOther" placeholder="Enter your reason"
+                style="width:100%;padding:10px;margin-top:8px;box-sizing:border-box"></textarea>
+              <button id="returnOrderSubmit"
+                style="background:#222;color:white;padding:12px;border:0;border-radius:6px;width:100%;margin-top:8px">
+                SUBMIT RETURN REQUEST
+              </button>
+            </div>
+          `}
+        </section>
+      ` : ""}
+
       ${o.expected_delivery&&!cancelled?`
         <section class="zv-panel">
           <div class="zv-detail-label">EXPECTED DELIVERY</div>
