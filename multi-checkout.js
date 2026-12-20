@@ -13,12 +13,13 @@
 
       if (!product) return null;
 
-      const qty = Math.max(1, Number(item.qty) || 1);
-      const unitPrice = Number(product.selling_price) || 0;
-
       return {
-        product: product.name + (qty > 1 ? " (Qty: " + qty + ")" : ""),
-        size: item.size || "Not applicable",
+  product_id: product.id,
+  product: product.name + (qty > 1 ? " (Qty: " + qty + ")" : ""),
+  size: item.size || "Not applicable",
+  image: productImage(product),
+  price: "₹" + (unitPrice * qty).toFixed(2)
+};
         image: productImage(product),
         price: "₹" + (unitPrice * qty).toFixed(2)
       };
