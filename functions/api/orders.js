@@ -359,8 +359,116 @@ export async function onRequest(context) {
 const customerUid = isAdmin ? null : await verifyCustomer(request, env);
 
       if (customerUid) {
-        const body = await request.json();
-        const id = Number(body.id);
+       const body = await request.json();
+const id = Number(body.id); 
+        const action = String(body.action || "");
+
+        if (action === "return" || action === "post_delivery_cancel") {
+          const requestReason = clean(body.reason, 300);
+
+          if (!Number.isInteger(id) || id <= 0 || !requestReason) {
+            return Response.json(
+              { error: "Invalid order ID or reason." },
+              { status: 400 }
+            );
+          }
+
+          const orderResult = await env.DB.prepare(`
+            SELECT id, status, return_status, post_delivery_cancel_status
+            FROM orders
+            WHERE id = ? AND customer_uid = ?
+          `).bind(id, customerUid).first();
+
+          if (!orderResult) {
+            return Response.json(
+              { error: "Order not found." },
+              { status: 404 }
+            );
+          }
+
+          if (String(orderResult.status).toLowerCase() !== "delivered") {
+            return Response.json(
+              { error: "This option is available only after delivery." },
+              { status: 400 }
+            );
+          }
+
+          const delivery = await env.DB.prepare(`
+            SELECT updated_at
+            FROM order_tracking
+            WHERE order_id = ? AND status = 'Delivered'
+            ORDER BY id DESC
+            LIMIT 1
+          `).bind(id).first();
+
+          const deliveredAt = Date.parse(delivery?.updated_at || "");
+
+          if (!Number.isFinite(deliveredAt)) {
+            return Response.json(
+              { error: "Delivery date could not be verified." },
+              { status: 400 }
+            );
+          }
+
+          if (Date.now() > deliveredAt + 48 * 60 * 60 * 1000) {
+            return Response.json(
+              { error: "The 48-hour request window has expired." },
+              { status: 400 }
+            );
+          }
+
+          let result;
+
+          if (action === "return") {
+            if (orderResult.return_status) {
+              return Response.json(
+                { error: "A return request already exists." },
+                { status: 400 }
+              );
+            }
+
+            result = await env.DB.prepare(`
+              UPDATE orders
+              SET return_status = 'Requested', return_reason = ?
+              WHERE id = ? AND customer_uid = ?
+              AND status = 'Delivered'
+              AND (return_status IS NULL OR return_status = '')
+            `).bind(requestReason, id, customerUid).run();
+
+          } else {
+            if (orderResult.post_delivery_cancel_status) {
+              return Response.json(
+                { error: "A cancellation request already exists." },
+                { status: 400 }
+              );
+            }
+
+            result = await env.DB.prepare(`
+              UPDATE orders
+              SET post_delivery_cancel_status = 'Requested',
+                  cancel_reason = ?
+              WHERE id = ? AND customer_uid = ?
+              AND status = 'Delivered'
+              AND (post_delivery_cancel_status IS NULL
+                   OR post_delivery_cancel_status = '')
+            `).bind(requestReason, id, customerUid).run();
+          }
+
+          if (!result.meta.changes) {
+            return Response.json(
+              { error: "Request could not be submitted. Please refresh and try again." },
+              { status: 400 }
+            );
+          }
+
+          return Response.json({
+            success: true,
+            message: action === "return"
+              ? "Return request submitted successfully."
+              : "Post-delivery cancellation request submitted successfully."
+          });
+        }
+        
         const reason = clean(body.cancel_reason, 300);
 
         if (!Number.isInteger(id) || id <= 0 || !reason) {
