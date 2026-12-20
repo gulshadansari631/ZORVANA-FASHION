@@ -1219,7 +1219,11 @@ const matchedProduct = typeof allProducts !== "undefined"
 const productId = Number(o.product_id) || Number(matchedProduct?.id) || 0;
 const hasProduct = productId > 0;
 const delivered = String(status).trim().toLowerCase() === "delivered";
-
+const deliveredAt = Date.parse(trackingDate(o, "Delivered") || "");
+const withinReturnWindow =
+  delivered &&
+  Number.isFinite(deliveredAt) &&
+  Date.now() <= deliveredAt + 48 * 60 * 60 * 1000;
     const stages=["Order Placed","Shipped","Out for Delivery","Delivered"];
     const statusForDate=["Confirmed","Shipped","Out for Delivery","Delivered"];
 
