@@ -1197,10 +1197,18 @@ body.zv-page-mode footer{display:none!important}
 
     const status=o.status||"Pending";
     const idx=statusIndex(status);
-    const productId = Number(o.product_id) || 0;
+    const orderProductName = String(o.product || "")
+  .replace(/\s*\(Qty:\s*\d+\)\s*$/i, "")
+  .trim()
+  .toLowerCase();
+
+const matchedProduct = typeof allProducts !== "undefined"
+  ? allProducts.find(p => String(p.name || "").trim().toLowerCase() === orderProductName)
+  : null;
+
+const productId = Number(o.product_id) || Number(matchedProduct?.id) || 0;
 const hasProduct = productId > 0;
 const delivered = String(status).trim().toLowerCase() === "delivered";
-    const cancelled=idx===-1;
 
     const stages=["Order Placed","Shipped","Out for Delivery","Delivered"];
     const statusForDate=["Confirmed","Shipped","Out for Delivery","Delivered"];
