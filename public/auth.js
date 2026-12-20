@@ -633,8 +633,10 @@ if (checkoutForm) {
       wrapper.appendChild(field);
     }
   }); 
-
   // Payment section
+  const paymentField = form.querySelector('[name="payment"]');
+  const paymentLabel = paymentField?.previousElementSibling;
+
   paymentSection.innerHTML = `
     <h3>Payment Method</h3>
     <div class="zor-payment-card">
@@ -642,6 +644,18 @@ if (checkoutForm) {
       <p>Pay when your order is delivered.</p>
     </div>
   `;
+
+  if (paymentField) {
+    const paymentWrapper = document.createElement("div");
+    paymentWrapper.className = "zor-field-group";
+    paymentSection.appendChild(paymentWrapper);
+
+    if (paymentLabel?.tagName === "LABEL") {
+      paymentWrapper.appendChild(paymentLabel);
+    }
+
+    paymentWrapper.appendChild(paymentField);
+  }
 
   // Confirmation section
   confirmSection.innerHTML = `
