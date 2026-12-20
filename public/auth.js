@@ -755,11 +755,18 @@ if (checkoutForm) {
   };
 
   // Prevent order submission before final confirmation
-  form.addEventListener("submit", event => {
+    form.addEventListener("submit", event => {
     if (currentStep !== 3) {
       event.preventDefault();
       event.stopImmediatePropagation();
       alert("Please complete all 3 checkout steps.");
+      return;
+    }
+
+    if (!validateAddress()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showStep(1);
     }
   }, true);
 
