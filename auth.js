@@ -58,9 +58,67 @@ body.orders-view{background:#f6f6f6}
 .trackStep.done .trackDot{background:#16853c;border-color:#16853c}
 .trackStep.done{color:#16853c;font-weight:bold}
 .trackHistory{background:#f5f6f8;padding:12px;border-radius:8px;margin-top:12px}
-#savedAddresses input,#savedAddresses textarea,#checkoutAddressPanel input,#checkoutAddressPanel textarea{width:100%;box-sizing:border-box;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:6px}
-#checkoutAddressPanel{background:#f5f6f8;padding:14px;margin:12px 0;border-radius:12px;text-align:left}
-.addressCard{background:white;border:1px solid #ddd;border-radius:9px;padding:12px;margin:10px 0}
+
+#savedAddresses input,#savedAddresses textarea,
+#checkoutAddressPanel input,#checkoutAddressPanel textarea{
+  width:100%;
+  box-sizing:border-box;
+  padding:12px;
+  margin:6px 0;
+  border:1px solid #e2e2e2;
+  border-radius:10px;
+  font-size:14px;
+}
+
+#checkoutAddressPanel{
+  background:#fff;
+  padding:16px;
+  margin:12px 0;
+  border-radius:16px;
+  text-align:left;
+  color:#222;
+  box-shadow:0 4px 18px #0000000d;
+}
+
+#checkoutAddressPanel .addressCard{
+  background:#fff;
+  border:1px solid #dedee3;
+  border-radius:15px;
+  padding:15px;
+  margin:12px 0;
+  color:#222;
+}
+
+#checkoutAddressPanel .addressCard.selected{
+  border:2px solid #d71936;
+  background:#fff6f7;
+}
+
+#checkoutAddressPanel button{
+  cursor:pointer;
+  border-radius:9px;
+  padding:11px 13px;
+  font-weight:600;
+}
+
+#checkoutAddressPanel .addressAdd{
+  width:100%;
+  background:#fff5f6;
+  color:#c8102e;
+  border:1px dashed #d71936;
+  padding:15px;
+  margin-top:12px;
+}
+
+#checkoutAddressPanel .addressActions{
+  display:flex;
+  gap:12px;
+  justify-content:flex-end;
+  border-top:1px solid #eee;
+  padding-top:10px;
+  margin-top:12px;
+}
+
 `;
 
 document.head.appendChild(style);
@@ -374,7 +432,11 @@ if (checkoutForm) {
 
       addresses.forEach(a => {
         const card = document.createElement("div");
-        card.className = "addressCard";
+        const selectedAddress =
+  addresses.find(x => x.is_default) || addresses[0];
+
+card.className = "addressCard" +
+  (a.id === selectedAddress?.id ? " selected" : "");
 
         const title = document.createElement("b");
         title.textContent = a.name + (a.is_default ? " ✓ DEFAULT" : "");
@@ -419,8 +481,16 @@ if (checkoutForm) {
           }
         };
 
-        card.append(title, details, phone, deliver, change, remove);
-        list.appendChild(card);
+        const actions = document.createElement("div");
+actions.className = "addressActions";
+
+deliver.textContent = a.id === selectedAddress?.id
+  ? "✓ SELECTED ADDRESS"
+  : "DELIVER TO THIS ADDRESS";
+
+actions.append(change, remove);
+card.append(title, details, phone, deliver, actions);
+list.appendChild(card);
       });
 
       if (!addresses.length) {
@@ -432,6 +502,7 @@ if (checkoutForm) {
 
       const add = document.createElement("button");
       add.type = "button";
+      add.className = "addressAdd";
       add.textContent = "+ ADD NEW ADDRESS";
       add.onclick = () => showCheckoutAddressForm(null);
       addressPanel.appendChild(add);
