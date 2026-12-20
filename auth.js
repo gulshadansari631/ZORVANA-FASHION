@@ -1254,6 +1254,12 @@ const delivered = String(status).trim().toLowerCase() === "delivered";
           </div>
         </div>
         <div class="zv-status">${cancelled?"Order Cancelled":safe(status)}</div>
+        ${delivered && hasProduct ? `
+  <button class="zv-primary" type="button"
+    onclick="openProduct(${productId});setTimeout(()=>document.getElementById('customerReviews')?.scrollIntoView({behavior:'smooth'}),300)">
+    RATE & REVIEW
+  </button>
+` : ""}
         ${track}
         ${cancelled && o.cancel_reason ? `
   <div style="margin-top:8px;color:#555;font-size:13px">
