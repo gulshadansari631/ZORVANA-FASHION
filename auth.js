@@ -668,9 +668,10 @@ formBox.style.display = "none";
       field.value = value || "";
     });
 
-    document.getElementById("coCancel").onclick = () => {
-      box.innerHTML = "";
-    };
+  document.getElementById("coCancel").onclick = () => {
+  box.innerHTML = "";
+  box.style.display = "none";
+};
 
     document.getElementById("coSave").onclick = async () => {
       const data = {
