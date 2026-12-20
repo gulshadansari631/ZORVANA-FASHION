@@ -1106,9 +1106,18 @@ body.zv-page-mode footer{display:none!important}
   }
 
     function orderCard(o,i){
-    const productId = Number(o.product_id);
-const hasProduct = Number.isInteger(productId) && productId > 0;
-const delivered = String(o.status || "").toLowerCase() === "delivered";
+    const orderProductName = String(o.product || "")
+  .replace(/\s*\(Qty:\s*\d+\)\s*$/i, "")
+  .trim()
+  .toLowerCase();
+
+const matchedProduct = typeof allProducts !== "undefined"
+  ? allProducts.find(p => String(p.name || "").trim().toLowerCase() === orderProductName)
+  : null;
+
+const productId = Number(o.product_id) || Number(matchedProduct?.id) || 0;
+const hasProduct = productId > 0;
+const delivered = String(o.status || "").trim().toLowerCase() === "delivered";
 
     return `<article class="zv-order">
       <div class="zv-order-top">
