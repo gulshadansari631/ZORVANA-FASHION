@@ -631,7 +631,7 @@ list.appendChild(card);
       const formBox = document.createElement("div");
       formBox.id = "checkoutNewAddress";
       addressPanel.appendChild(formBox);
-
+formBox.style.display = "none";
     } catch (e) {
       addressPanel.innerHTML += "<p>" + e.message + "</p>";
     }
@@ -641,6 +641,7 @@ list.appendChild(card);
     const box = document.getElementById("checkoutNewAddress");
     if (!box) return;
 
+    box.style.display = "block";
     box.innerHTML = `
       <h3>${old ? "Change Address" : "Add New Address"}</h3>
       <input id="coName" placeholder="Full Name">
