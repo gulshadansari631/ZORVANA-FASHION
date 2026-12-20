@@ -1458,6 +1458,106 @@ const withinReturnWindow =
       };
     }
     document.getElementById("zvBack").onclick=ordersPage;
+    
+    // Post-delivery cancellation and return handlers
+    const postCancelBtn = document.getElementById("postCancelBtn");
+    const postCancelPanel = document.getElementById("postCancelPanel");
+    const postCancelSubmit = document.getElementById("postCancelSubmit");
+
+    const returnOrderBtn = document.getElementById("returnOrderBtn");
+    const returnOrderPanel = document.getElementById("returnOrderPanel");
+    const returnOrderSubmit = document.getElementById("returnOrderSubmit");
+
+    if (postCancelBtn && postCancelPanel) {
+      postCancelBtn.onclick = () => {
+        postCancelPanel.style.display =
+          postCancelPanel.style.display === "none" ? "block" : "none";
+      };
+    }
+
+    if (returnOrderBtn && returnOrderPanel) {
+      returnOrderBtn.onclick = () => {
+        returnOrderPanel.style.display =
+          returnOrderPanel.style.display === "none" ? "block" : "none";
+      };
+    }
+
+    async function submitDeliveryRequest(action, button, reasonId, otherId) {
+      const selectedReason = document.getElementById(reasonId).value;
+      const otherReason = document.getElementById(otherId).value.trim();
+
+      const reason = selectedReason === "Other"
+        ? otherReason
+        : selectedReason;
+
+      if (!reason) {
+        alert("Please select or enter a reason.");
+        return;
+      }
+
+      const message = action === "return"
+        ? "Submit this return request?"
+        : "Submit this post-delivery cancellation request?";
+
+      if (!confirm(message)) return;
+
+      button.disabled = true;
+      button.textContent = "PLEASE WAIT...";
+
+      try {
+        const token = await currentUser.getIdToken();
+
+        const response = await fetch("/api/orders", {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify({
+            id: o.id,
+            action: action,
+            reason: reason
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Request failed.");
+        }
+
+        alert(data.message || "Request submitted successfully.");
+        ordersPage();
+
+      } catch (error) {
+        alert(error.message);
+        button.disabled = false;
+        button.textContent = action === "return"
+          ? "SUBMIT RETURN REQUEST"
+          : "SUBMIT REQUEST";
+      }
+    }
+
+    if (postCancelSubmit) {
+      postCancelSubmit.onclick = () =>
+        submitDeliveryRequest(
+          "post_delivery_cancel",
+          postCancelSubmit,
+          "postCancelReason",
+          "postCancelOther"
+        );
+    }
+
+    if (returnOrderSubmit) {
+      returnOrderSubmit.onclick = () =>
+        submitDeliveryRequest(
+          "return",
+          returnOrderSubmit,
+          "returnReason",
+          "returnOther"
+        );
+    }
+
   }
 
   window.openOrders=ordersPage;
