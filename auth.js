@@ -1107,8 +1107,8 @@ body.zv-page-mode footer{display:none!important}
 
     function orderCard(o,i){
     const productId = Number(o.product_id);
-    const hasProduct = Number.isInteger(productId) && productId > 0;
-    const delivered = String(o.status || "").toLowerCase() === "delivered";
+const hasProduct = Number.isInteger(productId) && productId > 0;
+const delivered = String(o.status || "").toLowerCase() === "delivered";
 
     return `<article class="zv-order">
       <div class="zv-order-top">
