@@ -157,6 +157,27 @@ body.orders-view{background:#f6f6f6}
   border-radius:5px;
   margin-top:-18px;
 }
+.zv-step.active {
+  color: #d71936;
+}
+
+.zv-step.active span {
+  background: #d71936;
+  color: #fff;
+}
+
+.zv-step.pending {
+  color: #999;
+}
+
+.zv-step.pending span {
+  background: #e5e5e5;
+  color: #777;
+}
+
+.zv-checkout-steps .zv-step-line {
+  background: #ddd;
+}
 /* ZORVANA CHECKOUT DESIGN */
 #checkoutAddressPanel{
   border:1px solid #f1c5ce;
@@ -538,19 +559,19 @@ if (checkoutForm) {
   async function showCheckoutAddresses() {
     
 addressPanel.innerHTML = `
-  <div class="zv-checkout-steps">
-    <div class="zv-step">
-      <span>✓</span>
+    <div class="zv-checkout-steps">
+    <div class="zv-step active">
+      <span>1</span>
       <b>Address</b>
     </div>
     <div class="zv-step-line"></div>
-    <div class="zv-step">
-      <span>✓</span>
+    <div class="zv-step pending">
+      <span>2</span>
       <b>Payment</b>
     </div>
     <div class="zv-step-line"></div>
-    <div class="zv-step">
-      <span>✓</span>
+    <div class="zv-step pending">
+      <span>3</span>
       <b>Confirm</b>
     </div>
   </div>
