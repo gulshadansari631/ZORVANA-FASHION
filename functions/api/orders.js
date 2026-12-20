@@ -179,10 +179,10 @@ async function saveOrder(env, customerUid, customer, item) {
     INSERT INTO orders (
       product, size, customer_name, phone, address,
       state, district, pincode, payment, status,
-      customer_uid, product_image, product_price
+      customer_uid, product_image, product_price, product_id
     )
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Cash on Delivery',
-      'PIN Verification Pending', ?, ?, ?)
+      'PIN Verification Pending', ?, ?, ?, ?)
   `).bind(
     item.product,
     item.size,
@@ -194,8 +194,19 @@ async function saveOrder(env, customerUid, customer, item) {
     customer.pincode,
     customerUid,
     item.image,
-    item.price
+    item.price,
+    item.product_id
   ).run();
+
+  const orderId = result.meta.last_row_id;
+
+  await env.DB.prepare(`
+    INSERT INTO order_tracking (order_id, status)
+    VALUES (?, 'PIN Verification Pending')
+  `).bind(orderId).run();
+
+  return orderId;
+}
 
   const orderId = result.meta.last_row_id;
 
@@ -281,11 +292,12 @@ export async function onRequest(context) {
         }
 
         cleanItems.push({
-          product,
-          size,
-          image: image || null,
-          price: price || null
-        });
+  product,
+  size,
+  image: image || null,
+  price: price || null,
+  product_id: item.product_id ? Number(item.product_id) : null
+});
       }
 
       const orderIds = [];
