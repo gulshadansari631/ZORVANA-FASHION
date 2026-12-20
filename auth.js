@@ -501,6 +501,24 @@ if (checkoutForm) {
   addressPanel.id = "checkoutAddressPanel";
   checkoutForm.before(addressPanel);
 
+    [
+    "customer_name",
+    "phone",
+    "address",
+    "state",
+    "district",
+    "pincode"
+  ].forEach(name => {
+    const field = checkoutForm.querySelector(`[name="${name}"]`);
+    if (field) {
+      field.hidden = true;
+
+      const label = field.previousElementSibling;
+      if (label && label.tagName === "LABEL") {
+        label.hidden = true;
+      }
+    }
+  });
   function fillCheckoutAddress(a) {
     const fields = {
       customer_name: a.name,
