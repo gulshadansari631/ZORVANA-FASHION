@@ -1197,6 +1197,9 @@ body.zv-page-mode footer{display:none!important}
 
     const status=o.status||"Pending";
     const idx=statusIndex(status);
+    const productId = Number(o.product_id) || 0;
+const hasProduct = productId > 0;
+const delivered = String(status).trim().toLowerCase() === "delivered";
     const cancelled=idx===-1;
 
     const stages=["Order Placed","Shipped","Out for Delivery","Delivered"];
@@ -1228,10 +1231,23 @@ body.zv-page-mode footer{display:none!important}
           <span>${dateText(o.created_at||o.order_date)}</span>
         </div>
         <div class="zv-order-product">
-          ${o.product_image?`<img src="${safe(o.product_image)}" alt="Product">`:""}
-          <div>
-            <h3>${safe(o.product||"Fashion Product")}</h3>
-            <b>${moneyText(o.product_price||o.amount)}</b>
+  ${hasProduct ? `
+    <button type="button"
+      onclick="openProduct(${productId})"
+      style="border:0;background:none;padding:0;cursor:pointer">
+      ${o.product_image ? `<img src="${safe(o.product_image)}" alt="Product">` : ""}
+    </button>
+  ` : (o.product_image ? `<img src="${safe(o.product_image)}" alt="Product">` : "")}
+  <div>
+    <h3>${hasProduct
+      ? `<a href="javascript:void(0)" onclick="openProduct(${productId})">${safe(o.product||"Fashion Product")}</a>`
+      : safe(o.product||"Fashion Product")}</h3>
+    <b>${moneyText(o.product_price||o.amount)}</b>
+    <div style="font-size:12px;color:#777;margin-top:5px">
+      Payment: Cash on Delivery
+    </div>
+  </div>
+</div>
             <div style="font-size:12px;color:#777;margin-top:5px">
               Payment: Cash on Delivery
             </div>
