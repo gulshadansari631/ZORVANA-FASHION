@@ -1105,20 +1105,44 @@ body.zv-page-mode footer{display:none!important}
     return 0;
   }
 
-  function orderCard(o,i){
+    function orderCard(o,i){
+    const productId = Number(o.product_id);
+    const hasProduct = Number.isInteger(productId) && productId > 0;
+    const delivered = String(o.status || "").toLowerCase() === "delivered";
+
     return `<article class="zv-order">
       <div class="zv-order-top">
         <span>${dateText(o.created_at||o.order_date)}</span>
       </div>
+
       <div class="zv-order-product">
-        ${o.product_image?`<img src="${safe(o.product_image)}" alt="Product">`:""}
+        ${hasProduct ? `
+          <button type="button"
+            onclick="openProduct(${productId})"
+            style="border:0;background:none;padding:0;cursor:pointer">
+            ${o.product_image ? `<img src="${safe(o.product_image)}" alt="Product">` : ""}
+          </button>
+        ` : (o.product_image ? `<img src="${safe(o.product_image)}" alt="Product">` : "")}
+
         <div>
-          <h3>${safe(o.product||"Fashion Product")}</h3>
+          <h3>${hasProduct
+            ? `<a href="javascript:void(0)" onclick="openProduct(${productId})">${safe(o.product||"Fashion Product")}</a>`
+            : safe(o.product||"Fashion Product")}</h3>
           <div>${moneyText(o.product_price||o.amount)}</div>
           ${o.size?`<small>Size: ${safe(o.size)}</small>`:""}
         </div>
       </div>
+
       <div class="zv-status">${safe(o.status||"Pending")}</div>
+
+      ${delivered && hasProduct ? `
+        <button class="zv-primary"
+          type="button"
+          onclick="openProduct(${productId});setTimeout(()=>document.getElementById('customerReviews')?.scrollIntoView({behavior:'smooth'}),300)">
+          RATE & REVIEW
+        </button>
+      ` : ""}
+
       <button class="zv-primary" data-detail="${i}">
         TRACK ORDER / VIEW DETAILS
       </button>
