@@ -2049,13 +2049,31 @@ function addToCart(p,s){
 }
 function addCurrentToCart(){if(!currentProduct||!sizeOK(currentProduct))return;addToCart(currentProduct,selectedSize||'Not applicable')}
 function buyCurrentProduct(){
- if(!currentProduct||!sizeOK(currentProduct))return;
- $('checkoutProduct').value=currentProduct.name||'';
- $('checkoutSize').value=selectedSize||'Not applicable';
- $('checkoutPanel').classList.add('show');
+  if(!currentProduct||!sizeOK(currentProduct))return;
+  $('checkoutProduct').value=currentProduct.name||'';
+  $('checkoutSize').value=selectedSize||'Not applicable';
+  openCheckout();
 }
-function closeCheckout(){$('checkoutPanel').classList.remove('show')}
 
+function openCheckout(){
+  const panel=$('checkoutPanel');
+  if(!panel.classList.contains('show')){
+    history.pushState({checkoutModal:true},'',location.href);
+  }
+  panel.classList.add('show');
+}
+
+function closeCheckout(){
+  if(history.state && history.state.checkoutModal){
+    history.back();
+    return;
+  }
+  $('checkoutPanel').classList.remove('show');
+}
+
+window.addEventListener('popstate',()=>{
+  $('checkoutPanel').classList.remove('show');
+});
 function toggleWishlist(id){
  id=String(id);
  wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
@@ -2098,7 +2116,7 @@ function checkoutCart(){
  currentProduct=p;selectedSize=cart[0].size==='Not applicable'?'':cart[0].size;
  $('checkoutProduct').value=p.name||'';
  $('checkoutSize').value=cart[0].size||'Not applicable';
- $('checkoutPanel').classList.add('show');
+ openCheckout();
 }
 function openOrders(){const b=document.getElementById('myOrdersBtn');if(b)b.click();else alert('Please login first.')}
 function openProfile(){const b=document.getElementById('profileBtn'),l=document.getElementById('loginOpen');if(b&&b.style.display!=='none')b.click();else if(l)l.click();else alert('Please login first.')}
