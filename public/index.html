@@ -956,12 +956,35 @@ function buyCurrentProduct(){
 }
 function closeCheckout(){$('checkoutPanel').classList.remove('show')}
 
-function toggleWishlist(id){
- id=String(id);
- wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
- localStorage.setItem('zorvana_wishlist',JSON.stringify(wishlist));
- $('wishCount').textContent=wishlist.length;
- alert(wishlist.includes(id)?'Added to wishlist':'Removed from wishlist');
+function toggleWishlist(id) {
+  id = String(id);
+
+  const added = !wishlist.includes(id);
+
+  wishlist = added
+    ? [...wishlist, id]
+    : wishlist.filter(x => x !== id);
+
+  localStorage.setItem(
+    'zorvana_wishlist',
+    JSON.stringify(wishlist)
+  );
+
+  $('wishCount').textContent = wishlist.length;
+
+  document.querySelectorAll('.card-wish').forEach(btn => {
+    const card = btn.closest('[data-product-id]');
+
+    if (card && card.dataset.productId === id) {
+      btn.classList.toggle('active', added);
+      btn.textContent = added ? '♥' : '♡';
+      btn.setAttribute('aria-pressed', String(added));
+    }
+  });
+
+  if ($('sectionTitle').textContent.includes('Wishlist')) {
+    showWishlist();
+  }
 }
 
 function showWishlist(){
