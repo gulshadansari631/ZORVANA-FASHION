@@ -102,35 +102,7 @@
   }
 
   function wrapFunction(name) {
-    const original = window[name];
-    if (typeof original !== "function") return;
 
-    window[name] = function (...args) {
-      if (skipNextSave) {
-        skipNextSave = false;
-      } else {
-        savePage();
-      }
-
-      return original.apply(this, args);
-    };
-  }
-
-  [
-    "goHome",
-    "goCategories",
-    "showWishlist",
-    "showCart",
-    "openOrders",
-    "openProfile",
-    "filterCategory",
-    "selectCategory",
-    "searchProducts",
-    "showAllProducts",
-    "openProduct",
-    "buyCurrentProduct",
-    "checkoutCart"
-  ].forEach(wrapFunction);
 
   document.addEventListener("click", function (event) {
     const back = event.target.closest("#zvBack");
