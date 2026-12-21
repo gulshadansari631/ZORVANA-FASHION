@@ -127,7 +127,6 @@
 
       if (actionName === "wishlist") {
         savePage();
-        skipNextSave = true;
       } else {
         savePage();
       }
