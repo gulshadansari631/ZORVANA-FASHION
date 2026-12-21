@@ -101,9 +101,7 @@
     }, 500);
   }
 
-  function wrapFunction(name) {
-
-
+  
   document.addEventListener("click", function (event) {
     const back = event.target.closest("#zvBack");
 
