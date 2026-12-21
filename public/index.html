@@ -559,16 +559,19 @@ function listValue(v){if(Array.isArray(v))return v;if(typeof v==='string'){try{l
 function saveCart(){localStorage.setItem('zorvana_cart',JSON.stringify(cart));$('cartCount').textContent=cart.reduce((n,x)=>n+(Number(x.qty)||1),0)}
 function categoryIs(p,c){return String(p.category||'').trim().toLowerCase()===c.toLowerCase()}
 
-function card(p){
+return `<article class="card" data-product-id="${escapeHtml(id)}" onclick="openProduct('${escapeHtml(id)}')">
+ function card(p){
  const id=String(p.id),discount=Number(p.discount||0);
- return `<article class="card" onclick="openProduct('${escapeHtml(id)}')">
- <div class="card-img" onclick="openProduct('${escapeHtml(id)}')">
- <img loading="lazy" src="${productImage(p)}" alt="${escapeHtml(p.name)}" onclick="openProduct('${escapeHtml(id)}')">
+ const liked=wishlist.includes(id);
+
+ return `<article class="card" data-product-id="${escapeHtml(id)}" onclick="openProduct('${escapeHtml(id)}')">
+ <div class="card-img">
+ <img loading="lazy" src="${productImage(p)}" alt="${escapeHtml(p.name)}">
  ${discount?`<span class="discount-tag">${discount}% OFF</span>`:''}
- <button class="card-wish" onclick="event.stopPropagation();toggleWishlist('${escapeHtml(id)}')">♡</button>
+ <button class="card-wish ${liked?'active':''}" onclick="event.stopPropagation();toggleWishlist('${escapeHtml(id)}')" aria-pressed="${liked}">${liked?'♥':'♡'}</button>
  </div>
  <div class="card-info">
- <h3 onclick="openProduct('${escapeHtml(id)}')">${escapeHtml(p.name||'Fashion Product')}</h3>
+ <h3>${escapeHtml(p.name||'Fashion Product')}</h3>
  <div><span class="price">${money(p.selling_price)}</span><span class="mrp">${p.mrp?money(p.mrp):''}</span></div>
  <div class="card-bottom">
  <span class="rating">⭐ 4.5</span>
@@ -576,14 +579,7 @@ function card(p){
  </div>
  </div>
  </article>`;
- }
-function renderGrid(id,items,msg){$(id).innerHTML=items.length?items.map(card).join(''):`<div class="empty">${msg}</div>`}
-function renderHome(){
-  // Latest products homepage par automatically dikhenge.
- // Category aur subcategory mein bhi products available rahenge.
- renderGrid('productGrid',allProducts.slice(0,8),'No products available yet.');
- const categoryImages={
- mainCatMen:['Men','👔',''],
+}
  mainCatWomen:['Women','👗',''],
  mainCatKids:['Kids','🧒','https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=500&q=80'],
  mainCatMobiles:['Mobiles','📱','https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80'],
