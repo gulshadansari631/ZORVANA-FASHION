@@ -116,7 +116,6 @@
 
     if (navButton) {
       savePage();
-      skipNextSave = true;
       return;
     }
 
