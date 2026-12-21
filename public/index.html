@@ -559,7 +559,6 @@ function listValue(v){if(Array.isArray(v))return v;if(typeof v==='string'){try{l
 function saveCart(){localStorage.setItem('zorvana_cart',JSON.stringify(cart));$('cartCount').textContent=cart.reduce((n,x)=>n+(Number(x.qty)||1),0)}
 function categoryIs(p,c){return String(p.category||'').trim().toLowerCase()===c.toLowerCase()}
 
-return `<article class="card" data-product-id="${escapeHtml(id)}" onclick="openProduct('${escapeHtml(id)}')">
  const id=String(p.id),discount=Number(p.discount||0);
  const liked=wishlist.includes(id);
 
