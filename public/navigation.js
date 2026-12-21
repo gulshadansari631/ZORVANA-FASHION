@@ -112,12 +112,15 @@
       return;
     }
 
-    const navButton = event.target.closest(".bottom-nav [data-nav]");
+const navButton = event.target.closest(".bottom-nav [data-nav]");
 
-    if (navButton) {
-      savePage();
-      return;
-    }
+if (navButton) {
+  const target = navButton.dataset.nav;
+  if (target === "wishlist" || target === "categories") {
+    savePage();
+  }
+  return;
+}
 
     const action = event.target.closest("[data-action]");
     const detail = event.target.closest("[data-detail]");
