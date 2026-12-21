@@ -560,7 +560,6 @@ function saveCart(){localStorage.setItem('zorvana_cart',JSON.stringify(cart));$(
 function categoryIs(p,c){return String(p.category||'').trim().toLowerCase()===c.toLowerCase()}
 
 return `<article class="card" data-product-id="${escapeHtml(id)}" onclick="openProduct('${escapeHtml(id)}')">
- function card(p){
  const id=String(p.id),discount=Number(p.discount||0);
  const liked=wishlist.includes(id);
 
