@@ -987,11 +987,28 @@ function toggleWishlist(id) {
 
 function showWishlist(){
  document.body.classList.remove('zv-page-mode','zv-account-view','zv-orders-view','zv-detail-view','orders-view');
+
+ const shop=$('shop');
+ const grid=$('productGrid');
+ if(!shop||!grid)return;
+
  document.querySelectorAll('.home-section').forEach(s=>s.style.display='none');
+
+ shop.style.display='block';
+ grid.style.display='grid';
+
  $('sectionTitle').textContent='My Wishlist';
- renderGrid('productGrid',allProducts.filter(p=>wishlist.includes(String(p.id))),'Your wishlist is empty.');
  setNav('wishlist');
- $('shop').scrollIntoView({behavior:'smooth'});
+
+ const saved=allProducts.filter(p=>
+  wishlist.map(String).includes(String(p.id))
+ );
+
+ renderGrid('productGrid',saved,'Your wishlist is empty. Add products using the heart button.');
+
+ requestAnimationFrame(()=>{
+  shop.scrollIntoView({behavior:'smooth',block:'start'});
+ });
 }
 
 function showCart(){
