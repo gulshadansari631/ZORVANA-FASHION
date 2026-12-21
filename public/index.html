@@ -1010,7 +1010,7 @@ function showWishlist(){
   shop.scrollIntoView({behavior:'smooth',block:'start'});
  });
 }
-
+window.showWishlist = showWishlist;
 function showCart(){
  cart=cart.filter(x=>allProducts.some(p=>String(p.id)===String(x.id)));
  saveCart();
