@@ -2,7 +2,6 @@
 (function () {
   let backStack = [];
   let restoring = false;
-  let skipNextSave = false;
 
   function currentView() {
     const body = document.body;
