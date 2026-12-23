@@ -273,7 +273,7 @@ export async function onRequest(context) {
           product: form.get("product"),
           size: form.get("size"),
           image: form.get("product_image"),
-          price: form.get("product_price")
+          price: form.get("product_price"),
           color: form.get("color"),
         }];
       }
@@ -298,7 +298,7 @@ const color = clean(item.color || "Not selected", 50);
           product,
           size,
           image: image || null,
-          price: price || null
+          price: price || null,
           color
         });
       }
