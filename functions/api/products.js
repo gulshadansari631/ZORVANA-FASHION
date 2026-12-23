@@ -107,7 +107,9 @@ export async function onRequest({ request, env }) {
       const sizes = Array.isArray(p.sizes)
         ? [...new Set(p.sizes.map(String).filter(size => allowedSizes.includes(size)))]
         : [];
-
+const sizePrices = p.size_prices || {};
+const colors = Array.isArray(p.colors) ? p.colors : [];
+const colorPrices = p.color_prices || {};
         const values = [
         String(p.name).trim(),
         String(p.category),
@@ -123,6 +125,9 @@ export async function onRequest({ request, env }) {
         JSON.stringify(p.highlights || {}),
         JSON.stringify(p.additional_details || {}),
         JSON.stringify(sizes),
+          JSON.stringify(sizePrices),
+JSON.stringify(colors),
+JSON.stringify(colorPrices),
         ["Summer", "Winter", "All Season"].includes(p.season) ? p.season : "All Season"
       ];    
 
@@ -148,7 +153,7 @@ export async function onRequest({ request, env }) {
         UPDATE products SET
                 name=?, category=?, product_type=?, variant_group_id=?, image=?, images=?,
         selling_price=?, mrp=?, discount=?, description=?, stock=?,
-                highlights=?, additional_details=?, sizes=?, season=?
+      highlights=?, additional_details=?, sizes=?, size_prices=?, colors=?, color_prices=?, season=?          
         WHERE id=?
       `).bind(...values, Number(p.id)).run();
 
