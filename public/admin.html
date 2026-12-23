@@ -1138,6 +1138,7 @@ function editProduct(id){
   box.checked=savedSizes.includes(box.value);
  });
 
+ updateSizePriceFields(p.size_prices || {});
  const h=p.highlights||{};
  document.getElementById("highlightColor").value=h.Color||"";
  document.getElementById("highlightFabric").value=h.Fabric||"";
