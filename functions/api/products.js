@@ -140,7 +140,9 @@ JSON.stringify(colorPrices),
       if (request.method === "POST") {
         const result = await env.DB.prepare(`
           INSERT INTO products
-        `).bind(...values).run();
+(name, category, product_type, variant_group_id, image, images, selling_price, mrp,
+discount, description, stock, highlights, additional_details, sizes, size_prices, colors, color_prices, season)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 
         return Response.json({
           success: true,
