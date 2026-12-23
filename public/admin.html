@@ -73,6 +73,112 @@ button{padding:11px 15px;border:0;border-radius:6px;background:#2874f0;color:whi
  }
  .admin-product-image{height:230px}
 }
+ /* ZORVANA DARK ADMIN THEME */
+body{
+  background:#080d19;
+  color:#e5eaf3;
+}
+header{
+  background:#0d1424;
+  color:#f5c518;
+}
+.container{
+  max-width:1400px;
+}
+.login,.dashboard,.order{
+  background:#111c2e;
+  color:#e5eaf3;
+  border:1px solid #26344c;
+  box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+input,select,textarea{
+  background:#0b1424;
+  color:#fff;
+  border:1px solid #293952;
+}
+input::placeholder,textarea::placeholder{
+  color:#8995a8;
+}
+button{
+  background:#f5b900;
+  color:#101827;
+}
+.order h3{
+  color:#f5c518;
+}
+.tabs button{
+  background:#1b2940;
+  color:#fff;
+}
+.admin-layout{
+  display:grid;
+  grid-template-columns:240px minmax(0,1fr);
+  gap:20px;
+  align-items:start;
+}
+.admin-sidebar{
+  background:#111c2e;
+  border:1px solid #26344c;
+  border-radius:12px;
+  padding:18px;
+  position:sticky;
+  top:12px;
+}
+.admin-sidebar h2{
+  color:#f5c518;
+}
+.admin-sidebar small{
+  color:#9aa8bd;
+}
+.admin-sidebar nav{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:22px;
+}
+.admin-sidebar nav button{
+  width:100%;
+  text-align:left;
+  padding:13px;
+  background:#1b2940;
+  color:#e5eaf3;
+}
+.admin-sidebar nav button:hover{
+  background:#f5b900;
+  color:#101827;
+}
+.admin-main{
+  min-width:0;
+  background:#0d1728;
+  border:1px solid #26344c;
+  border-radius:12px;
+  padding:20px;
+}
+@media(max-width:700px){
+  .container{
+    margin:10px auto;
+    padding:8px;
+  }
+  .admin-layout{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  .admin-sidebar{
+    position:static;
+  }
+  .admin-sidebar nav{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+  }
+  .admin-sidebar nav button{
+    font-size:12px;
+    padding:11px 7px;
+  }
+  .admin-main{
+    padding:12px;
+  }
+}
 </style>
  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
