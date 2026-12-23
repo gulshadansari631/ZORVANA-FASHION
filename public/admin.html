@@ -1574,6 +1574,33 @@ function updateSizePriceFields(savedPrices = {}) {
 document.querySelectorAll('input[name="productSize"]').forEach(input => {
   input.addEventListener("change", () => updateSizePriceFields());
 });
+ function updateColorPriceFields(savedPrices = {}) {
+  const colors = document.getElementById("productColors").value
+    .split(",")
+    .map(color => color.trim())
+    .filter(Boolean);
+
+  const box = document.getElementById("colorPriceFields");
+  box.innerHTML = "";
+
+  colors.forEach(color => {
+    const label = document.createElement("label");
+    label.textContent = color + " Price (₹)";
+
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.placeholder = "Enter price";
+    input.dataset.color = color;
+    input.value = savedPrices[color] ?? "";
+
+    box.append(label, input);
+  });
+}
+
+document.getElementById("productColors").addEventListener("input", () => {
+  updateColorPriceFields();
+});
 async function saveProduct(){
  const files=Array.from(document.getElementById("productImage").files);
  const message=document.getElementById("productMessage");
