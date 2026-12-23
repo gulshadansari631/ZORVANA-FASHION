@@ -1051,7 +1051,10 @@ async function updateDeliveryStatus(id,status){
 
   alert("Delivery Partner status updated!");
   loadDeliveryBoys();
+document.getElementById("productColors").value =
+  Array.isArray(p.colors) ? p.colors.join(", ") : "";
 
+updateColorPriceFields(p.color_prices || {});
  }catch(error){
   alert(error.message);
  }
