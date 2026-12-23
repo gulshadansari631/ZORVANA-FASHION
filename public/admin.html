@@ -578,9 +578,12 @@ async function createAdminAccount() {
   } finally {
     isCreatingAdminAccount = false;
   }
-}
-
 async function completeEmailLogin() {
+  const user = auth.currentUser;
+  if (user) {
+    await auth.currentUser.reload();
+  }
+}
   return;
 }
 
