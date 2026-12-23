@@ -1015,6 +1015,7 @@ function buyCurrentProduct(){
  $('checkoutProduct').value=currentProduct.name||'';
  $('checkoutSize').value=selectedSize||'Not applicable';
  $('checkoutColor').value=selectedColor||'Not selected';
+ $('checkoutPrice').value=selectedPrice;
  $('checkoutPanel').classList.add('show');
 }
 function closeCheckout(){$('checkoutPanel').classList.remove('show')}
