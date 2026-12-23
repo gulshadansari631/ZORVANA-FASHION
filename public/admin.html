@@ -1657,6 +1657,15 @@ async function saveProduct(){
     Number(input.value) || 0
   ])
 ),
+   colors: document.getElementById("productColors").value
+  .split(",").map(color => color.trim()).filter(Boolean),
+
+color_prices: Object.fromEntries(
+  [...document.querySelectorAll("#colorPriceFields input")].map(input => [
+    input.dataset.color,
+    Number(input.value) || 0
+  ])
+),
        season:document.getElementById("productSeason").value,
    images,
    image:images[0],
