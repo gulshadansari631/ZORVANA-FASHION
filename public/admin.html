@@ -590,8 +590,10 @@ async function completeEmailLogin() {
 
 
 
+
 auth.onAuthStateChanged(async user => {
-   if (isCreatingAdminAccount) return;
+  if (isCreatingAdminAccount) return;
+
   const loginBox = document.getElementById("loginBox");
   const dashboard = document.getElementById("dashboard");
   const message = document.getElementById("message");
@@ -605,55 +607,58 @@ auth.onAuthStateChanged(async user => {
   }
 
   try {
- await user.reload();
+    const token = await user.getIdToken();
 
-if (!user.emailVerified) {
-  showLoginMessage(
-    "Please verify your email before accessing the admin panel.",
-    true
-  );
-  await auth.signOut();
-  return;
-}
+    const ownerResponse = await originalFetch("/api/admin/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify({})
+    });
 
-const token = await user.getIdToken(true);
+    let ownerResult = {};
+    try {
+      ownerResult = await ownerResponse.json();
+    } catch (_) {}
 
-// Owner-only login: no database access-request fallback.
-const ownerResponse = await originalFetch("/api/admin/login", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer " + token
-  },
-  body: JSON.stringify({})
-});
+    if (ownerResponse.status === 401 || ownerResponse.status === 403) {
+      adminEmail = "";
+      adminPassword = "";
+      dashboard.style.display = "none";
+      loginBox.style.display = "block";
+      message.textContent =
+        ownerResult.error || "Admin access verify nahi hua.";
+      await auth.signOut();
+      return;
+    }
 
-const ownerResult = await ownerResponse.json();
-
-if (!ownerResponse.ok || !ownerResult.success || !ownerResult.owner) {
-  loginBox.style.display = "block";
-  dashboard.style.display = "none";
-
-  message.textContent =
-    ownerResult.error || "Sirf owner Gmail se admin login karein.";
-
-  await auth.signOut();
-  return;
-}
+    if (!ownerResponse.ok || !ownerResult.success || !ownerResult.owner) {
+      dashboard.style.display = "none";
+      loginBox.style.display = "block";
+      message.textContent =
+        "Server connection problem. Internet check karke refresh karein. Login session safe hai.";
+      return;
+    }
 
     adminEmail = user.email;
     adminPassword = "firebase-auth";
-
     loginBox.style.display = "none";
     dashboard.style.display = "block";
-   await checkOwnerAccessTab();
+
+    await checkOwnerAccessTab();
     showAdminTab("products");
 
   } catch (error) {
-    message.textContent = error.message;
-    await auth.signOut();
+    dashboard.style.display = "none";
+    loginBox.style.display = "block";
+    message.textContent =
+      "Connection problem. Internet check karke refresh karein. Login session safe hai.";
+    console.error("Admin session restore failed:", error);
   }
 });
+
 
 async function restoreAdminSession() {
   await completeEmailLogin();
