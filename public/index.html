@@ -968,16 +968,55 @@ function sizeOK(p){if(sizes(p).length&&!selectedSize){alert('Please select a siz
 function quickAdd(id){
  const p=allProducts.find(x=>String(x.id)===String(id));
  if(!p)return;
- currentProduct=p;selectedSize='';
- if(sizes(p).length){openProduct(id);alert('Please select your size, then tap ADD TO CART.');return}
- addToCart(p,'Not applicable');
+ currentProduct=p;
+ selectedSize='';
+ selectedColor='';
+ if(sizes(p).length){
+  openProduct(id);
+  alert('Please select your size, then tap ADD TO CART.');
+  return;
+ }
+ addToCart(p,'Not applicable','');
 }
-function addToCart(p,s){
- const id=String(p.id),old=cart.find(x=>String(x.id)===id&&x.size===s);
- if(old)old.qty=(Number(old.qty)||1)+1;else cart.push({id,size:s,qty:1});
- saveCart();alert('Product added to cart.');
+
+function addToCart(p,s,c=selectedColor){
+ const id=String(p.id);
+ let price=Number(p.selling_price)||0;
+
+ if(s&&s!=='Not applicable'&&Number(p.size_prices?.[s])>0){
+  price=Number(p.size_prices[s]);
+ }
+ if(c&&Number(p.color_prices?.[c])>0){
+  price=Number(p.color_prices[c]);
+ }
+
+ const old=cart.find(x=>
+  String(x.id)===id&&x.size===s&&(x.color||'')===c
+ );
+
+ if(old){
+  old.qty=(Number(old.qty)||1)+1;
+ }else{
+  cart.push({id,size:s,color:c,price,qty:1});
+ }
+
+ saveCart();
+ alert('Product added to cart.');
 }
-function addCurrentToCart(){if(!currentProduct||!sizeOK(currentProduct))return;addToCart(currentProduct,selectedSize||'Not applicable')}
+
+function addCurrentToCart(){
+ if(!currentProduct||!sizeOK(currentProduct))return;
+ addToCart(currentProduct,selectedSize||'Not applicable',selectedColor||'');
+}
+function buyCurrentProduct(){
+ if(!currentProduct||!sizeOK(currentProduct))return;
+ $('checkoutProduct').value=currentProduct.name||'';
+ $('checkoutSize').value=selectedSize||'Not applicable';
+ $('checkoutPanel').classList.add('show');
+}
+function closeCheckout(){
+ $('checkoutPanel').classList.remove('show');
+}
 function buyCurrentProduct(){
  if(!currentProduct||!sizeOK(currentProduct))return;
  $('checkoutProduct').value=currentProduct.name||'';
