@@ -506,6 +506,7 @@ async function login() {
 
   try {
     showLoginMessage("Login ho raha hai...");
+   await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
     await auth.signInWithEmailAndPassword(email, password);
   } catch (error) {
     showLoginMessage(error.message, true);
@@ -533,6 +534,7 @@ async function googleLogin() {
     const provider = new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
     showLoginMessage("Google login ho raha hai...");
+   await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
     await auth.signInWithPopup(provider);
   } catch (error) {
     showLoginMessage(error.message, true);
