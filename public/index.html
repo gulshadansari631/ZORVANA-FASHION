@@ -909,6 +909,7 @@ function chooseSize(s,b){
  selectedSize=s;
  document.querySelectorAll('#sizeOptions .pill').forEach(x=>x.classList.remove('selected'));
  b.classList.add('selected');
+ updateSelectedPrice();
 }
  function updateSelectedPrice(){
   if(!currentProduct)return;
