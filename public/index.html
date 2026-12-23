@@ -910,6 +910,21 @@ function chooseSize(s,b){
  document.querySelectorAll('#sizeOptions .pill').forEach(x=>x.classList.remove('selected'));
  b.classList.add('selected');
 }
+ function updateSelectedPrice(){
+  if(!currentProduct)return;
+  const p=currentProduct;
+  const sizePrices=p.size_prices||{};
+  const colorPrices=p.color_prices||{};
+  let price=Number(p.selling_price)||0;
+
+  if(selectedSize && Number(sizePrices[selectedSize])>0){
+    price=Number(sizePrices[selectedSize]);
+  }
+  if(selectedColor && Number(colorPrices[selectedColor])>0){
+    price=Number(colorPrices[selectedColor]);
+  }
+  $('detailPrice').textContent=money(price);
+}
 function toggleSizeGuide(){
  const box=document.getElementById('sizeGuide');
  if(!box)return;
