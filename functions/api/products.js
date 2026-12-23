@@ -143,7 +143,7 @@ JSON.stringify(colorPrices),
 (name, category, product_type, variant_group_id, image, images, selling_price, mrp,
 discount, description, stock, highlights, additional_details, sizes, size_prices, colors, color_prices, season)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-
+`).bind(...values).run();
         return Response.json({
           success: true,
           id: result.meta.last_row_id
