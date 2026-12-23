@@ -195,6 +195,32 @@ button{
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+ .size-group {
+  background: #17243a !important;
+  border: 1px solid #40516b !important;
+  color: #ffffff !important;
+  padding: 14px !important;
+}
+
+.size-group b {
+  color: #ffd43b !important;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.size-options label {
+  background: #263751 !important;
+  color: #ffffff !important;
+  border: 1px solid #60738f !important;
+  padding: 10px 12px !important;
+  font-size: 14px;
+}
+
+.size-options input {
+  width: 18px !important;
+  height: 18px !important;
+  accent-color: #ffd43b;
+}
 </style>
  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -366,7 +392,13 @@ button{
 <label><input type="checkbox" name="productSize" value="Not applicable"> Not applicable</label>
 </div>
 </div>
-
+<h3>Size Wise Pricing</h3>
+<div class="size-group">
+  <p style="color:#ffd43b">Enter price for each selected size.</p>
+  <div id="sizePriceFields">
+    <p>Select sizes above to enter their prices.</p>
+  </div>
+</div>
 <p><b>Upload Product Photos (Multiple)</b></p>
 <input type="file" id="productImage" accept="image/*" multiple>
 <div id="imagePreview" class="preview"></div>
@@ -1503,7 +1535,32 @@ document.getElementById("productImage").addEventListener("change",function(){
   preview.appendChild(img);
  });
 });
+function updateSizePriceFields(savedPrices = {}) {
+  const selected = [...document.querySelectorAll(
+    'input[name="productSize"]:checked'
+  )].map(input => input.value);
 
+  const box = document.getElementById("sizePriceFields");
+  box.innerHTML = "";
+
+  selected.forEach(size => {
+    const label = document.createElement("label");
+    label.textContent = size + " Price (₹)";
+
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.placeholder = "Enter price";
+    input.dataset.size = size;
+    input.value = savedPrices[size] ?? "";
+
+    box.append(label, input);
+  });
+}
+
+document.querySelectorAll('input[name="productSize"]').forEach(input => {
+  input.addEventListener("change", () => updateSizePriceFields());
+});
 async function saveProduct(){
  const files=Array.from(document.getElementById("productImage").files);
  const message=document.getElementById("productMessage");
