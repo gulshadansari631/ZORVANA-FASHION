@@ -879,6 +879,11 @@ sizeOptions.style.gap='8px';
 sizeOptions.innerHTML=ss.length
  ?ss.map(x=>`<button type="button" class="pill" onclick="chooseSize('${escapeHtml(x)}',this)">${escapeHtml(x)}</button>`).join('')
  :'<span style="color:#c00">No sizes available</span>';
+ const colors=Array.isArray(p.colors)?p.colors:[];
+$('productColorArea').style.display=colors.length?'block':'none';
+$('productColorOptions').innerHTML=colors.map(c=>
+  `<button type="button" class="pill" onclick="chooseColor('${escapeHtml(c)}',this)">${escapeHtml(c)}</button>`
+).join('');
  $('detailHighlights').innerHTML=listValue(p.highlights).map(x=>`<li>${escapeHtml(x)}</li>`).join('')||'<li>Stylish and comfortable design</li>';
  $('detailMore').innerHTML=listValue(p.additional_details).map(x=>`<li>${escapeHtml(x)}</li>`).join('')||'<li>Quality fashion product</li>';
    const related=allProducts.filter(x=>
