@@ -1017,14 +1017,7 @@ function buyCurrentProduct(){
  $('checkoutColor').value=selectedColor||'Not selected';
  $('checkoutPanel').classList.add('show');
 }
-function closeCheckout(){
- $('checkoutPanel').classList.remove('show');
-}
-function buyCurrentProduct(){
- if(!currentProduct||!sizeOK(currentProduct))return;
- $('checkoutProduct').value=currentProduct.name||'';
- $('checkoutColor').value=selectedColor||'Not selected';
- $('checkoutSize').value=selectedSize||'Not applicable';
+
  $('checkoutPanel').classList.add('show');
 }
 function closeCheckout(){$('checkoutPanel').classList.remove('show')}
