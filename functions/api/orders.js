@@ -274,6 +274,7 @@ export async function onRequest(context) {
           size: form.get("size"),
           image: form.get("product_image"),
           price: form.get("product_price")
+          color: form.get("color"),
         }];
       }
 
@@ -288,7 +289,7 @@ export async function onRequest(context) {
         const size = clean(item.size || "Not selected", 30);
         const image = clean(item.image || item.product_image, 1000);
         const price = clean(item.price || item.product_price, 50);
-
+const color = clean(item.color || "Not selected", 50);
         if (!product) {
           return Response.json({ error: "A cart item has no product name." }, { status: 400 });
         }
@@ -298,6 +299,7 @@ export async function onRequest(context) {
           size,
           image: image || null,
           price: price || null
+          color
         });
       }
 
