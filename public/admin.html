@@ -179,6 +179,22 @@ button{
     padding:12px;
   }
 }
+ .admin-product-card {
+  background: #ffffff;
+  color: #222222;
+}
+
+.admin-product-card h3,
+.admin-product-card p {
+  color: #222222;
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  #allProductList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 </style>
  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -388,6 +404,13 @@ CLEAR ALL OLD ORDERS
  <section id="allProductsSection" style="display:none">
   <h3>All Products</h3>
   <button onclick="loadProducts()">Refresh Products</button>
+  <div class="admin-category-filters">
+  <button onclick="filterAdminProducts('all')">ALL</button>
+  <button onclick="filterAdminProducts('men')">MEN</button>
+  <button onclick="filterAdminProducts('women')">WOMEN</button>
+  <button onclick="filterAdminProducts('boy')">BOY</button>
+  <button onclick="filterAdminProducts('girl')">GIRL</button>
+</div>
   <div id="allProductList">Loading products...</div>
 </section>
 <section id="deliverySection" style="display:none">
@@ -1009,7 +1032,7 @@ async function loadProducts(){
     allProducts.forEach(p=>{
    const div=document.createElement("div");
    div.className="admin-product-card";
-
+div.dataset.category = `${p.category||""} ${p.product_type||""} ${p.name||""}`.toLowerCase();
    const img=document.createElement("img");
    img.src=p.image||"";
    img.className="admin-product-image";
@@ -1042,6 +1065,21 @@ async function loadProducts(){
  }catch(error){
   box.textContent=error.message;
  }
+}
+ function filterAdminProducts(category) {
+  document.querySelectorAll("#allProductList .admin-product-card").forEach(card => {
+    const data = card.dataset.category || "";
+
+    const matches = {
+      all: true,
+      men: /men fashion|mens|men's|boys? men/i.test(data),
+      women: /women|saree|kurti|kurtis|western wear|ethnic wear|girls? women/i.test(data),
+      boy: /boys wear|boy|kids boys/i.test(data),
+      girl: /girls wear|girl|kids girls/i.test(data)
+    };
+
+    card.style.display = matches[category] ? "" : "none";
+  });
 }
 function editProduct(id){
  const p=allProducts.find(item=>Number(item.id)===id);
