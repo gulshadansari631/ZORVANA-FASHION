@@ -39,7 +39,7 @@ export async function onRequest({ request, env }) {
       ["highlights", "TEXT DEFAULT '{}'"],
       ["additional_details", "TEXT DEFAULT '{}'"],
      ["sizes", "TEXT DEFAULT '[]'"],
-["season", "TEXT DEFAULT 'All Season"],
+["season", "TEXT DEFAULT 'All Season'"],
       ["size_prices", "TEXT DEFAULT '{}'"],
 ["colors", "TEXT DEFAULT '[]'"],
 ["color_prices", "TEXT DEFAULT '{}'"],
