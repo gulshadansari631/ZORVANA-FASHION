@@ -905,6 +905,7 @@ $('productColorOptions').innerHTML=colors.map(c=>
   document.querySelectorAll('#productColorOptions .pill').forEach(x=>x.classList.remove('selected'));
   b.classList.add('selected');
 }
+ updateSelectedPrice();
 function chooseSize(s,b){
  selectedSize=s;
  document.querySelectorAll('#sizeOptions .pill').forEach(x=>x.classList.remove('selected'));
