@@ -23,7 +23,6 @@
         image: productImage(product),
         price: "₹" + (unitPrice * qty).toFixed(2)
       };
-      };
     }).filter(Boolean);
   }
 
