@@ -575,17 +575,19 @@ async function createAdminAccount() {
     );
   } catch (error) {
     showLoginMessage(error.message, true);
+
   } finally {
     isCreatingAdminAccount = false;
   }
+}
+
 async function completeEmailLogin() {
   const user = auth.currentUser;
   if (user) {
-    await auth.currentUser.reload();
+    await user.reload();
   }
 }
-  return;
-}
+
 
 
 auth.onAuthStateChanged(async user => {
