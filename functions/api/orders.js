@@ -175,14 +175,26 @@ function getExpectedDelivery(orderDate) {
 }
 
 async function saveOrder(env, customerUid, customer, item) {
+  const columns = await env.DB.prepare(
+    "PRAGMA table_info(orders)"
+  ).all();
+
+  const hasColor = (columns.results || []).some(c => c.name === "color");
+
+  if (!hasColor) {
+    await env.DB.prepare(
+      "ALTER TABLE orders ADD COLUMN color TEXT"
+    ).run();
+  }
+
   const result = await env.DB.prepare(`
     INSERT INTO orders (
       product, size, customer_name, phone, address,
       state, district, pincode, payment, status,
-      customer_uid, product_image, product_price
+      customer_uid, product_image, product_price, color
     )
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Cash on Delivery',
-      'PIN Verification Pending', ?, ?, ?)
+      'PIN Verification Pending', ?, ?, ?, ?)
   `).bind(
     item.product,
     item.size,
@@ -194,7 +206,8 @@ async function saveOrder(env, customerUid, customer, item) {
     customer.pincode,
     customerUid,
     item.image,
-    item.price
+    item.price,
+    item.color
   ).run();
 
   const orderId = result.meta.last_row_id;
