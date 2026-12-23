@@ -14,13 +14,15 @@
       if (!product) return null;
 
       const qty = Math.max(1, Number(item.qty) || 1);
-      const unitPrice = Number(product.selling_price) || 0;
+            const unitPrice = Number(item.price) || Number(product.selling_price) || 0;
 
       return {
         product: product.name + (qty > 1 ? " (Qty: " + qty + ")" : ""),
         size: item.size || "Not applicable",
+        color: item.color || "Not selected",
         image: productImage(product),
         price: "₹" + (unitPrice * qty).toFixed(2)
+      };
       };
     }).filter(Boolean);
   }
