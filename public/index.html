@@ -1088,25 +1088,55 @@ function showCart(){
  document.querySelectorAll('.home-section').forEach(s=>s.style.display='none');
  $('sectionTitle').textContent='My Cart';
  const grid=$('productGrid');
- if(!cart.length){grid.innerHTML='<div class="empty">Your cart is empty.</div>';$('shop').scrollIntoView({behavior:'smooth'});return}
+
+ if(!cart.length){
+  grid.innerHTML='<div class="empty">Your cart is empty.</div>';
+  $('shop').scrollIntoView({behavior:'smooth'});
+  return;
+ }
+
  let total=0;
  grid.innerHTML=cart.map((x,i)=>{
   const p=allProducts.find(y=>String(y.id)===String(x.id));
-  const sub=Number(p.selling_price||0)*(Number(x.qty)||1);total+=sub;
-  return `<div class="cart-row"><img src="${productImage(p)}"><div class="cart-info"><b>${escapeHtml(p.name)}</b><p>${money(p.selling_price)} · Size: ${escapeHtml(x.size||'Not applicable')}</p><div class="qty-control"><button onclick="changeQty(${i},-1)">−</button>${x.qty}<button onclick="changeQty(${i},1)">+</button></div><button class="remove-cart" onclick="removeCart(${i})">Remove</button></div><b>${money(sub)}</b></div>`;
- }).join('')+`<div class="cart-total">Cart Total: ${money(total)}<br><button class="checkout-submit" onclick="checkoutCart()">PROCEED TO CHECKOUT • COD</button></div>`;
+  const price=Number(x.price)||Number(p.selling_price)||0;
+  const sub=price*(Number(x.qty)||1);
+  total+=sub;
+
+  return `<div class="cart-row">
+   <img src="${productImage(p)}">
+   <div class="cart-info">
+    <b>${escapeHtml(p.name)}</b>
+    <p>${money(price)} · Size: ${escapeHtml(x.size||'Not applicable')} · Colour: ${escapeHtml(x.color||'Not selected')}</p>
+    <div class="qty-control">
+     <button onclick="changeQty(${i},-1)">−</button>
+     ${x.qty}
+     <button onclick="changeQty(${i},1)">+</button>
+    </div>
+    <button class="remove-cart" onclick="removeCart(${i})">Remove</button>
+   </div>
+   <b>${money(sub)}</b>
+  </div>`;
+ }).join('')+`<div class="cart-total">Cart Total: ${money(total)}<br>
+ <button class="checkout-submit" onclick="checkoutCart()">PROCEED TO CHECKOUT • COD</button></div>`;
+
  $('shop').scrollIntoView({behavior:'smooth'});
 }
-function changeQty(i,n){if(!cart[i])return;cart[i].qty+=n;if(cart[i].qty<=0)cart.splice(i,1);saveCart();showCart()}
-function removeCart(i){cart.splice(i,1);saveCart();showCart()}
+
 function checkoutCart(){
  if(!cart.length)return alert('Cart is empty.');
- if(cart.length>1)return alert('Cart checkout currently supports one product at a time. Please order items separately.');
- const p=allProducts.find(x=>String(x.id)===String(cart[0].id));
+ if(cart.length>1)return alert('Please order items separately.');
+
+ const item=cart[0];
+ const p=allProducts.find(x=>String(x.id)===String(item.id));
  if(!p)return;
- currentProduct=p;selectedSize=cart[0].size==='Not applicable'?'':cart[0].size;
+
+ currentProduct=p;
+ selectedSize=item.size==='Not applicable'?'':item.size;
+ selectedColor=item.color||'';
+
  $('checkoutProduct').value=p.name||'';
- $('checkoutSize').value=cart[0].size||'Not applicable';
+ $('checkoutSize').value=item.size||'Not applicable';
+ $('checkoutColor').value=item.color||'Not selected';
  $('checkoutPanel').classList.add('show');
 }
 function openOrders(){const b=document.getElementById('myOrdersBtn');if(b)b.click();else alert('Please login first.')}
