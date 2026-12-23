@@ -39,7 +39,7 @@ export async function onRequest({ request, env }) {
       ["highlights", "TEXT DEFAULT '{}'"],
       ["additional_details", "TEXT DEFAULT '{}'"],
      ["sizes", "TEXT DEFAULT '[]'"],
-["season", "TEXT DEFAULT 'All Season'"]
+["season", "TEXT DEFAULT 'All Season"],
       ["size_prices", "TEXT DEFAULT '{}'"],
 ["colors", "TEXT DEFAULT '[]'"],
 ["color_prices", "TEXT DEFAULT '{}'"],
@@ -63,7 +63,7 @@ export async function onRequest({ request, env }) {
         images: parseJSON(p.images, p.image ? [p.image] : []),
         highlights: parseJSON(p.highlights, {}),
         additional_details: parseJSON(p.additional_details, {}),
-        sizes: parseJSON(p.sizes, [])
+        sizes: parseJSON(p.sizes, []),
           size_prices: parseJSON(p.size_prices, {}),
 colors: parseJSON(p.colors, []),
 color_prices: parseJSON(p.color_prices, {}),
@@ -140,8 +140,6 @@ JSON.stringify(colorPrices),
       if (request.method === "POST") {
         const result = await env.DB.prepare(`
           INSERT INTO products
-                (name, category, product_type, variant_group_id, image, images, selling_price, mrp,
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `).bind(...values).run();
 
         return Response.json({
