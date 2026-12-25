@@ -1086,13 +1086,23 @@ document.getElementById("myOrdersBtn").onclick = async () => {
       info.append(name, price);
       productRow.appendChild(info);
       item.appendChild(productRow);
-// OPEN ORDERED PRODUCT
+      // OPEN ORDERED PRODUCT
 productRow.style.cursor = "pointer";
-productRow.addEventListener("click", () => {
-  if (window.zorvanaOpenOrderedProduct) {
-    window.zorvanaOpenOrderedProduct(order.product);
+productRow.setAttribute("role", "button");
+productRow.setAttribute("tabindex", "0");
+
+const openOrderedProduct = () => {
+  window.zorvanaOpenOrderedProduct?.(order.product);
+};
+
+productRow.addEventListener("click", openOrderedProduct);
+productRow.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openOrderedProduct();
   }
 });
+
       const statusText = document.createElement("h3");
       statusText.textContent = cancelled
         ? "Order Cancelled"
