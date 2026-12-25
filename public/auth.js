@@ -1086,7 +1086,13 @@ document.getElementById("myOrdersBtn").onclick = async () => {
       info.append(name, price);
       productRow.appendChild(info);
       item.appendChild(productRow);
-
+// OPEN ORDERED PRODUCT
+productRow.style.cursor = "pointer";
+productRow.addEventListener("click", () => {
+  if (window.zorvanaOpenOrderedProduct) {
+    window.zorvanaOpenOrderedProduct(order.product);
+  }
+});
       const statusText = document.createElement("h3");
       statusText.textContent = cancelled
         ? "Order Cancelled"
