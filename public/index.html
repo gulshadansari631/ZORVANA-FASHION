@@ -1175,6 +1175,32 @@ function closeProduct(){
  const u=new URL(location.href);u.searchParams.delete('product');history.replaceState({},'',u);
  currentProduct=null;
 }
+ // OPEN PRODUCT FROM MY ORDERS
+window.zorvanaOpenOrderedProduct = async function(productName) {
+  try {
+    if (!allProducts.length) {
+      const response = await fetch('/api/products', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Products could not load');
+      const data = await response.json();
+      allProducts = Array.isArray(data) ? data : (data.products || []);
+    }
+
+    const product = allProducts.find(p =>
+      String(p.name || '').trim().toLowerCase() ===
+      String(productName || '').trim().toLowerCase()
+    );
+
+    if (!product) {
+      alert('This product is currently unavailable.');
+      return;
+    }
+
+    closeProduct();
+    openProduct(product.id);
+  } catch (error) {
+    alert('Unable to open this product. Please try again.');
+  }
+};
  window.addEventListener('popstate',()=>{
  if($('productModal').classList.contains('show')){
   $('productModal').classList.remove('show');
