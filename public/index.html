@@ -1185,10 +1185,16 @@ window.zorvanaOpenOrderedProduct = async function(productName) {
       allProducts = Array.isArray(data) ? data : (data.products || []);
     }
 
-    const product = allProducts.find(p =>
-      String(p.name || '').trim().toLowerCase() ===
-      String(productName || '').trim().toLowerCase()
-    );
+    const normalizeName = value =>
+  String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+
+const wantedName = normalizeName(productName);
+
+const product = allProducts.find(p =>
+  normalizeName(p.name) === wantedName
+);
 
     if (!product) {
       alert('This product is currently unavailable.');
