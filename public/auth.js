@@ -1570,7 +1570,7 @@ function orderDetails(o){
   const idx=statusIndex(status);
   const cancelled=idx===-1;
   const delivered=idx===3;
-
+const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(status);
   const stages=[
     "Order Placed","Confirmed","Shipped",
     "Out for Delivery","Delivered"
@@ -1715,7 +1715,7 @@ function orderDetails(o){
         </div>
       `:""}
 
-      ${delivered?`
+            ${delivered?`
         <button class="zv-new-btn" id="zvRateReview">
           ☆ RATE & REVIEW
         </button>
@@ -1724,11 +1724,14 @@ function orderDetails(o){
             <b>↶ Return Order</b>
             <small>Return within 2 days of delivery</small>
           </div>
-          <div class="zv-new-action">
-            <b>⊗ Cancel Order</b>
-            <small>Cancellation window ended</small>
-          </div>
         </div>
+      `:""}
+
+      ${canCancel?`
+        <button class="zv-new-btn" id="zvCancelOrder"
+          style="background:#d71936;color:white">
+          ⊗ CANCEL ORDER
+        </button>
       `:""}
     </section>
 
@@ -1769,7 +1772,39 @@ function orderDetails(o){
     }
   });
 }
+  document.getElementById("zvCancelOrder")?.addEventListener("click",async()=>{
+    const reason=prompt("Please enter cancellation reason:");
+    if(!reason||!reason.trim())return;
 
+    const btn=document.getElementById("zvCancelOrder");
+    btn.disabled=true;
+    btn.textContent="PLEASE WAIT...";
+
+    try{
+      const token=await currentUser.getIdToken();
+      const res=await fetch("/api/orders",{
+        method:"PATCH",
+        headers:{
+          "Content-Type":"application/json",
+          "Authorization":"Bearer "+token
+        },
+        body:JSON.stringify({
+          id:o.id,
+          cancel_reason:reason.trim()
+        })
+      });
+
+      const data=await res.json();
+      if(!res.ok)throw new Error(data.error||"Cancellation failed");
+
+      alert("Order cancelled successfully.");
+      ordersPage();
+    }catch(e){
+      alert(e.message);
+      btn.disabled=false;
+      btn.textContent="⊗ CANCEL ORDER";
+    }
+  });
   window.openOrders=ordersPage;
   window.openProfile=accountPage;
   window.zorvanaShowOrders=ordersPage;
