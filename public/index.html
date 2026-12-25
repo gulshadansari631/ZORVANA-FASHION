@@ -25,9 +25,38 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .head-actions{display:flex;align-items:center;gap:13px}
 .head-actions button{border:0;background:none;font-size:30px;position:relative;min-width:35px}
 .count{position:absolute;top:-7px;right:-8px;background:var(--red);color:#fff;border-radius:50%;font-size:10px;padding:3px 6px}
-.categories{max-width:1250px;margin:auto;display:flex;gap:35px;padding:0 20px 12px;overflow:auto}
-.categories button{border:0;background:none;font-weight:700;color:#333;white-space:nowrap;padding:8px 0}
-.categories button.active{color:var(--red);border-bottom:3px solid var(--red)}
+
+.categories{
+ max-width:1250px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ gap:24px;
+ padding:0 15px 10px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ white-space:nowrap;
+ scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;
+}
+.categories::-webkit-scrollbar{display:none}
+.categories button{
+ flex:0 0 auto;
+ border:0!important;
+ outline:0;
+ background:transparent!important;
+ box-shadow:none;
+ font-size:13px;
+ font-weight:700;
+ color:#333;
+ white-space:nowrap;
+ padding:8px 0;
+}
+.categories button.active{
+ color:#d71936;
+ border-bottom:3px solid #d71936!important;
+}
+
 .hero{max-width:1250px;margin:15px auto;padding:35px 30px;min-height:265px;border-radius:14px;background:linear-gradient(110deg,#730d21,#272126 60%,#d71936);color:#fff;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}
 .hero:after{content:"Z";position:absolute;right:8%;top:-65px;font-size:310px;font-weight:900;color:#ffffff12}
 .hero-content{position:relative;z-index:1}.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}.hero p{margin:0 0 22px;color:#f5dfe3}
