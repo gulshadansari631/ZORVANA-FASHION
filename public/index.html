@@ -438,7 +438,57 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
 @media(min-width:701px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
  
 
-
+/* CUSTOMER REVIEWS DESIGN */
+.customer-reviews{
+ background:#fff;
+ border-radius:12px;
+ padding:16px;
+ margin:20px 0;
+ box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+.customer-reviews h3{font-size:18px;margin:0 0 15px}
+.review-summary{display:flex;gap:15px;align-items:center}
+.review-score{
+ background:#16853a;color:white;
+ border-radius:10px;padding:14px;
+ text-align:center;min-width:140px;
+}
+.review-score strong{font-size:28px;display:block}
+.review-score small{font-size:12px;display:block;margin-top:6px}
+#ratingBreakdown{flex:1}
+#ratingBreakdown .rating-row{
+ display:flex;align-items:center;gap:8px;
+ margin:7px 0;font-size:12px;
+}
+.rating-row .bar{height:7px;background:#eee;flex:1;border-radius:10px;overflow:hidden}
+.rating-row .fill{height:100%;background:#16853a}
+.review-photos{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.review-photos img{width:80px;height:80px;object-fit:cover;border-radius:8px}
+.review-form{
+ margin-top:18px;background:#fafafa;
+ border:1px solid #eee;border-radius:10px;padding:12px;
+}
+.review-form h4{margin:0 0 12px}
+.review-form select,.review-form textarea,
+.review-form input[type=file]{
+ width:100%;padding:12px;border:1px solid #ddd;
+ border-radius:8px;margin-bottom:10px;background:#fff;
+}
+.review-form textarea{min-height:100px;resize:vertical}
+#submitReviewBtn{
+ width:100%;background:#16853a;color:#fff;
+ border:0;padding:13px;border-radius:7px;
+ font-weight:bold;
+}
+#reviewList{margin-top:18px}
+#reviewList .review-item{
+ padding:14px 0;border-bottom:1px solid #eee;
+}
+@media(max-width:500px){
+ .review-summary{gap:8px}
+ .review-score{min-width:110px;padding:12px 7px}
+ .review-score strong{font-size:24px}
+}
 </style>
 </head>
 <body>
