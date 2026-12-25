@@ -1708,7 +1708,7 @@ function orderDetails(o){
               <div class="zv-new-step ${done?"done":""}">
                 <span class="zv-new-dot">${done?"✓":""}</span>
                 <b>${stage}</b>
-                <small>${dateText(trackingDate(o,statusForDate[i]))}</small>
+                <small>${dateText(trackingDate(o,statusForDate[i]) || (i===0 ? (o.created_at||o.order_date) : null))}</small>
               </div>
             `;
           }).join("")}
