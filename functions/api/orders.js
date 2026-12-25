@@ -389,11 +389,12 @@ const customerUid = isAdmin ? null : await verifyCustomer(request, env);
         const result = await env.DB.prepare(`
           UPDATE orders
           SET status = 'Cancelled', cancel_reason = ?
-          WHERE id = ? AND customer_uid = ? AND status = 'Confirmed'
+          WHERE id = ? AND customer_uid = ?
+AND status IN ('PIN Verification Pending', 'Pending', 'Confirmed')
         `).bind(reason, id, customerUid).run();
 
         if (!result.meta.changes) {
-          return Response.json({ error: "Only confirmed orders can be cancelled." }, { status: 400 });
+          return Response.json({ error: "This order can no longer be cancelled." }, { status: 400 });
         }
 
         await env.DB.prepare(`
