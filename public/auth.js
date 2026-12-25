@@ -1802,6 +1802,7 @@ const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(stat
       btn.textContent="⊗ CANCEL ORDER";
     }
   });
+}
   window.openOrders=ordersPage;
   window.openProfile=accountPage;
   window.zorvanaShowOrders=ordersPage;
