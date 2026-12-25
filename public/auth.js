@@ -1769,8 +1769,6 @@ function orderDetails(o){
   });
 }
 
-  }
-
   window.openOrders=ordersPage;
   window.openProfile=accountPage;
   window.zorvanaShowOrders=ordersPage;
