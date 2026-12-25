@@ -1561,86 +1561,215 @@ window.openProfile = function() {
     }
   }
 
-  function orderDetails(o){
-    if(!o)return;
+  
+function orderDetails(o){
+  if(!o)return;
 
-    const status=o.status||"Pending";
-    const idx=statusIndex(status);
-    const cancelled=idx===-1;
+  const status=o.status||"Pending";
+  const idx=statusIndex(status);
+  const cancelled=idx===-1;
+  const delivered=idx===3;
 
-    const stages=["Order Placed","Shipped","Out for Delivery","Delivered"];
-    const statusForDate=["Confirmed","Shipped","Out for Delivery","Delivered"];
+  const stages=[
+    "Order Placed","Confirmed","Shipped",
+    "Out for Delivery","Delivered"
+  ];
 
-    const track=cancelled
-      ?'<div class="zv-status" style="color:#c62828">Order Cancelled</div>'
-      :`<div class="zv-track">${
-        stages.map((stage,i)=>`
-          <div class="zv-track-step ${idx>=i?"done":""}">
-            <div class="zv-track-dot">${idx>=i?"✓":""}</div>
-            ${stage}
-            <div style="margin-top:5px;font-weight:400">
-              ${dateText(trackingDate(o,statusForDate[i]))}
-            </div>
-          </div>`).join("")
-      }</div>`;
+  const statusForDate=[
+    "Confirmed","Confirmed","Shipped",
+    "Out for Delivery","Delivered"
+  ];
 
-    const address=[o.address,o.district,o.state,o.pincode]
-      .filter(Boolean).join(", ");
+  const address=[
+    o.address,o.district,o.state,o.pincode
+  ].filter(Boolean).join(", ");
 
-    const history=(o.tracking||[]).map(t=>`
-      <p>✓ ${safe(t.status)} · ${dateText(t.updated_at||t.created_at)}</p>
-    `).join("")||"<p>Order updates will appear here when available.</p>";
+  const history=(o.tracking||[]).map(t=>`
+    <p class="zv-new-history-row">
+      <span>✓</span>
+      <b>${safe(t.status)}</b>
+      <small>${dateText(t.updated_at||t.created_at)}</small>
+    </p>
+  `).join("")||"<p>Order updates will appear here.</p>";
 
-    showPage("zv-detail-view","Order Details",`
-      <section class="zv-panel">
-        <div class="zv-order-top">
-          <span>${dateText(o.created_at||o.order_date)}</span>
+  const productName=o.product||"Fashion Product";
+
+  showPage("zv-detail-view","Order Details",`
+    <style>
+      .zv-new-panel{
+        background:#fff;border:1px solid #eee;
+        border-radius:15px;padding:16px;margin:12px 0;
+        box-shadow:0 2px 8px #0000000d;
+      }
+      .zv-new-product{
+        display:flex;align-items:center;gap:12px;
+        margin:16px 0;
+      }
+      .zv-new-product img{
+        width:105px;height:110px;object-fit:contain;
+        border-radius:12px;background:#f5f5f5;
+      }
+      .zv-new-product-info{flex:1;min-width:0}
+      .zv-new-product-info h3{font-size:16px;margin:0 0 7px}
+      .zv-new-product-info strong{
+        display:block;font-size:21px;margin:6px 0;
+      }
+      .zv-new-btn{
+        width:100%;padding:14px;border:0;
+        border-radius:9px;background:#d71936;
+        color:white;font-weight:bold;margin-top:10px;
+      }
+      .zv-new-delivered{
+        background:#effaf0;border-radius:12px;
+        padding:14px;color:#087d2c;
+      }
+      .zv-new-delivered strong{
+        display:block;font-size:21px;
+      }
+      .zv-new-track{
+        display:flex;justify-content:space-between;
+        gap:3px;margin:25px 0 15px;position:relative;
+      }
+      .zv-new-track:before{
+        content:"";position:absolute;top:13px;
+        left:8%;right:8%;height:4px;background:#ddd;
+      }
+      .zv-new-step{
+        z-index:1;flex:1;text-align:center;
+        font-size:10px;display:flex;
+        flex-direction:column;align-items:center;gap:6px;
+      }
+      .zv-new-dot{
+        width:28px;height:28px;border-radius:50%;
+        border:2px solid #bbb;background:white;
+        display:grid;place-items:center;
+      }
+      .zv-new-step.done{color:#087d2c;font-weight:bold}
+      .zv-new-step.done .zv-new-dot{
+        background:#168b37;color:white;border-color:#168b37;
+      }
+      .zv-new-step small{font-size:9px;color:#777}
+      .zv-new-actions{
+        display:grid;grid-template-columns:1fr 1fr;
+        gap:10px;margin-top:15px;
+      }
+      .zv-new-action{
+        border:1px solid #d71936;border-radius:10px;
+        padding:12px;text-align:center;color:#c8102e;
+      }
+      .zv-new-action small{display:block;color:#555;margin-top:5px}
+      .zv-new-address{line-height:1.7;font-size:14px}
+      .zv-new-history-row{
+        display:flex;align-items:center;gap:8px;
+        border-bottom:1px solid #eee;padding:10px 0;
+        font-size:13px;
+      }
+      .zv-new-history-row span{color:#16853c}
+      .zv-new-history-row small{margin-left:auto;color:#777}
+      @media(max-width:420px){
+        .zv-new-step{font-size:9px}
+        .zv-new-step small{font-size:8px}
+        .zv-new-product img{width:85px;height:95px}
+      }
+    </style>
+
+    <section class="zv-new-panel">
+      <div class="zv-order-top">
+        <span>Ordered on: ${dateText(o.created_at||o.order_date)}</span>
+      </div>
+
+      <div class="zv-new-product">
+        ${o.product_image?`<img src="${safe(o.product_image)}" alt="Product">`:""}
+        <div class="zv-new-product-info">
+          <h3>${safe(productName)}</h3>
+          <div>${o.size?"Size: "+safe(o.size)+" | ":""}Qty: ${safe(o.quantity||1)}</div>
+          <strong>${moneyText(o.product_price||o.amount)}</strong>
+          <small>Payment: ${safe(o.payment_method||"Cash on Delivery")}</small>
         </div>
-        <div class="zv-order-product">
-          ${o.product_image?`<img src="${safe(o.product_image)}" alt="Product">`:""}
-          <div>
-            <h3>${safe(o.product||"Fashion Product")}</h3>
-            <b>${moneyText(o.product_price||o.amount)}</b>
-            <div style="font-size:12px;color:#777;margin-top:5px">
-              Payment: Cash on Delivery
-            </div>
+      </div>
+
+      <button class="zv-new-btn" id="zvViewProduct">
+        VIEW PRODUCT
+      </button>
+    </section>
+
+    <section class="zv-new-panel">
+      <div class="zv-new-delivered">
+        <strong>${cancelled?"Order Cancelled":safe(status)}</strong>
+        ${delivered?"Your order has been delivered.":"Order status and tracking updates."}
+      </div>
+
+      ${!cancelled?`
+        <div class="zv-new-track">
+          ${stages.map((stage,i)=>{
+            const done=idx>=[0,0,1,2,3][i];
+            return `
+              <div class="zv-new-step ${done?"done":""}">
+                <span class="zv-new-dot">${done?"✓":""}</span>
+                <b>${stage}</b>
+                <small>${dateText(trackingDate(o,statusForDate[i]))}</small>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `:""}
+
+      ${delivered?`
+        <button class="zv-new-btn" id="zvRateReview">
+          ☆ RATE & REVIEW
+        </button>
+        <div class="zv-new-actions">
+          <div class="zv-new-action">
+            <b>↶ Return Order</b>
+            <small>Return within 2 days of delivery</small>
+          </div>
+          <div class="zv-new-action">
+            <b>⊗ Cancel Order</b>
+            <small>Cancellation window ended</small>
           </div>
         </div>
-        <button class="zv-primary" id="zvViewProduct" type="button">
-  VIEW PRODUCT
-</button>
-        <div class="zv-status">${cancelled?"Order Cancelled":safe(status)}</div>
-        ${track}
+      `:""}
+    </section>
+
+    ${o.expected_delivery&&!delivered&&!cancelled?`
+      <section class="zv-new-panel">
+        <b>▣ Expected Delivery</b>
+        <strong style="float:right">${dateText(o.expected_delivery)}</strong>
       </section>
+    `:""}
 
-      ${o.expected_delivery&&!cancelled?`
-        <section class="zv-panel">
-          <div class="zv-detail-label">EXPECTED DELIVERY</div>
-          <b>${dateText(o.expected_delivery)}</b>
-        </section>`:""}
+    <section class="zv-new-panel">
+      <b>⌖ Delivery Address</b>
+      <div class="zv-new-address">
+        <strong>${safe(o.customer_name||o.name||"Customer")}</strong><br>
+        ${safe(address||"Address details unavailable")}<br>
+        ${safe(o.phone||"")}
+      </div>
+    </section>
 
-      <section class="zv-panel">
-        <div class="zv-detail-label">DELIVERY ADDRESS</div>
-        <div class="zv-address">
-          <b>${safe(o.customer_name||o.name||"Customer")}</b><br>
-          ${safe(address||"Address details unavailable")}<br>
-          ${safe(o.phone||"")}
-        </div>
-      </section>
+    <section class="zv-new-panel">
+      <h3>▤ Order Updates</h3>
+      ${history}
+    </section>
+  `);
 
-      <section class="zv-panel zv-history">
-        <b>Order Updates</b>${history}
-      </section>
-    `);
+  document.getElementById("zvBack").onclick=ordersPage;
 
-    document.getElementById("zvBack").onclick=ordersPage;
-    document.getElementById("zvViewProduct")?.addEventListener("click", () => {
-  if (typeof window.zorvanaOpenOrderedProduct === "function") {
-    window.zorvanaOpenOrderedProduct(o.product);
-  } else {
-    alert("Product page is not available. Please try again.");
-  }
-});
+  document.getElementById("zvViewProduct")?.addEventListener("click",()=>{
+    if(typeof window.zorvanaOpenOrderedProduct==="function"){
+      window.zorvanaOpenOrderedProduct(productName);
+    }else{
+      alert("Product page is not available.");
+    }
+  });
+
+  document.getElementById("zvRateReview")?.addEventListener("click",()=>{
+    if(typeof window.zorvanaOpenOrderedProduct==="function"){
+      window.zorvanaOpenOrderedProduct(productName);
+    }
+  });
+}
+
   }
 
   window.openOrders=ordersPage;
