@@ -1741,13 +1741,11 @@ const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(stat
         <strong style="float:right">${dateText(o.expected_delivery)}</strong>
       </section>
     `:""}
-
-    <section class="zv-new-panel">
+<section class="zv-new-panel zv-new-address">
       <b>⌖ Delivery Address</b>
         <strong>${safe(o.customer_name||o.name||"Customer")}</strong><br>
         ${safe(address||"Address details unavailable")}<br>
         ${safe(o.phone||"")}
-      </div>
     </section>
 
     <section class="zv-new-panel">
