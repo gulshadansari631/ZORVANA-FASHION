@@ -1381,7 +1381,19 @@ function checkoutCart(){
  $('checkoutColor').value=item.color||'Not selected';
  $('checkoutPanel').classList.add('show');
 }
-function openOrders(){const b=document.getElementById('myOrdersBtn');if(b)b.click();else alert('Please login first.')}
+function openOrders(){
+  const b=document.getElementById('myOrdersBtn');
+  const l=document.getElementById('loginOpen');
+  if(b){b.click();return;}
+  if(l){l.click();return;}
+  setTimeout(()=>{
+    const btn=document.getElementById('myOrdersBtn');
+    const login=document.getElementById('loginOpen');
+    if(btn)btn.click();
+    else if(login)login.click();
+    else alert('Login is temporarily unavailable. Please refresh.');
+  },500);
+}
 function openProfile(){const b=document.getElementById('profileBtn'),l=document.getElementById('loginOpen');if(b&&b.style.display!=='none')b.click();else if(l)l.click();else alert('Please login first.')}
 
 $('wishCount').textContent=wishlist.length;
