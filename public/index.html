@@ -568,6 +568,40 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
  <h3>Related Products</h3>
  <div id="relatedProducts" class="products"></div>
 </div>
+   <div id="customerReviews" class="customer-reviews">
+  <h3>Customer Ratings & Reviews</h3>
+
+  <div class="review-summary">
+    <div class="review-score">
+      <strong id="reviewAverage">0.0 ★</strong>
+      <small id="reviewTotal">0 Customer Reviews</small>
+    </div>
+    <div id="ratingBreakdown"></div>
+  </div>
+
+  <hr>
+  <h4>Real Customer Photos</h4>
+  <div id="reviewPhotos" class="review-photos">
+    No customer photos yet.
+  </div>
+
+  <div class="review-form">
+    <h4>Write Your Review</h4>
+    <select id="reviewRating">
+      <option value="5">5 Stars</option>
+      <option value="4">4 Stars</option>
+      <option value="3">3 Stars</option>
+      <option value="2">2 Stars</option>
+      <option value="1">1 Star</option>
+    </select>
+    <textarea id="reviewComment" placeholder="Write your experience..."></textarea>
+    <input id="reviewPhoto" type="file" accept="image/*">
+    <button id="submitReviewBtn" type="button">SUBMIT REVIEW</button>
+    <p id="reviewMessage"></p>
+  </div>
+
+  <div id="reviewList"></div>
+</div>
    </div>
   </div>
  </div>
