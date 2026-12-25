@@ -58,8 +58,28 @@ body.orders-view{background:#f6f6f6}
 .trackStep.done .trackDot{background:#16853c;border-color:#16853c}
 .trackStep.done{color:#16853c;font-weight:bold}
 .trackHistory{background:#f5f6f8;padding:12px;border-radius:8px;margin-top:12px}
-#savedAddresses input,#savedAddresses textarea,#checkoutAddressPanel input,#checkoutAddressPanel textarea{width:100%;box-sizing:border-box;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:6px}
-#checkoutAddressPanel{background:#f5f6f8;padding:14px;margin:12px 0;border-radius:12px;text-align:left}
+#checkoutAddressPanel{
+ background:#fff5f7;
+ border:1px solid #f1dce2;
+ padding:14px;
+ margin:12px 0;
+ border-radius:14px;
+ text-align:left;
+}
+#checkoutAddressPanel .addressCard{
+ background:#fff0f3;
+ border:2px solid #c65b78;
+ border-radius:12px;
+ padding:13px;
+ margin:10px 0;
+}
+#checkoutAddressPanel .addressCard button{
+ width:auto;
+ padding:10px 13px;
+ margin:8px 5px 0 0;
+ border-radius:6px;
+ font-weight:700;
+}
 .addressCard{background:white;border:1px solid #ddd;border-radius:9px;padding:12px;margin:10px 0}
 `;
 
@@ -388,7 +408,7 @@ if (checkoutForm) {
 
         const deliver = document.createElement("button");
         deliver.type = "button";
-        deliver.textContent = "DELIVER TO THIS ADDRESS";
+        deliver.textContent = "✓ SELECTED ADDRESS";
         deliver.style.background = "#16853c";
         deliver.onclick = async () => {
           fillCheckoutAddress(a);
