@@ -918,6 +918,7 @@ async function loadProductReviews() {
     list.textContent = "Reviews could not be loaded.";
   }
 }
+window.loadProductReviews = loadProductReviews;
 // BUY NOW LOGIN CHECK
 
 const originalBuy = window.buy;
