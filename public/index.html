@@ -56,7 +56,33 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
  color:#d71936;
  border-bottom:3px solid #d71936!important;
 }
-
+.category-menu{
+ display:none;
+ position:absolute;
+ top:100%;
+ left:8px;
+ right:8px;
+ background:#fff;
+ padding:12px;
+ border:1px solid #eee;
+ border-radius:10px;
+ box-shadow:0 5px 18px #0002;
+ z-index:1000;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+ max-height:70vh;
+ overflow-y:auto;
+}
+.category-menu.show{display:grid}
+.category-menu button{
+ padding:12px 8px;
+ background:#fff;
+ border:1px solid #eee;
+ border-radius:7px;
+ text-align:left;
+ font-size:13px;
+ font-weight:700;
+}
 .hero{max-width:1250px;margin:15px auto;padding:35px 30px;min-height:265px;border-radius:14px;background:linear-gradient(110deg,#730d21,#272126 60%,#d71936);color:#fff;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}
 .hero:after{content:"Z";position:absolute;right:8%;top:-65px;font-size:310px;font-weight:900;color:#ffffff12}
 .hero-content{position:relative;z-index:1}.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}.hero p{margin:0 0 22px;color:#f5dfe3}
@@ -438,6 +464,22 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
   <button onclick="filterCategory('Pet Supplies',this)">Pet Supplies</button>
   <button onclick="filterCategory('Daily Use',this)">Daily Use</button>
  </nav>
+ <div id="categoryMenu" class="category-menu">
+  <button onclick="selectMenuCategory('Men')">Men</button>
+  <button onclick="selectMenuCategory('Women')">Women</button>
+  <button onclick="selectMenuCategory('Kids')">Kids</button>
+  <button onclick="selectMenuCategory('Islamic Fashion')">Islamic Fashion</button>
+  <button onclick="selectMenuCategory('Sports & Fitness')">Sports & Fitness</button>
+  <button onclick="selectMenuCategory('Books & Stationery')">Books & Stationery</button>
+  <button onclick="selectMenuCategory('Automobile Accessories')">Automobile Accessories</button>
+  <button onclick="selectMenuCategory('Mobiles')">Mobiles</button>
+  <button onclick="selectMenuCategory('Watches')">Watches</button>
+  <button onclick="selectMenuCategory('Electronics')">Electronics</button>
+  <button onclick="selectMenuCategory('Shoes')">Shoes</button>
+  <button onclick="selectMenuCategory('Accessories')">Accessories</button>
+  <button onclick="selectMenuCategory('Pet Supplies')">Pet Supplies</button>
+  <button onclick="selectMenuCategory('Daily Use')">Daily Use</button>
+</div>
  <nav class="categories" id="seasonNav">
   <button onclick="filterSeason('All',this)">All Products</button>
   <button onclick="filterSeason('Summer',this)">☀️ Summer</button>
@@ -449,16 +491,7 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
  <div class="hero-content"><h1>New Arrival<br>Winter Collection</h1><p>Jackets • Hoodies • Sweatshirts</p><button onclick="goShop()">SHOP NOW →</button></div>
  <div class="hero-mark">✦</div>
 </section>
-<div class="quick-cats">
- <button class="quick-cat" onclick="showCategorySubcategories('Men')"><span class="cat-icon" id="mainCatMen">👔</span>Men</button>
-<button class="quick-cat" onclick="showCategorySubcategories('Women')"><span class="cat-icon" id="mainCatWomen">👗</span>Women</button>
-<button class="quick-cat" onclick="showCategorySubcategories('Kids')"><span class="cat-icon" id="mainCatKids">🧒</span>Kids</button>
-<button class="quick-cat" onclick="showCategorySubcategories('Mobiles')"><span class="cat-icon" id="mainCatMobiles">📱</span>Mobiles</button>
-<button class="quick-cat" onclick="showCategorySubcategories('Watches')"><span class="cat-icon" id="mainCatWatches">⌚</span>Watches</button>
-<button class="quick-cat" onclick="showCategorySubcategories('Electronics')"><span class="cat-icon" id="mainCatElectronics">🎧</span>Electronics</button>
-<button class="quick-cat" onclick="showCategorySubcategories('Shoes')"><span class="cat-icon" id="mainCatShoes">👟</span>Shoes</button>
-<button class="quick-cat" onclick="showCategorySubcategories('Accessories')"><span class="cat-icon" id="mainCatAccessories">👜</span>Accessories</button>
-</div>
+
 <div id="subcategoryPanel" class="subcategory-panel">
  <h3 id="subcategoryTitle">Choose Subcategory</h3>
  <div id="subcategoryList" class="subcategory-list"></div>
@@ -888,7 +921,14 @@ function goHome(){
 function focusSearch(){$('searchInput').focus();window.scrollTo({top:0,behavior:'smooth'});setNav('search')}
 function goCategories(){goHome();setNav('categories');setTimeout(()=>$('categoryNav').scrollIntoView({behavior:'smooth'}),100)}
 function goSearch(){goHome();setNav('search');setTimeout(focusSearch,100)}
-function toggleMenu(){goCategories()}
+function toggleMenu(){
+ $('categoryMenu').classList.toggle('show');
+}
+
+function selectMenuCategory(category){
+ $('categoryMenu').classList.remove('show');
+ showCategorySubcategories(category);
+}
 
 function openProduct(id,update=true){
   const p=allProducts.find(x=>String(x.id)===String(id));
