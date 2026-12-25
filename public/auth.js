@@ -1606,6 +1606,9 @@ window.openProfile = function() {
             </div>
           </div>
         </div>
+        <button class="zv-primary" id="zvViewProduct" type="button">
+  VIEW PRODUCT
+</button>
         <div class="zv-status">${cancelled?"Order Cancelled":safe(status)}</div>
         ${track}
       </section>
@@ -1631,6 +1634,13 @@ window.openProfile = function() {
     `);
 
     document.getElementById("zvBack").onclick=ordersPage;
+    document.getElementById("zvViewProduct")?.addEventListener("click", () => {
+  if (typeof window.zorvanaOpenOrderedProduct === "function") {
+    window.zorvanaOpenOrderedProduct(o.product);
+  } else {
+    alert("Product page is not available. Please try again.");
+  }
+});
   }
 
   window.openOrders=ordersPage;
