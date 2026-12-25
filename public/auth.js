@@ -1498,7 +1498,6 @@ function statusIndex(status){
   if(s.includes("confirm"))return 1;
   return 0;
 }  
-  }
 
   function orderCard(o,i){
     return `<article class="zv-order">
