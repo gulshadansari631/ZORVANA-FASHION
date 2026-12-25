@@ -569,6 +569,7 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
 
 <div class="modal" id="productModal">
  <div class="modal-box">
+  <input type="hidden" id="reviewProductName">
   <button class="close" onclick="closeProduct()">×</button>
   <div class="detail-grid">
    <div>
@@ -1037,6 +1038,7 @@ function openProduct(id,update=true){
   return;
  }
  currentProduct=p;
+ document.getElementById('reviewProductName').value = p.name || '';
  selectedSize='';
  selectedColor='';
  $('productModal').classList.add('show');
