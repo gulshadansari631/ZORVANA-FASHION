@@ -818,7 +818,62 @@ onAuthStateChanged(auth, updateLoginUI, error => {
   document.getElementById("authStatus").textContent =
     "Login error: " + error.message;
 });
+// CUSTOMER REVIEW SUBMISSION
+document.getElementById("submitReviewBtn")?.addEventListener("click", async () => {
+  const btn = document.getElementById("submitReviewBtn");
+  const product = document.getElementById("reviewProductName")?.value;
+  const rating = Number(document.getElementById("reviewRating")?.value);
+  const comment = document.getElementById("reviewComment")?.value.trim();
+  const msg = document.getElementById("reviewMessage");
 
+  if (!currentUser) {
+    msg.textContent = "Please login first.";
+    openLogin();
+    return;
+  }
+
+  if (!product) {
+    msg.textContent = "Product not found. Reopen the product.";
+    return;
+  }
+
+  if (!comment) {
+    msg.textContent = "Please write your review.";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "PLEASE WAIT...";
+
+  try {
+    const token = await currentUser.getIdToken();
+
+    const response = await fetch("/api/reviews", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify({
+        product_name: product,
+        rating,
+        comment
+      })
+    });
+
+    const result = await response.json();
+    msg.textContent = result.message || result.error || "Something went wrong.";
+
+    if (response.ok) {
+      document.getElementById("reviewComment").value = "";
+    }
+  } catch (error) {
+    msg.textContent = "Network error. Please try again.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "SUBMIT REVIEW";
+  }
+});
 // BUY NOW LOGIN CHECK
 
 const originalBuy = window.buy;
