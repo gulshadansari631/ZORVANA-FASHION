@@ -1489,13 +1489,15 @@ window.openProfile = function() {
     return found?.updated_at||found?.created_at||null;
   }
 
-  function statusIndex(status){
-    const s=String(status||"Pending").toLowerCase();
-    if(s.includes("cancel"))return -1;
-    if(s.includes("deliver")&&!s.includes("out"))return 3;
-    if(s.includes("out for"))return 2;
-    if(s.includes("ship")||s.includes("dispatch"))return 1;
-    return 0;
+function statusIndex(status){
+  const s=String(status||"Pending").toLowerCase();
+  if(s.includes("cancel"))return -1;
+  if(s.includes("deliver")&&!s.includes("out"))return 4;
+  if(s.includes("out for"))return 3;
+  if(s.includes("ship")||s.includes("dispatch"))return 2;
+  if(s.includes("confirm"))return 1;
+  return 0;
+}  
   }
 
   function orderCard(o,i){
@@ -1702,7 +1704,7 @@ function orderDetails(o){
       ${!cancelled?`
         <div class="zv-new-track">
           ${stages.map((stage,i)=>{
-            const done=idx>=[0,0,1,2,3][i];
+            const done=idx>=[0,1,2,3,4][i];
             return `
               <div class="zv-new-step ${done?"done":""}">
                 <span class="zv-new-dot">${done?"✓":""}</span>
