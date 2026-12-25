@@ -804,7 +804,7 @@ $('subcategoryList').innerHTML=list.map(type=>{
  const product=allProducts.find(p=>
   String(p.product_type||'').trim().toLowerCase()===type.toLowerCase()
  );
- const photo=product?productImage(product):(subcategoryPhotos[type]||'');
+ const photo=(product && productImage(product)) || subcategoryPhotos[type] || '';
 
  return `<button type="button" onclick="filterProductType('${type}')">
   <span class="subcategory-image">
