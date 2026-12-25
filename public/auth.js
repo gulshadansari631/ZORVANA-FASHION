@@ -1771,7 +1771,6 @@ const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(stat
       window.zorvanaOpenOrderedProduct(productName);
     }
   });
-}
   document.getElementById("zvCancelOrder")?.addEventListener("click",async()=>{
     const reason=prompt("Please enter cancellation reason:");
     if(!reason||!reason.trim())return;
@@ -1804,6 +1803,7 @@ const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(stat
       btn.disabled=false;
       btn.textContent="⊗ CANCEL ORDER";
     }
+  }
   });
   window.openOrders=ordersPage;
   window.openProfile=accountPage;
