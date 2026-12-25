@@ -1740,7 +1740,6 @@ function orderDetails(o){
 
     <section class="zv-new-panel">
       <b>⌖ Delivery Address</b>
-      <div class="zv-new-address">
         <strong>${safe(o.customer_name||o.name||"Customer")}</strong><br>
         ${safe(address||"Address details unavailable")}<br>
         ${safe(o.phone||"")}
