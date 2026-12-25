@@ -1086,22 +1086,31 @@ document.getElementById("myOrdersBtn").onclick = async () => {
       info.append(name, price);
       productRow.appendChild(info);
       item.appendChild(productRow);
-      // OPEN ORDERED PRODUCT
-productRow.style.cursor = "pointer";
-productRow.setAttribute("role", "button");
-productRow.setAttribute("tabindex", "0");
+// VIEW PRODUCT BUTTON
+const viewProductBtn = document.createElement("button");
+viewProductBtn.type = "button";
+viewProductBtn.textContent = "VIEW PRODUCT";
+viewProductBtn.style.cssText = `
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  background:#d41436;
+  color:white;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
+  cursor:pointer;
+`;
 
-const openOrderedProduct = () => {
-  window.zorvanaOpenOrderedProduct?.(order.product);
-};
-
-productRow.addEventListener("click", openOrderedProduct);
-productRow.addEventListener("keydown", event => {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    openOrderedProduct();
+viewProductBtn.addEventListener("click", () => {
+  if (window.zorvanaOpenOrderedProduct) {
+    window.zorvanaOpenOrderedProduct(order.product);
+  } else {
+    alert("Product page is not ready. Please try again.");
   }
 });
+
+item.appendChild(viewProductBtn);
 
       const statusText = document.createElement("h3");
       statusText.textContent = cancelled
