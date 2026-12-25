@@ -680,16 +680,25 @@ async function loadProducts(){
 function setNav(name){
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===name));
 }
+
 function filterCategory(c,btn){
  document.querySelectorAll('#categoryNav button').forEach(b=>b.classList.remove('active'));
  if(btn)btn.classList.add('active');
- $('sectionTitle').textContent=c==='All'?'Latest Products':c+' Collection';
- const items=c==='All'?allProducts:allProducts.filter(p=>categoryIs(p,c));
- renderGrid('productGrid',items,'Is category mein abhi products nahi hain.');
+
  document.querySelectorAll('.home-section').forEach(s=>s.style.display='none');
- $('shop').scrollIntoView({behavior:'smooth'});
- setNav('categories');
+
+ if(c==='All'){
+  $('subcategoryPanel').classList.remove('show');
+  $('sectionTitle').textContent='Latest Products';
+  renderGrid('productGrid',allProducts,'No products available yet.');
+  $('shop').scrollIntoView({behavior:'smooth'});
+  setNav('categories');
+  return;
+ }
+
+ showCategorySubcategories(c);
 }
+
 
 function filterSeason(season,btn){
  document.querySelectorAll('#seasonNav button').forEach(b=>b.classList.remove('active'));
@@ -735,16 +744,23 @@ function selectCategory(c){
  );
 }
  function showCategorySubcategories(category){
- const subcategories={
-  Men:['Jackets','Hoodies','T-Shirts','Shirts','Jeans','Shoes'],
-  Women:['Dresses','Tops','Kurtis','Sarees','Jeans','Shoes'],
-  Kids:['Baby Clothes','Boys Wear','Girls Wear'],
-  Mobiles:['Mobiles'],
-  Watches:['Watches'],
-  Electronics:['Earphones','Chargers','Speakers','Other Electronics'],
-  Shoes:['Shoes'],
-  Accessories:['Bags','Sunglasses','Other Accessories']
- };
+ 
+const subcategories={
+ Men:['Jackets','Hoodies','T-Shirts','Shirts','Jeans','Shoes'],
+ Women:['Dresses','Tops','Kurtis','Sarees','Jeans','Shoes'],
+ Kids:['Baby Clothes','Boys Wear','Girls Wear','Kids Shoes','Kids Winter Wear'],
+ 'Islamic Fashion':['Abayas','Hijabs','Burqas','Kurtas','Prayer Wear','Islamic Accessories'],
+ 'Sports & Fitness':['Sports Shoes','Sports Wear','Gym Wear','Fitness Accessories','Sports Equipment'],
+ 'Books & Stationery':['Books','Notebooks','Pens','School Supplies','Office Supplies'],
+ 'Automobile Accessories':['Car Accessories','Bike Accessories','Car Care','Mobile Holders','Vehicle Lights'],
+ Mobiles:['Smartphones','Mobile Covers','Screen Guards','Chargers','Mobile Accessories'],
+ Watches:['Men Watches','Women Watches','Smart Watches','Watch Accessories'],
+ Electronics:['Earphones','Chargers','Speakers','Other Electronics'],
+ Shoes:['Casual Shoes','Sports Shoes','Formal Shoes','Sandals','Slippers'],
+ Accessories:['Bags','Sunglasses','Belts','Wallets','Other Accessories'],
+ 'Pet Supplies':['Pet Food','Pet Toys','Pet Grooming','Pet Accessories'],
+ 'Daily Use':['Home Essentials','Kitchen Items','Personal Care','Cleaning Supplies']
+};
 
  const list=subcategories[category]||[];
 
