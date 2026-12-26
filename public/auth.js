@@ -1719,12 +1719,13 @@ const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(stat
         <button class="zv-new-btn" id="zvRateReview">
           ☆ RATE & REVIEW
         </button>
-        <div class="zv-new-actions">
-          <div class="zv-new-action">
-            <b>↶ Return Order</b>
-            <small>Return within 2 days of delivery</small>
-          </div>
-        </div>
+                <button class="zv-new-btn" id="zvReturnOrder"
+          style="background:#fff;color:#d71936;border:1px solid #d71936">
+          ↶ REQUEST RETURN
+        </button>
+        <small style="display:block;text-align:center;color:#666;margin-top:6px">
+          Return within 2 days of delivery.
+        </small>
       `:""}
 
       ${canCancel?`
