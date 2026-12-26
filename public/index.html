@@ -1299,12 +1299,24 @@ const product = allProducts.find(p =>
     alert('Unable to open this product. Please try again.');
   }
 };
- window.addEventListener('popstate',()=>{
- if($('productModal').classList.contains('show')){
-  $('productModal').classList.remove('show');
-  document.body.style.overflow='';
-  currentProduct=null;
- }
+ window.addEventListener('popstate', () => {
+  if ($('checkoutPanel').classList.contains('show')) {
+    $('checkoutPanel').classList.remove('show');
+
+    if (currentProduct) {
+      $('productModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return;
+  }
+
+  if ($('productModal').classList.contains('show')) {
+    $('productModal').classList.remove('show');
+    document.body.style.overflow = '';
+    currentProduct = null;
+  }
 });
 function sizeOK(p){if(sizes(p).length&&!selectedSize){alert('Please select a size first.');return false}return true}
 function quickAdd(id){
@@ -1351,13 +1363,22 @@ function addCurrentToCart(){
  addToCart(currentProduct,selectedSize||'Not applicable',selectedColor||'');
 }
 function buyCurrentProduct(){
- if(!currentProduct||!sizeOK(currentProduct))return;
- $('checkoutProduct').value=currentProduct.name||'';
- $('checkoutSize').value=selectedSize||'Not applicable';
- $('checkoutColor').value=selectedColor||'Not selected';
- $('checkoutPanel').classList.add('show');
+  if(!currentProduct||!sizeOK(currentProduct))return;
+
+  $('checkoutProduct').value=currentProduct.name||'';
+  $('checkoutSize').value=selectedSize||'Not applicable';
+  $('checkoutColor').value=selectedColor||'Not selected';
+
+  $('checkoutPanel').classList.add('show');
+  document.body.style.overflow='hidden';
+
+  history.pushState({checkoutPanel:true},'',location.href);
 }
-function closeCheckout(){$('checkoutPanel').classList.remove('show')}
+
+function closeCheckout(){
+  $('checkoutPanel').classList.remove('show');
+  document.body.style.overflow='';
+}
 
 function toggleWishlist(id) {
   id = String(id);
