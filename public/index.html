@@ -1520,6 +1520,9 @@ function checkoutCart(){
  $('checkoutPanel').classList.add('show');
 }
 function openOrders(){
+   // Hide category strip on My Orders page
+  const subcategoryPanel=document.getElementById('subcategoryPanel');
+  if(subcategoryPanel)subcategoryPanel.classList.remove('show');
   const b=document.getElementById('myOrdersBtn');
   const l=document.getElementById('loginOpen');
   if(b){b.click();return;}
