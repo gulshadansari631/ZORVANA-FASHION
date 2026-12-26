@@ -126,7 +126,7 @@ export async function onRequest({ request, env }) {
 
       return Response.json({
         success: true,
-        message: "Review submitted for admin approval."
+        message: "Review published successfully."
       });
     }
 
