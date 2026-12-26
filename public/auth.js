@@ -1833,8 +1833,12 @@ const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(stat
       submit.textContent="PLEASE WAIT...";
 
       try{
-        const token=await currentUser.getIdToken();
-        const res=await fetch("/api/orders",{
+        const user=auth.currentUser;
+if(!user){
+  throw new Error("Please refresh the page and try again.");
+}
+const token=await user.getIdToken();
+const res=await fetch("/api/orders",{
           method:"PATCH",
           headers:{
             "Content-Type":"application/json",
