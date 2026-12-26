@@ -1106,10 +1106,15 @@ async function saveBanner() {
     let imageUrl = oldBanner?.image_url || "";
 
     if (file) {
-      message.textContent = "Image upload ho rahi hai...";
+  message.textContent = "Image compress ho rahi hai...";
 
-      const formData = new FormData();
-      formData.append("file", file);
+  const compressedFile = await compressBannerImage(file);
+
+  message.textContent = "Compressed image upload ho rahi hai...";
+
+  const formData = new FormData();
+  formData.append("file", compressedFile);
+  formData.append("upload_preset", UPLOAD_PRESET);
       formData.append("upload_preset", UPLOAD_PRESET);
 
       const uploadResponse = await fetch(
