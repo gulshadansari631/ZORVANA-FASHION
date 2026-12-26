@@ -804,7 +804,7 @@ function card(p){
  <img loading="lazy" src="${productImage(p)}" alt="${escapeHtml(p.name)}">
  ${discount?`<span class="discount-tag">${discount}% OFF</span>`:''}
  <button class="card-wish ${liked?'active':''}" onclick="event.stopPropagation();toggleWishlist('${escapeHtml(id)}')" aria-pressed="${liked}">${liked?'♥':'♡'}</button>
- <button class="card-share" onclick="event.stopPropagation();shareProduct('${escapeHtml(id)}')" aria-label="Share product">↗</button>
+<button class="card-share" onclick="event.stopPropagation();shareProduct('${escapeHtml(id)}')" aria-label="Share product" title="Share product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path></svg></button>
  </div>
  <div class="card-info">
  <h3>${escapeHtml(p.name||'Fashion Product')}</h3>
