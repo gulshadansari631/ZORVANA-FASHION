@@ -45,8 +45,21 @@ export async function onRequest({ request, env }) {
       )
     `).run();
 
+    
     if (request.method === "GET") {
-      const product = new URL(request.url).searchParams.get("product");
+      const url = new URL(request.url);
+      const product = url.searchParams.get("product");
+
+      if (url.searchParams.get("summary") === "1") {
+        const result = await env.DB.prepare(`
+          SELECT product_name, ROUND(AVG(rating), 1) AS average, COUNT(*) AS total
+          FROM product_reviews
+          WHERE status = 'approved'
+          GROUP BY product_name
+        `).all();
+
+        return Response.json(result.results || []);
+      }
 
       if (!product) {
         return Response.json({ error: "Product required" }, { status: 400 });
@@ -61,6 +74,7 @@ export async function onRequest({ request, env }) {
 
       return Response.json(result.results || []);
     }
+
 
     if (request.method === "POST") {
       const customer = await getCustomer(request, env);
