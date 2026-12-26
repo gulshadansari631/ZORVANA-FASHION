@@ -1009,6 +1009,7 @@ async function loadAdminBanners() {
       return;
     }
 
+  
     box.innerHTML = adminBanners.map(b => `
       <div class="order">
         <h3>${safe(b.title)}</h3>
@@ -1019,15 +1020,62 @@ async function loadAdminBanners() {
         <p>Status: ${Number(b.active) ? "ON" : "OFF"}</p>
         <div class="actions">
           <button onclick="editBanner(${Number(b.id)})">EDIT</button>
+          <button onclick="toggleBanner(${Number(b.id)})">
+            ${Number(b.active) ? "TURN OFF" : "TURN ON"}
+          </button>
           <button onclick="deleteBanner(${Number(b.id)})">DELETE</button>
         </div>
       </div>
     `).join("");
+  
 
   } catch (error) {
     box.textContent = error.message;
   }
 }
+
+async function toggleBanner(id) {
+  const b = adminBanners.find(
+    item => Number(item.id) === Number(id)
+  );
+
+  if (!b) return;
+
+  try {
+    const response = await fetch("/api/banners", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        id: Number(b.id),
+        title: b.title,
+        subtitle: b.subtitle || "",
+        image_url: b.image_url || "",
+        button_text: b.button_text || "",
+        button_link: b.button_link || "",
+        sort_order: Number(b.sort_order || 0),
+        active: Number(b.active) ? 0 : 1
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Status update failed");
+    }
+
+    await loadAdminBanners();
+
+    document.getElementById("bannerMessage").textContent =
+      Number(b.active) ? "Banner OFF ho gaya." : "Banner ON ho gaya.";
+
+  } catch (error) {
+    document.getElementById("bannerMessage").textContent =
+      error.message;
+  }
+}
+
 
 function editBanner(id) {
   const b = adminBanners.find(
