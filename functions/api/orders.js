@@ -503,9 +503,6 @@ AND status IN ('PIN Verification Pending', 'Pending', 'Confirmed')
   return Response.json({ error: "Unauthorized" }, { status: 401 });
 }
 
-            const body = await request.json();
-      const id = Number(body.id);
-
       if (!Number.isInteger(id) || id <= 0) {
         return Response.json({ error: "Invalid order ID" }, { status: 400 });
       }
