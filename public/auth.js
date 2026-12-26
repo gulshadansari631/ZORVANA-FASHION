@@ -874,13 +874,6 @@ document.getElementById("submitReviewBtn")?.addEventListener("click", async () =
     btn.textContent = "SUBMIT REVIEW";
   }
 });
-// LOAD APPROVED PRODUCT REVIEWS
-
-  } catch (error) {
-    list.textContent = "Reviews could not be loaded.";
-  }
-}
-window.loadProductReviews = loadProductReviews;
 // BUY NOW LOGIN CHECK
 
 const originalBuy = window.buy;
