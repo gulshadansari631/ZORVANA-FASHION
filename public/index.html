@@ -1213,6 +1213,8 @@ function goHome(){
  document.querySelectorAll('#categoryNav button').forEach(b=>b.classList.toggle('active',b.textContent.trim()==='All'));
  $('sectionTitle').textContent='Latest Products';
  renderHome();
+   const banner = document.getElementById('bannerSlider');
+  if (banner && bannerItems.length) banner.style.display = 'block';
  setNav('home');
  window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1518,7 +1520,8 @@ function toggleWishlist(id) {
 
 function showWishlist(){
  document.body.classList.remove('zv-page-mode','zv-account-view','zv-orders-view','zv-detail-view','orders-view');
-
+  const banner = document.getElementById('bannerSlider');
+  if (banner) banner.style.display = 'none';
  const shop=$('shop');
  const grid=$('productGrid');
  if(!shop||!grid)return;
@@ -1600,6 +1603,8 @@ function checkoutCart(){
  $('checkoutPanel').classList.add('show');
 }
 function openOrders(){
+   const banner = document.getElementById('bannerSlider');
+  if (banner) banner.style.display = 'none';
    // Hide category strip on My Orders page
   const subcategoryPanel=document.getElementById('subcategoryPanel');
   if(subcategoryPanel)subcategoryPanel.classList.remove('show');
@@ -1615,7 +1620,17 @@ function openOrders(){
     else alert('Login is temporarily unavailable. Please refresh.');
   },500);
 }
-function openProfile(){const b=document.getElementById('profileBtn'),l=document.getElementById('loginOpen');if(b&&b.style.display!=='none')b.click();else if(l)l.click();else alert('Please login first.')}
+function openProfile(){
+  const banner = document.getElementById('bannerSlider');
+  if (banner) banner.style.display = 'none';
+
+  const b = document.getElementById('profileBtn');
+  const l = document.getElementById('loginOpen');
+
+  if (b && b.style.display !== 'none') b.click();
+  else if (l) l.click();
+  else alert('Please login first.');
+}
 
 $('wishCount').textContent=wishlist.length;
 saveCart();
