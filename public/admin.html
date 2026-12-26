@@ -1052,7 +1052,35 @@ function editBanner(id) {
     behavior: "smooth"
   });
 }
+async function compressBannerImage(file) {
+  const image = await createImageBitmap(file);
 
+  const maxWidth = 1600;
+  const scale = Math.min(1, maxWidth / image.width);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+  image.close();
+
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if (blob) {
+        resolve(new File(
+          [blob],
+          "banner.jpg",
+          { type: "image/jpeg" }
+        ));
+      } else {
+        reject(new Error("Image compression failed"));
+      }
+    }, "image/jpeg", 0.82);
+  });
+}
 async function saveBanner() {
   const message = document.getElementById("bannerMessage");
   const id = document.getElementById("bannerEditId").value;
