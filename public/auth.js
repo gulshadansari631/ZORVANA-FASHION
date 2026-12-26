@@ -1571,6 +1571,7 @@ function orderDetails(o){
   const cancelled=idx===-1;
   const delivered=idx===4;
 const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(status);
+  const returnDecision = ["Return Approved", "Return Rejected"].includes(status);
   const stages=[
     "Order Placed","Confirmed","Shipped",
     "Out for Delivery","Delivered"
@@ -1585,14 +1586,22 @@ const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(stat
     o.address,o.district,o.state,o.pincode
   ].filter(Boolean).join(", ");
 
-  const history=(o.tracking||[]).map(t=>`
-    <p class="zv-new-history-row">
-      <span>✓</span>
-      <b>${safe(t.status)}</b>
-      <small>${dateText(t.updated_at||t.created_at)}</small>
-    </p>
-  `).join("")||"<p>Order updates will appear here.</p>";
+const trackingList = o.tracking || [];
+const decisionIndex = trackingList.findIndex(t =>
+  ["Return Approved", "Return Rejected"].includes(t.status)
+);
 
+const visibleTracking = decisionIndex >= 0
+  ? trackingList.slice(0, decisionIndex + 1)
+  : trackingList;
+
+const history = visibleTracking.map(t => `
+  <p class="zv-new-history-row">
+    <span>✓</span>
+    <b>${safe(t.status)}</b>
+    <small>${dateText(t.updated_at || t.created_at)}</small>
+  </p>
+`).join("") || "<p>Order updates will appear here.</p>";  
   const productName=o.product||"Fashion Product";
 
   showPage("zv-detail-view","Order Details",`
@@ -1700,7 +1709,7 @@ const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(stat
         ${delivered?"Your order has been delivered.":"Order status and tracking updates."}
       </div>
 
-      ${!cancelled?`
+      ${!cancelled && !returnDecision?`
         <div class="zv-new-track">
           ${stages.map((stage,i)=>{
             const done=idx>=[0,1,2,3,4][i];
