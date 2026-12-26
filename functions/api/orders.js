@@ -373,6 +373,98 @@ const customerUid = isAdmin ? null : await verifyCustomer(request, env);
       if (customerUid) {
         const body = await request.json();
         const id = Number(body.id);
+        
+        if (body.return_reason !== undefined) {
+          const returnReason = clean(body.return_reason, 300);
+
+          if (!Number.isInteger(id) || id <= 0 || !returnReason) {
+            return Response.json(
+              { error: "Invalid order ID or return reason." },
+              { status: 400 }
+            );
+          }
+
+          const orderResult = await env.DB.prepare(`
+            SELECT id, status FROM orders
+            WHERE id = ? AND customer_uid = ?
+          `).bind(id, customerUid).first();
+
+          if (!orderResult) {
+            return Response.json({ error: "Order not found." }, { status: 404 });
+          }
+
+          if (orderResult.status !== "Delivered") {
+            return Response.json(
+              { error: "Only delivered orders can be returned." },
+              { status: 400 }
+            );
+          }
+
+          const delivered = await env.DB.prepare(`
+            SELECT updated_at FROM order_tracking
+            WHERE order_id = ? AND status = 'Delivered'
+            ORDER BY id DESC LIMIT 1
+          `).bind(id).first();
+
+          const deliveredTime = delivered?.updated_at
+            ? Date.parse(delivered.updated_at)
+            : NaN;
+
+          if (!Number.isFinite(deliveredTime) ||
+              Date.now() - deliveredTime > 48 * 60 * 60 * 1000 ||
+              Date.now() < deliveredTime) {
+            return Response.json(
+              { error: "Return is available only within 2 days of delivery." },
+              { status: 400 }
+            );
+          }
+
+          const columns = await env.DB.prepare(
+            "PRAGMA table_info(orders)"
+          ).all();
+
+          const names = (columns.results || []).map(c => c.name);
+
+          if (!names.includes("return_reason")) {
+            await env.DB.prepare(
+              "ALTER TABLE orders ADD COLUMN return_reason TEXT"
+            ).run();
+          }
+
+          if (!names.includes("return_requested_at")) {
+            await env.DB.prepare(
+              "ALTER TABLE orders ADD COLUMN return_requested_at TEXT"
+            ).run();
+          }
+
+          const requestedAt = new Date().toISOString();
+
+          const result = await env.DB.prepare(`
+            UPDATE orders
+            SET status = 'Return Requested',
+                return_reason = ?,
+                return_requested_at = ?
+            WHERE id = ? AND customer_uid = ? AND status = 'Delivered'
+          `).bind(returnReason, requestedAt, id, customerUid).run();
+
+          if (!result.meta.changes) {
+            return Response.json(
+              { error: "Return request could not be submitted." },
+              { status: 400 }
+            );
+          }
+
+          await env.DB.prepare(`
+            INSERT INTO order_tracking (order_id, status)
+            VALUES (?, 'Return Requested')
+          `).bind(id).run();
+
+          return Response.json({
+            success: true,
+            message: "Return request submitted. Awaiting admin approval."
+          });
+        }
+
         const reason = clean(body.cancel_reason, 300);
 
         if (!Number.isInteger(id) || id <= 0 || !reason) {
