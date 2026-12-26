@@ -300,6 +300,23 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
  overflow:hidden;
 }
 .image-wishlist{
+ .image-share{
+ position:absolute;
+ top:12px;
+ right:62px;
+ width:42px;
+ height:42px;
+ border:0;
+ border-radius:50%;
+ background:#fff;
+ color:#222;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 2px 8px #0002;
+ cursor:pointer;
+}
+.image-share svg{width:21px;height:21px;}
  position:absolute;
  top:12px;
  right:12px;
@@ -588,6 +605,14 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
     <div class="main-photo">
  <img id="detailImage" src="" alt="Product">
  <button class="image-wishlist" onclick="toggleWishlist(currentProduct.id)">♡</button>
+     <button class="image-share" type="button" aria-label="Share product" onclick="shareProduct(currentProduct.id)">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="18" cy="5" r="3"></circle>
+  <circle cx="6" cy="12" r="3"></circle>
+  <circle cx="18" cy="19" r="3"></circle>
+  <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path>
+ </svg>
+</button>
 </div>
     <div class="thumbs" id="detailThumbs"></div>
    </div>
