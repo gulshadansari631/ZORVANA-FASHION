@@ -1347,18 +1347,32 @@ ${o.status==="Return Requested"?`
   `).join("")}
   </select>
 
-  <button onclick="assignDeliveryBoy(${Number(o.id)})">
-  ASSIGN DELIVERY BOY
-  </button>
+  ${
+    ["Return Approved", "Return Rejected"].includes(o.status)
+      ? `
+        <div style="padding:12px;border:1px solid #ddd;border-radius:10px;margin:12px 0;background:#f8f8f8">
+          <h3 style="margin:0 0 8px">
+            ${o.status === "Return Approved" ? "RETURN APPROVED" : "RETURN REJECTED"}
+          </h3>
+          <p><b>Return Reason:</b> ${safe(o.return_reason || "Not provided")}</p>
+          <p><b>Request Date:</b> ${safe(o.return_requested_at || "Not available")}</p>
+          <small>Normal delivery actions are disabled for this order.</small>
+        </div>
+      `
+      : `
+        <button onclick="assignDeliveryBoy(${Number(o.id)})">
+          ASSIGN DELIVERY BOY
+        </button>
 
-  <div class="actions">
-   <button class="confirm" ${o.pin_check_status==="Available"?"":"disabled title='Meesho PIN ko Available mark karne ke baad hi Confirm hoga'"} onclick="updateStatus(${Number(o.id)},'Confirmed')">Confirm</button>
-   <button class="shipped" onclick="updateStatus(${Number(o.id)},'Shipped')">Shipped</button>
-   <button class="out" onclick="updateStatus(${Number(o.id)},'Out for Delivery')">Out for Delivery</button>
-   <button class="delivered" onclick="updateStatus(${Number(o.id)},'Delivered')">Delivered</button>
-   <button class="cancel" onclick="updateStatus(${Number(o.id)},'Cancelled')">Cancel</button>
-  </div>`;
-
+        <div class="actions">
+          <button class="confirm" ${o.pin_check_status === "Available" ? "" : "disabled"} onclick="updateStatus(${Number(o.id)},'Confirmed')">Confirm</button>
+          <button class="shipped" onclick="updateStatus(${Number(o.id)},'Shipped')">Shipped</button>
+          <button class="out" onclick="updateStatus(${Number(o.id)},'Out for Delivery')">Out for Delivery</button>
+          <button class="delivered" onclick="updateStatus(${Number(o.id)},'Delivered')">Delivered</button>
+          <button class="cancel" onclick="updateStatus(${Number(o.id)},'Cancelled')">Cancel</button>
+        </div>
+      `
+  }`;
   box.appendChild(div);
  });
 }
