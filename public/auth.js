@@ -1771,6 +1771,95 @@ const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(stat
     }
   });
   
+  document.getElementById("zvReturnOrder")?.addEventListener("click",()=>{
+    const oldModal=document.getElementById("zvReturnModal");
+    if(oldModal)oldModal.remove();
+
+    const modal=document.createElement("div");
+    modal.id="zvReturnModal";
+    modal.style.cssText="position:fixed;inset:0;z-index:99999;background:#0009;display:flex;align-items:center;justify-content:center;padding:18px";
+
+    modal.innerHTML=`
+      <div style="width:100%;max-width:440px;background:#fff;border-radius:16px;padding:20px;color:#222">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Request Return</h3>
+          <button type="button" id="zvReturnClose" style="border:0;background:#f3f3f3;border-radius:50%;width:34px;height:34px;font-size:20px">×</button>
+        </div>
+        <p style="font-size:13px;color:#666">Please select your return reason.</p>
+        <div style="display:grid;gap:9px">
+          ${["Product is damaged","Wrong product received","Product is different from description","Size or fitting issue","Quality is not satisfactory","Other"].map((r,i)=>`
+            <label style="display:flex;gap:10px;padding:10px;border:1px solid #e5e5e5;border-radius:9px">
+              <input type="radio" name="zvReturnReason" value="${r}" ${i===0?"checked":""}>
+              <span>${r}</span>
+            </label>
+          `).join("")}
+        </div>
+        <textarea id="zvReturnOther" rows="3" placeholder="Write your reason..." style="display:none;width:100%;box-sizing:border-box;margin-top:11px;padding:11px;border:1px solid #ddd;border-radius:9px"></textarea>
+        <p id="zvReturnError" style="display:none;color:#d71936;font-size:12px"></p>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <button type="button" id="zvReturnKeep" style="flex:1;padding:13px;border:1px solid #ddd;border-radius:9px;background:#fff">Close</button>
+          <button type="button" id="zvReturnSubmit" style="flex:1;padding:13px;border:0;border-radius:9px;background:#d71936;color:white;font-weight:bold">Submit Request</button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+    const closeModal=()=>modal.remove();
+    modal.querySelector("#zvReturnClose").onclick=closeModal;
+    modal.querySelector("#zvReturnKeep").onclick=closeModal;
+    modal.addEventListener("click",e=>{
+      if(e.target===modal)closeModal();
+    });
+
+    const otherBox=modal.querySelector("#zvReturnOther");
+    modal.querySelectorAll('input[name="zvReturnReason"]').forEach(input=>{
+      input.addEventListener("change",()=>{
+        otherBox.style.display=input.value==="Other"&&input.checked?"block":"none";
+      });
+    });
+
+    modal.querySelector("#zvReturnSubmit").onclick=async()=>{
+      const selected=modal.querySelector('input[name="zvReturnReason"]:checked');
+      const reason=selected?.value==="Other"?otherBox.value.trim():selected?.value;
+      const error=modal.querySelector("#zvReturnError");
+      if(!reason){
+        error.textContent="Please enter your return reason.";
+        error.style.display="block";
+        return;
+      }
+
+      const submit=modal.querySelector("#zvReturnSubmit");
+      submit.disabled=true;
+      submit.textContent="PLEASE WAIT...";
+
+      try{
+        const token=await currentUser.getIdToken();
+        const res=await fetch("/api/orders",{
+          method:"PATCH",
+          headers:{
+            "Content-Type":"application/json",
+            "Authorization":"Bearer "+token
+          },
+          body:JSON.stringify({
+            id:o.id,
+            return_reason:reason
+          })
+        });
+        const data=await res.json();
+        if(!res.ok)throw new Error(data.error||"Return request failed");
+
+        closeModal();
+        alert("Return request submitted. Awaiting admin approval.");
+        ordersPage();
+      }catch(e){
+        error.textContent=e.message||"Return request failed. Please try again.";
+        error.style.display="block";
+        submit.disabled=false;
+        submit.textContent="Submit Request";
+      }
+    };
+  });
+
   document.getElementById("zvCancelOrder")?.addEventListener("click",()=>{
     const oldModal=document.getElementById("zvCancelModal");
     if(oldModal)oldModal.remove();
