@@ -191,6 +191,18 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .card-img{height:230px;background:#f4f4f4;position:relative}.card-img img{width:100%;height:100%;object-fit:cover}
 .discount-tag{position:absolute;top:8px;left:7px;background:var(--red);color:#fff;border-radius:15px;padding:5px 8px;font-size:11px;font-weight:bold}
 .card-wish{position:absolute;top:7px;right:7px;background:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:27px}
+ .card-share{
+ position:absolute;
+ top:7px;
+ right:54px;
+ background:#fff;
+ border:0;
+ border-radius:50%;
+ width:40px;
+ height:40px;
+ font-size:21px;
+ cursor:pointer;
+}
 .card-info{padding:10px}.card h3{font-size:14px;line-height:1.35;margin:0 0 8px;min-height:36px}
 .price{font-size:17px;font-weight:900}.mrp{font-size:12px;color:#999;text-decoration:line-through;margin-left:5px}
 .card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:5px}
@@ -734,6 +746,30 @@ const $=id=>document.getElementById(id);if($('year'))$('year').textContent=new D
 
 function money(v){return '₹'+Number(v||0).toLocaleString('en-IN')}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ async function shareProduct(id){
+ const p=allProducts.find(x=>String(x.id)===String(id));
+ if(!p)return;
+
+ const url=location.origin+location.pathname+'?product='+encodeURIComponent(id);
+ const data={
+  title:p.name||'ZORVANA FASHION',
+  text:`Check out ${p.name||'this product'} on ZORVANA FASHION`,
+  url
+ };
+
+ try{
+  if(navigator.share){
+   await navigator.share(data);
+  }else if(navigator.clipboard){
+   await navigator.clipboard.writeText(url);
+   alert('Product link copied!');
+  }else{
+   prompt('Copy product link:',url);
+  }
+ }catch(e){
+  if(e.name!=='AbortError') console.error('Share failed:',e);
+ }
+}
 function images(p){let a=Array.isArray(p.images)?p.images:[];if(typeof p.images==='string'){try{a=JSON.parse(p.images)}catch(e){a=[]}}if(p.image)a.unshift(p.image);return [...new Set(a.filter(Boolean))]}
 function productImage(p){return images(p)[0]||'https://placehold.co/500x600?text=Zorvana'}
 function sizes(p){
@@ -768,6 +804,7 @@ function card(p){
  <img loading="lazy" src="${productImage(p)}" alt="${escapeHtml(p.name)}">
  ${discount?`<span class="discount-tag">${discount}% OFF</span>`:''}
  <button class="card-wish ${liked?'active':''}" onclick="event.stopPropagation();toggleWishlist('${escapeHtml(id)}')" aria-pressed="${liked}">${liked?'♥':'♡'}</button>
+ <button class="card-share" onclick="event.stopPropagation();shareProduct('${escapeHtml(id)}')" aria-label="Share product">↗</button>
  </div>
  <div class="card-info">
  <h3>${escapeHtml(p.name||'Fashion Product')}</h3>
