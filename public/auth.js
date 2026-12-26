@@ -1569,7 +1569,7 @@ function orderDetails(o){
   const status=o.status||"Pending";
   const idx=statusIndex(status);
   const cancelled=idx===-1;
-  const delivered=idx===3;
+  const delivered=idx===4;
 const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(status);
   const stages=[
     "Order Placed","Confirmed","Shipped",
