@@ -273,6 +273,7 @@ button{
 <button onclick="showAdminTab('allProducts')">All Products</button>
 <button onclick="showAdminTab('orders')">Orders</button>
 <button onclick="showAdminTab('delivery')">Delivery</button>
+ <button onclick="showAdminTab('banners')">Banners</button>
 <button onclick="showAdminTab('userAccess')" id="userAccessTab">User Access</button>
 </nav>
 <button class="logout" onclick="logout()">LOGOUT</button>
@@ -473,7 +474,41 @@ Loading summary...
 Loading delivery partners...
 </div>
  </section>
+<section id="bannersSection" style="display:none">
+  <div class="order">
+    <h3>HOMEPAGE BANNER MANAGEMENT</h3>
 
+    <input type="hidden" id="bannerEditId">
+
+    <input id="bannerTitle" placeholder="Banner Title" required>
+    <input id="bannerSubtitle" placeholder="Banner Subtitle">
+
+    <label>Upload Banner Image</label>
+    <input type="file" id="bannerImage" accept="image/*">
+
+    <input id="bannerButtonText" placeholder="Button Text">
+    <input id="bannerButtonLink" placeholder="Button Link">
+
+    <input id="bannerSortOrder" type="number"
+      placeholder="Display Order" value="1">
+
+    <label>
+      <input type="checkbox" id="bannerActive" checked>
+      Banner ON
+    </label>
+
+    <button type="button" onclick="saveBanner()">SAVE BANNER</button>
+    <button type="button" onclick="resetBannerForm()">CANCEL</button>
+
+    <p id="bannerMessage"></p>
+  </div>
+
+  <div class="order">
+    <h3>ALL HOMEPAGE BANNERS</h3>
+    <button onclick="loadAdminBanners()">REFRESH BANNERS</button>
+    <div id="adminBannerList">Loading...</div>
+  </div>
+</section>
 <section id="userAccessSection" style="display:none">
   <div class="order">
     <h3>USER ACCESS REQUESTS</h3>
