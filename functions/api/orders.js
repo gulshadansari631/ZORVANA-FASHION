@@ -543,13 +543,17 @@ AND status IN ('PIN Verification Pending', 'Pending', 'Confirmed')
         });
       }
 
+  
       const allowedStatuses = [
         "Confirmed",
         "Shipped",
         "Out for Delivery",
         "Delivered",
-        "Cancelled"
+        "Cancelled",
+        "Return Approved",
+        "Return Rejected"
       ];
+    
 
       if (!allowedStatuses.includes(body.status)) {
         return Response.json({ error: "Invalid order status" }, { status: 400 });
