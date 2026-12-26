@@ -750,7 +750,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
  const p=allProducts.find(x=>String(x.id)===String(id));
  if(!p)return;
 
- const url=location.origin+location.pathname+'?product='+encodeURIComponent(id);
+ const url=location.origin+'/share/'+encodeURIComponent(id);
  const data={
   title:p.name||'ZORVANA FASHION',
   text:`Check out ${p.name||'this product'} on ZORVANA FASHION`,
