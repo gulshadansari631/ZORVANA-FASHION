@@ -1115,7 +1115,6 @@ async function saveBanner() {
   const formData = new FormData();
   formData.append("file", compressedFile);
   formData.append("upload_preset", UPLOAD_PRESET);
-      formData.append("upload_preset", UPLOAD_PRESET);
 
       const uploadResponse = await fetch(
         `https://api.cloudinary.com/v1_1/${CLOUDINARY_NAME}/image/upload`,
