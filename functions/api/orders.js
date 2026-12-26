@@ -559,6 +559,18 @@ AND status IN ('PIN Verification Pending', 'Pending', 'Confirmed')
         return Response.json({ error: "Invalid order status" }, { status: 400 });
       }
 
+      if (body.status === "Return Approved" || body.status === "Return Rejected") {
+        const returnOrder = await env.DB.prepare(`
+          SELECT status FROM orders WHERE id = ?
+        `).bind(id).first();
+
+        if (!returnOrder || returnOrder.status !== "Return Requested") {
+          return Response.json({
+            error: "Only pending return requests can be approved or rejected."
+          }, { status: 400 });
+        }
+      }
+
       if (body.status === "Confirmed") {
         const order = await env.DB.prepare(`
           SELECT pin_check_status FROM orders WHERE id = ?
