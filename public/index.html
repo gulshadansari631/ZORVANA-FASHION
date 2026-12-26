@@ -673,6 +673,16 @@ footer{background:#171717;color:#ddd;text-align:center;padding:30px 15px;margin-
  <h3 id="subcategoryTitle">Choose Subcategory</h3>
  <div id="subcategoryList" class="subcategory-list"></div>
 </div>
+ 
+<section class="banner-slider" id="bannerSlider" style="display:none">
+  <div class="banner-track" id="bannerTrack"></div>
+
+  <button class="banner-arrow banner-prev" onclick="changeBanner(-1)">‹</button>
+  <button class="banner-arrow banner-next" onclick="changeBanner(1)">›</button>
+
+  <div class="banner-dots" id="bannerDots"></div>
+</section>
+
 <main class="wrap" id="shop">
  <div class="section-head">
   <h2 id="sectionTitle">Latest Products</h2>
