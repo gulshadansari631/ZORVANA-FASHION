@@ -1311,6 +1311,19 @@ try{
   <p><b>Payment:</b> ${safe(o.payment)}</p>
   <p><b>Status:</b> ${safe(o.status||"Pending")}</p>
 <p><b>Meesho PIN Check:</b> ${safe(o.pin_check_status||"Not Checked")}</p>
+
+${o.status==="Return Requested"?`
+  <div style="padding:12px;border:1px solid #e5a000;border-radius:10px;margin:12px 0;background:#fffaf0">
+    <h3 style="margin:0 0 8px;color:#b77900">RETURN REQUEST PENDING</h3>
+    <p><b>Return Reason:</b> ${safe(o.return_reason||"Not provided")}</p>
+    <p><b>Request Date:</b> ${safe(o.return_requested_at||"Not available")}</p>
+    <div class="actions">
+      <button class="confirm" onclick="updateStatus(${Number(o.id)},'Return Approved')">APPROVE RETURN</button>
+      <button class="cancel" onclick="updateStatus(${Number(o.id)},'Return Rejected')">REJECT RETURN</button>
+    </div>
+  </div>
+`:""}
+
 <div class="actions">
 <button style="background:#25D366"
  onclick="shareOrderWhatsApp(${Number(o.id)})">
