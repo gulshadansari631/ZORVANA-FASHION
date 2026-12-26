@@ -875,45 +875,7 @@ document.getElementById("submitReviewBtn")?.addEventListener("click", async () =
   }
 });
 // LOAD APPROVED PRODUCT REVIEWS
-async function loadProductReviews() {
-  const product = document.getElementById("reviewProductName")?.value;
-  const list = document.getElementById("reviewList");
-  if (!product || !list) return;
 
-  list.textContent = "Loading reviews...";
-
-  try {
-    const response = await fetch(
-      "/api/reviews?product=" + encodeURIComponent(product)
-    );
-    if (!response.ok) throw new Error("Could not load reviews");
-
-    const reviews = await response.json();
-    list.replaceChildren();
-
-    if (!reviews.length) {
-      list.textContent = "No approved reviews yet.";
-      return;
-    }
-
-    reviews.forEach(review => {
-      const card = document.createElement("div");
-      card.className = "review-item";
-
-      const name = document.createElement("strong");
-      name.textContent = review.customer_name || "Customer";
-
-      const stars = document.createElement("div");
-      stars.textContent = "★".repeat(Number(review.rating)) +
-        "☆".repeat(5 - Number(review.rating));
-      stars.style.color = "#e6a400";
-
-      const comment = document.createElement("p");
-      comment.textContent = review.comment || "";
-
-      card.append(name, stars, comment);
-      list.appendChild(card);
-    });
   } catch (error) {
     list.textContent = "Reviews could not be loaded.";
   }
@@ -936,6 +898,71 @@ window.buy = function(product) {
 };
 
 // ORDER SUBMISSION
+
+// LOAD APPROVED PRODUCT REVIEWS
+async function loadProductReviews() {
+  const product = document.getElementById("reviewProductName")?.value;
+  const list = document.getElementById("reviewList");
+  const averageElement = document.getElementById("reviewAverage");
+  const totalElement = document.getElementById("reviewTotal");
+
+  if (!product || !list) return;
+
+  list.textContent = "Loading reviews...";
+
+  try {
+    const response = await fetch(
+      "/api/reviews?product=" + encodeURIComponent(product),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) throw new Error("Could not load reviews");
+
+    const reviews = await response.json();
+
+    const total = reviews.length;
+    const average = total
+      ? reviews.reduce((sum, review) => sum + Number(review.rating || 0), 0) / total
+      : 0;
+
+    if (averageElement) {
+      averageElement.textContent = average.toFixed(1) + " ★";
+    }
+
+    if (totalElement) {
+      totalElement.textContent = total + " Customer Reviews";
+    }
+
+    list.replaceChildren();
+
+    if (!total) {
+      list.textContent = "No approved reviews yet.";
+      return;
+    }
+
+    reviews.forEach(review => {
+      const card = document.createElement("div");
+      card.className = "review-item";
+
+      const name = document.createElement("strong");
+      name.textContent = review.customer_name || "Customer";
+
+      const stars = document.createElement("div");
+      const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
+      stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+      stars.style.color = "#e6a400";
+
+      const comment = document.createElement("p");
+      comment.textContent = review.comment || "";
+
+      card.append(name, stars, comment);
+      list.appendChild(card);
+    });
+  } catch (error) {
+    list.textContent = "Reviews could not be loaded.";
+  }
+}
+window.loadProductReviews = loadProductReviews;
 
 const orderForm = document.querySelector('form[name="orders"]');
 
