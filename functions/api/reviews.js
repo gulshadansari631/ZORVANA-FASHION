@@ -110,7 +110,7 @@ export async function onRequest({ request, env }) {
         await env.DB.prepare(`
           INSERT INTO product_reviews
           (product_name, customer_uid, customer_name, rating, comment, status)
-          VALUES (?, ?, ?, ?, ?, 'pending')
+          VALUES (?, ?, ?, ?, ?, 'approved')
         `).bind(
           product,
           customer.uid,
