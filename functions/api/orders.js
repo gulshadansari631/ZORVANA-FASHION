@@ -367,12 +367,14 @@ const color = clean(item.color || "Not selected", 50);
 
   if (request.method === "PATCH") {
     try {
-      const isAdmin = await verifyAdmin(request, env);
+      const body = await request.json();
+const isAdmin = body.return_reason !== undefined
+  ? false
+  : await verifyAdmin(request, env);
 const customerUid = isAdmin ? null : await verifyCustomer(request, env);
+const id = Number(body.id);
 
-      if (customerUid) {
-        const body = await request.json();
-        const id = Number(body.id);
+if (customerUid) {
         
         if (body.return_reason !== undefined) {
           const returnReason = clean(body.return_reason, 300);
