@@ -94,7 +94,102 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .hero:after{content:"Z";position:absolute;right:8%;top:-65px;font-size:310px;font-weight:900;color:#ffffff12}
 .hero-content{position:relative;z-index:1}.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}.hero p{margin:0 0 22px;color:#f5dfe3}
 .hero button{background:var(--red);color:#fff;border:0;border-radius:7px;padding:14px 23px;font-weight:bold}.hero-mark{font-size:85px;z-index:1}
-.quick-cats{
+
+/* ZORVANA HOMEPAGE BANNER SLIDER */
+.banner-slider {
+  max-width: 1250px;
+  margin: 18px auto;
+  padding: 0 12px;
+  position: relative;
+  overflow: hidden;
+}
+.banner-track {
+  display: flex;
+  transition: transform .55s ease;
+}
+.banner-slide {
+  min-width: 100%;
+  min-height: 260px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(110deg,#730d21,#272126,#d71936);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.banner-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.banner-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#0009,#0003);
+}
+.banner-content {
+  position: relative;
+  z-index: 1;
+  padding: 25px;
+}
+.banner-content h2 {
+  font-size: clamp(25px,5vw,48px);
+  margin: 0 0 10px;
+}
+.banner-content p { font-size: 17px; }
+.banner-content a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 24px;
+  border-radius: 7px;
+  background: white;
+  color: #171717;
+  text-decoration: none;
+  font-weight: bold;
+}
+.banner-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  border: 0;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  background: #ffffffdf;
+  color: #111;
+  font-size: 22px;
+  cursor: pointer;
+}
+.banner-prev { left: 22px; }
+.banner-next { right: 22px; }
+.banner-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+}
+.banner-dot {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: #bbb;
+}
+.banner-dot.active { background: #a20d2b; }
+@media(max-width:700px) {
+  .banner-slide { min-height: 190px; }
+  .banner-content { padding: 18px 35px; }
+  .banner-content p { font-size: 13px; }
+}
+
+ .quick-cats{
  max-width:1250px;
  margin:20px auto 15px;
  padding:0 15px;
