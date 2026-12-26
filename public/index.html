@@ -1645,6 +1645,124 @@ function openProfile(){const b=document.getElementById('profileBtn'),l=document.
 $('wishCount').textContent=wishlist.length;
 saveCart();
 loadProducts();
+ 
+// ZORVANA BANNER SLIDER
+let bannerIndex = 0;
+let bannerTimer = null;
+let bannerItems = [];
+
+function bannerSafeUrl(value) {
+  try {
+    const url = new URL(value, location.origin);
+    if (url.protocol === "https:" || url.origin === location.origin) {
+      return url.href;
+    }
+  } catch (_) {}
+  return "";
+}
+
+function bannerEscape(value) {
+  return String(value || "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function renderBanners() {
+  const slider = document.getElementById("bannerSlider");
+  const track = document.getElementById("bannerTrack");
+  const dots = document.getElementById("bannerDots");
+
+  if (!slider || !track || !dots) return;
+
+  if (!bannerItems.length) {
+    slider.style.display = "none";
+    return;
+  }
+
+  slider.style.display = "block";
+
+  track.innerHTML = bannerItems.map(banner => {
+    const image = bannerSafeUrl(banner.image_url);
+    const link = bannerSafeUrl(banner.button_link);
+
+    return `
+      <div class="banner-slide">
+        ${image ? `<img src="${bannerEscape(image)}" alt="${bannerEscape(banner.title)}">` : ""}
+        <div class="banner-content">
+          <h2>${bannerEscape(banner.title)}</h2>
+          <p>${bannerEscape(banner.subtitle)}</p>
+          ${link && banner.button_text
+            ? `<a href="${bannerEscape(link)}">${bannerEscape(banner.button_text)}</a>`
+            : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  dots.innerHTML = bannerItems.map((_, index) => `
+    <button class="banner-dot ${index === 0 ? "active" : ""}"
+      onclick="showBanner(${index})"
+      aria-label="Banner ${index + 1}"></button>
+  `).join("");
+
+  bannerIndex = 0;
+  showBanner(0);
+  startBannerAutoSlide();
+}
+
+function showBanner(index) {
+  const track = document.getElementById("bannerTrack");
+  const dots = document.getElementById("bannerDots");
+
+  if (!track || !bannerItems.length) return;
+
+  bannerIndex = (index + bannerItems.length) % bannerItems.length;
+  track.style.transform = `translateX(-${bannerIndex * 100}%)`;
+
+  if (dots) {
+    dots.querySelectorAll(".banner-dot").forEach((dot, i) => {
+      dot.classList.toggle("active", i === bannerIndex);
+    });
+  }
+}
+
+function changeBanner(direction) {
+  showBanner(bannerIndex + direction);
+  startBannerAutoSlide();
+}
+
+function startBannerAutoSlide() {
+  clearInterval(bannerTimer);
+
+  if (bannerItems.length < 2) return;
+
+  bannerTimer = setInterval(() => {
+    showBanner(bannerIndex + 1);
+  }, 5000);
+}
+
+async function loadBanners() {
+  try {
+    const response = await fetch("/api/banners");
+
+    if (!response.ok) throw new Error("Banner loading failed");
+
+    const data = await response.json();
+    bannerItems = Array.isArray(data) ? data : [];
+
+    renderBanners();
+  } catch (error) {
+    console.error("Banner Error:", error);
+    document.getElementById("bannerSlider").style.display = "none";
+  }
+}
+
+loadBanners();
+
 </script>
  <script src="/multi-checkout.js"></script>
 <script type="module" src="/auth.js?v=3"></script>
