@@ -680,34 +680,49 @@ let allProducts=[],currentProduct=null,selectedSize='',selectedColor='',wishlist
  
 let productRatingMap = {};
 
+function normalizeRatingName(name) {
+  return String(name || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function applyProductRatingsToCards() {
+  document.querySelectorAll(".card[data-product-id]").forEach(card => {
+    const product = allProducts.find(p =>
+      String(p.id) === card.dataset.productId
+    );
+
+    const rating = product &&
+      productRatingMap[normalizeRatingName(product.name)];
+
+    const label = card.querySelector(".rating");
+
+    if (label && rating && rating.total > 0) {
+      label.textContent =
+        `⭐ ${rating.average.toFixed(1)} (${rating.total})`;
+    }
+  });
+}
+
 async function loadProductRatingSummary() {
   try {
     const response = await fetch("/api/reviews?summary=1", {
       cache: "no-store"
     });
+
     if (!response.ok) throw new Error("Rating load failed");
 
     const ratings = await response.json();
     productRatingMap = {};
 
     ratings.forEach(item => {
-      productRatingMap[item.product_name] = {
+      productRatingMap[normalizeRatingName(item.product_name)] = {
         average: Number(item.average),
         total: Number(item.total)
       };
     });
 
-    document.querySelectorAll(".card[data-product-id]").forEach(card => {
-      const product = allProducts.find(p =>
-        String(p.id) === card.dataset.productId
-      );
-      const rating = product && productRatingMap[product.name];
-      const label = card.querySelector(".rating");
-
-      if (label && rating && rating.total > 0) {
-        label.textContent = `⭐ ${rating.average.toFixed(1)} (${rating.total})`;
-      }
-    });
+    applyProductRatingsToCards();
   } catch (error) {
     console.error("Rating summary error:", error);
   }
@@ -765,11 +780,14 @@ function card(p){
  </article>`;
 }
  function renderGrid(id,items,msg){
- const target=$(id);
- if(!target)return;
- target.innerHTML=items.length
-  ?items.map(card).join('')
-  :`<div class="empty">${msg}</div>`;
+  const target=$(id);
+  if(!target)return;
+
+  target.innerHTML=items.length
+    ?items.map(card).join('')
+    :`<div class="empty">${msg}</div>`;
+
+  applyProductRatingsToCards();
 }
 
 function renderHome(){
