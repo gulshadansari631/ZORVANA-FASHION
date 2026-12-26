@@ -47,6 +47,14 @@ style.textContent = `
 #profilePhoto{width:90px;height:90px;border-radius:50%;object-fit:cover}
 #myOrders{padding:15px;background:white;margin:15px auto;border-radius:12px;max-width:900px;color:#222;min-height:60vh}
 body.orders-view .hero,body.orders-view .quick-cats,body.orders-view #shop,body.orders-view .offer-banner,body.orders-view .service-strip,body.orders-view footer{display:none!important}
+body.orders-view #subcategoryPanel,
+body.orders-view #categoryNav,
+body.orders-view #seasonNav,
+body.zv-orders-view #subcategoryPanel,
+body.zv-orders-view #categoryNav,
+body.zv-orders-view #seasonNav {
+  display: none !important;
+}
 body.orders-view #myOrders{display:block!important}
 body.orders-view{background:#f6f6f6}
 .customerOrder{background:white;border:1px solid #ddd;border-radius:12px;padding:15px;margin:15px 0;color:#222}
