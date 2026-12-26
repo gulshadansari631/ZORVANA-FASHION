@@ -1769,39 +1769,105 @@ const canCancel=["PIN Verification Pending","Pending","Confirmed"].includes(stat
       window.zorvanaOpenOrderedProduct(productName);
     }
   });
-  document.getElementById("zvCancelOrder")?.addEventListener("click",async()=>{
-    const reason=prompt("Please enter cancellation reason:");
-    if(!reason||!reason.trim())return;
+  
+  document.getElementById("zvCancelOrder")?.addEventListener("click",()=>{
+    const oldModal=document.getElementById("zvCancelModal");
+    if(oldModal)oldModal.remove();
 
-    const btn=document.getElementById("zvCancelOrder");
-    btn.disabled=true;
-    btn.textContent="PLEASE WAIT...";
+    const modal=document.createElement("div");
+    modal.id="zvCancelModal";
+    modal.style.cssText="position:fixed;inset:0;z-index:99999;background:#0009;display:flex;align-items:center;justify-content:center;padding:18px";
 
-    try{
-      const token=await currentUser.getIdToken();
-      const res=await fetch("/api/orders",{
-        method:"PATCH",
-        headers:{
-          "Content-Type":"application/json",
-          "Authorization":"Bearer "+token
-        },
-        body:JSON.stringify({
-          id:o.id,
-          cancel_reason:reason.trim()
-        })
+    modal.innerHTML=`
+      <div style="width:100%;max-width:440px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 12px 40px #0003;color:#222">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <h3 style="margin:0;font-size:20px">Cancel Order</h3>
+          <button type="button" id="zvCancelClose" style="border:0;background:#f3f3f3;border-radius:50%;width:34px;height:34px;font-size:20px">×</button>
+        </div>
+
+        <p style="font-size:13px;color:#666;margin:0 0 15px">Please select a reason for cancelling your order.</p>
+
+        <div style="display:grid;gap:9px">
+          ${["Ordered by mistake","Delivery taking too long","Found a better product","Wrong product ordered","Price is too high","Other"].map((r,i)=>`
+            <label style="display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #e5e5e5;border-radius:9px;font-size:14px">
+              <input type="radio" name="zvCancelReason" value="${r}" ${i===0?"checked":""} style="accent-color:#d71936;width:17px;height:17px">
+              <span>${r}</span>
+            </label>
+          `).join("")}
+        </div>
+
+        <textarea id="zvCancelOther" rows="3" placeholder="Write your cancellation reason..." style="display:none;width:100%;box-sizing:border-box;margin-top:11px;padding:11px;border:1px solid #ddd;border-radius:9px;font:14px Arial"></textarea>
+
+        <p id="zvCancelError" style="display:none;color:#d71936;font-size:12px"></p>
+
+        <div style="display:flex;gap:10px;margin-top:17px">
+          <button type="button" id="zvCancelKeep" style="flex:1;padding:13px;border:1px solid #ddd;border-radius:9px;background:#fff;font-weight:600">Keep Order</button>
+          <button type="button" id="zvCancelSubmit" style="flex:1;padding:13px;border:0;border-radius:9px;background:#d71936;color:#fff;font-weight:700">Submit Cancellation</button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    const closeModal=()=>modal.remove();
+    modal.querySelector("#zvCancelClose").onclick=closeModal;
+    modal.querySelector("#zvCancelKeep").onclick=closeModal;
+    modal.addEventListener("click",e=>{
+      if(e.target===modal)closeModal();
+    });
+
+    const otherBox=modal.querySelector("#zvCancelOther");
+
+    modal.querySelectorAll('input[name="zvCancelReason"]').forEach(input=>{
+      input.addEventListener("change",()=>{
+        otherBox.style.display=input.value==="Other"&&input.checked?"block":"none";
       });
+    });
 
-      const data=await res.json();
-      if(!res.ok)throw new Error(data.error||"Cancellation failed");
+    modal.querySelector("#zvCancelSubmit").onclick=async()=>{
+      const selected=modal.querySelector('input[name="zvCancelReason"]:checked');
+      const reason=selected?.value==="Other"?otherBox.value.trim():selected?.value;
+      const error=modal.querySelector("#zvCancelError");
 
-      alert("Order cancelled successfully.");
-      ordersPage();
-    }catch(e){
-      alert(e.message);
-      btn.disabled=false;
-      btn.textContent="⊗ CANCEL ORDER";
-    }
+      if(!reason){
+        error.textContent="Please write your cancellation reason.";
+        error.style.display="block";
+        return;
+      }
+
+      const submit=modal.querySelector("#zvCancelSubmit");
+      submit.disabled=true;
+      submit.textContent="PLEASE WAIT...";
+
+      try{
+        const token=await currentUser.getIdToken();
+        const res=await fetch("/api/orders",{
+          method:"PATCH",
+          headers:{
+            "Content-Type":"application/json",
+            "Authorization":"Bearer "+token
+          },
+          body:JSON.stringify({
+            id:o.id,
+            cancel_reason:reason
+          })
+        });
+
+        const data=await res.json();
+        if(!res.ok)throw new Error(data.error||"Cancellation failed");
+
+        closeModal();
+        alert("Order cancelled successfully.");
+        ordersPage();
+      }catch(e){
+        error.textContent=e.message||"Cancellation failed. Please try again.";
+        error.style.display="block";
+        submit.disabled=false;
+        submit.textContent="Submit Cancellation";
+      }
+    };
   });
+
 }
   window.openOrders=ordersPage;
   window.openProfile=accountPage;
