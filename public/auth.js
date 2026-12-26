@@ -1053,8 +1053,13 @@ document.getElementById("myOrdersBtn").onclick = async () => {
     ];
 
     orders.forEach(order => {
-      const status = order.status || "Pending";
-      const cancelled = status === "Cancelled";
+      const trackingUpdates = order.tracking || [];
+const returnUpdate = [...trackingUpdates].reverse().find(update =>
+  ["Return Approved", "Return Rejected"].includes(update.status)
+);
+const status = returnUpdate ? returnUpdate.status : (order.status || "Pending");
+const returnDecision = !!returnUpdate;
+const cancelled = status === "Cancelled";
 
       const item = document.createElement("div");
       item.className = "customerOrder";
@@ -1118,7 +1123,7 @@ item.appendChild(viewProductBtn);
         : "Order " + status;
       item.appendChild(statusText);
 
-      if (order.expected_delivery && !cancelled) {
+      if (order.expected_delivery && !cancelled && !returnDecision) {
         const delivery = document.createElement("p");
         const date = new Date(order.expected_delivery + "T00:00:00");
 
@@ -1232,7 +1237,7 @@ item.appendChild(viewProductBtn);
         item.append(cancelButton, panel);
       }
 
-      if (!cancelled) {
+      if (!cancelled && !returnDecision) {
         const timeline = document.createElement("div");
         timeline.className = "trackLine";
 
@@ -1264,16 +1269,19 @@ item.appendChild(viewProductBtn);
       heading.textContent = "Order Updates";
       historyBox.appendChild(heading);
 
-      (order.tracking || []).forEach(update => {
-        const line = document.createElement("p");
-        const date = update.updated_at
-          ? new Date(update.updated_at).toLocaleString("en-IN")
-          : "";
+const visibleUpdates = returnUpdate
+  ? trackingUpdates.slice(0, trackingUpdates.indexOf(returnUpdate) + 1)
+  : trackingUpdates;
 
-        line.textContent = "✓ " + update.status + " " + date;
-        historyBox.appendChild(line);
-      });
+visibleUpdates.forEach(update => {
+  const line = document.createElement("p");
+  const date = update.updated_at
+    ? new Date(update.updated_at).toLocaleString("en-IN")
+    : "";
 
+  line.textContent = "✓ " + update.status + " " + date;
+  historyBox.appendChild(line);
+});
       item.appendChild(historyBox);
       box.appendChild(item);
     });
