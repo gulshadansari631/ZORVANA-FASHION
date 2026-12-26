@@ -1344,6 +1344,10 @@ window.openProfile = function() {
   const css = document.createElement("style");
   css.textContent = `
   body.zv-page-mode{background:#f5f5f5!important}
+    body.zv-page-mode #bannerSlider,
+  body.orders-view #bannerSlider {
+    display: none !important;
+  }
   body.zv-page-mode .topbar,
   body.zv-page-mode header,
   body.zv-page-mode .hero,
