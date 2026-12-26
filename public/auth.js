@@ -1753,7 +1753,7 @@ const history = visibleTracking.map(t => `
       `:""}
     </section>
 
-    ${o.expected_delivery&&!delivered&&!cancelled?`
+  ${o.expected_delivery&&!delivered&&!cancelled&&!returnDecision?`
       <section class="zv-new-panel">
         <b>▣ Expected Delivery</b>
         <strong style="float:right">${dateText(o.expected_delivery)}</strong>
