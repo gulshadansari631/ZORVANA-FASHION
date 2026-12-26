@@ -698,8 +698,8 @@ function applyProductRatingsToCards() {
     const label = card.querySelector(".rating");
 
     if (label && rating && rating.total > 0) {
-      label.textContent =
-        `⭐ ${rating.average.toFixed(1)} (${rating.total})`;
+      label.innerHTML =
+  `<span style="color:green">★</span> ${rating.average.toFixed(1)} (${rating.total})`;
     }
   });
 }
