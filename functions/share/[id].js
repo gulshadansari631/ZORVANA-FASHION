@@ -69,6 +69,9 @@ export async function onRequest({ params, env, request }) {
 <img src="${escapeHtml(imageUrl)}" alt="${title}" style="max-width:100%;height:auto">
 <p>₹${Number(product.selling_price || 0)}</p>
 <a href="${productUrl}">View Product on ZORVANA FASHION</a>
+<script>
+window.location.replace(${JSON.stringify(productUrl)});
+</script>
 </body>
 </html>`;
 
