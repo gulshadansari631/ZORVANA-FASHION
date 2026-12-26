@@ -966,13 +966,218 @@ function showAdminTab(tab) {
   document.getElementById("deliverySection").style.display = tab === "delivery" ? "block" : "none";
   document.getElementById("allProductsSection").style.display = tab === "allProducts" ? "block" : "none";
   document.getElementById("userAccessSection").style.display = tab === "userAccess" ? "block" : "none";
-
+document.getElementById("bannersSection").style.display =
+  tab === "banners" ? "block" : "none";
   if (tab === "products") loadProducts();
   if (tab === "allProducts") loadProducts();
   if (tab === "orders") loadOrders();
   if (tab === "delivery") loadDeliveryBoys();
+ if (tab === "banners") loadAdminBanners();
   if (tab === "userAccess") loadUserAccess();
 }
+ 
+let adminBanners = [];
+
+function resetBannerForm() {
+  document.getElementById("bannerEditId").value = "";
+  document.getElementById("bannerTitle").value = "";
+  document.getElementById("bannerSubtitle").value = "";
+  document.getElementById("bannerImage").value = "";
+  document.getElementById("bannerButtonText").value = "";
+  document.getElementById("bannerButtonLink").value = "";
+  document.getElementById("bannerSortOrder").value = "1";
+  document.getElementById("bannerActive").checked = true;
+  document.getElementById("bannerMessage").textContent = "";
+}
+
+async function loadAdminBanners() {
+  const box = document.getElementById("adminBannerList");
+  box.textContent = "Loading banners...";
+
+  try {
+    const response = await fetch("/api/banners?admin=1");
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Loading failed");
+    }
+
+    adminBanners = Array.isArray(data) ? data : [];
+
+    if (!adminBanners.length) {
+      box.textContent = "No banners added yet.";
+      return;
+    }
+
+    box.innerHTML = adminBanners.map(b => `
+      <div class="order">
+        <h3>${safe(b.title)}</h3>
+        ${b.image_url ? `<img src="${safe(b.image_url)}"
+          style="width:100%;max-width:300px;border-radius:8px">` : ""}
+        <p>${safe(b.subtitle)}</p>
+        <p>Order: ${Number(b.sort_order)}</p>
+        <p>Status: ${Number(b.active) ? "ON" : "OFF"}</p>
+        <div class="actions">
+          <button onclick="editBanner(${Number(b.id)})">EDIT</button>
+          <button onclick="deleteBanner(${Number(b.id)})">DELETE</button>
+        </div>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    box.textContent = error.message;
+  }
+}
+
+function editBanner(id) {
+  const b = adminBanners.find(
+    item => Number(item.id) === Number(id)
+  );
+
+  if (!b) return;
+
+  document.getElementById("bannerEditId").value = b.id;
+  document.getElementById("bannerTitle").value = b.title || "";
+  document.getElementById("bannerSubtitle").value = b.subtitle || "";
+  document.getElementById("bannerButtonText").value = b.button_text || "";
+  document.getElementById("bannerButtonLink").value = b.button_link || "";
+  document.getElementById("bannerSortOrder").value = b.sort_order || 0;
+  document.getElementById("bannerActive").checked =
+    Number(b.active) === 1;
+
+  document.getElementById("bannerMessage").textContent =
+    "Editing banner. New image optional.";
+
+  document.getElementById("bannersSection").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+async function saveBanner() {
+  const message = document.getElementById("bannerMessage");
+  const id = document.getElementById("bannerEditId").value;
+
+  const oldBanner = adminBanners.find(
+    b => String(b.id) === String(id)
+  );
+
+  const file = document.getElementById("bannerImage").files[0];
+  const title = document.getElementById("bannerTitle").value.trim();
+
+  if (!title) {
+    message.textContent = "Banner title zaroori hai.";
+    return;
+  }
+
+  if (file && file.size > 5 * 1024 * 1024) {
+    message.textContent = "Image 5 MB se chhoti honi chahiye.";
+    return;
+  }
+
+  try {
+    let imageUrl = oldBanner?.image_url || "";
+
+    if (file) {
+      message.textContent = "Image upload ho rahi hai...";
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", UPLOAD_PRESET);
+
+      const uploadResponse = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUDINARY_NAME}/image/upload`,
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+
+      const uploaded = await uploadResponse.json();
+
+      if (!uploadResponse.ok) {
+        throw new Error(
+          uploaded.error?.message || "Image upload failed"
+        );
+      }
+
+      imageUrl = uploaded.secure_url;
+    }
+
+    if (!imageUrl) {
+      throw new Error("Banner image upload karein.");
+    }
+
+    const payload = {
+      title,
+      subtitle: document.getElementById("bannerSubtitle").value.trim(),
+      image_url: imageUrl,
+      button_text: document.getElementById("bannerButtonText").value.trim(),
+      button_link: document.getElementById("bannerButtonLink").value.trim(),
+      sort_order: Number(
+        document.getElementById("bannerSortOrder").value || 0
+      ),
+      active: document.getElementById("bannerActive").checked
+    };
+
+    if (!Number.isInteger(payload.sort_order)) {
+      throw new Error("Display order number hona chahiye.");
+    }
+
+    message.textContent = "Banner save ho raha hai...";
+
+    const response = await fetch("/api/banners", {
+      method: id ? "PUT" : "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(
+        id ? { ...payload, id: Number(id) } : payload
+      )
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Save failed");
+    }
+
+    resetBannerForm();
+    await loadAdminBanners();
+    message.textContent = result.message || "Banner saved.";
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+async function deleteBanner(id) {
+  if (!confirm("Kya aap ye banner delete karna chahte hain?")) {
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `/api/banners?id=${id}`,
+      { method: "DELETE" }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Delete failed");
+    }
+
+    await loadAdminBanners();
+
+    document.getElementById("bannerMessage").textContent =
+      "Banner deleted successfully.";
+
+  } catch (error) {
+    document.getElementById("bannerMessage").textContent =
+      error.message;
+  }
+}
+
 async function loadDeliveryBoys(){
  const box=document.getElementById("deliveryBoys");
  const summary=document.getElementById("deliverySummary");
