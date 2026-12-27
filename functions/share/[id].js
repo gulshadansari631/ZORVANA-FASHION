@@ -64,14 +64,13 @@ export async function onRequest({ params, env, request }) {
 <meta name="twitter:description" content="${description}">
 <meta name="twitter:image" content="${escapeHtml(imageUrl)}">
 </head>
-<body>
-<h2>${title}</h2>
-<img src="${escapeHtml(imageUrl)}" alt="${title}" style="max-width:100%;height:auto">
-<p>₹${Number(product.selling_price || 0)}</p>
-<a href="${productUrl}">View Product on ZORVANA FASHION</a>
+<body style="margin:0;background:#fff">
 <script>
 window.location.replace(${JSON.stringify(productUrl)});
 </script>
+<noscript>
+<a href="${productUrl}">Open Product on ZORVANA FASHION</a>
+</noscript>
 </body>
 </html>`;
 
