@@ -1304,7 +1304,7 @@ $('productColorOptions').innerHTML=colors.map(c=>
 ).join('');
  $('detailHighlights').innerHTML=listValue(p.highlights).map(x=>`<li>${escapeHtml(x)}</li>`).join('')||'<li>Stylish and comfortable design</li>';
  $('detailMore').innerHTML=listValue(p.additional_details).map(x=>`<li>${escapeHtml(x)}</li>`).join('')||'<li>Quality fashion product</li>';
-   let related = allProducts.filter(x =>
+     let related = allProducts.filter(x =>
     String(x.id) !== String(p.id) &&
     p.product_type &&
     String(x.product_type || '').trim().toLowerCase() ===
@@ -1319,14 +1319,14 @@ $('productColorOptions').innerHTML=colors.map(c=>
       String(p.category).trim().toLowerCase()
     );
   }
+
+  if (!related.length) {
+    related = allProducts.filter(x =>
       String(x.id) !== String(p.id)
     );
   }
 
   related = related.slice(0, 8);
-
-  $('relatedArea').style.display = related.length ? 'block' : 'none';
-  renderGrid('relatedProducts', related, '');   
 
   $('relatedArea').style.display = related.length ? 'block' : 'none';
   renderGrid('relatedProducts', related, '');
