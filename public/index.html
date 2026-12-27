@@ -1319,9 +1319,6 @@ $('productColorOptions').innerHTML=colors.map(c=>
       String(p.category).trim().toLowerCase()
     );
   }
-
-  if (!related.length) {
-    related = allProducts.filter(x =>
       String(x.id) !== String(p.id)
     );
   }
