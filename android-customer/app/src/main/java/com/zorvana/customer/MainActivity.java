@@ -360,8 +360,8 @@ private void applyAndroidHomeDesign(WebView view) {
         + "setTimeout(fixSections,1500);"
         + "})();";
 
-    view.evaluateJavascript(searchFix, null);
     view.evaluateJavascript(script, null);
+view.evaluateJavascript(searchFix, null);
 }
 
 
