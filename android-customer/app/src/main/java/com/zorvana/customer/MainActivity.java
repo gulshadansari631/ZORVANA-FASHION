@@ -23,7 +23,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-
+import org.json.JSONObject;
 public class MainActivity extends Activity {
 
     private WebView webView;
@@ -108,6 +108,129 @@ public class MainActivity extends Activity {
         return splash;
     }
 
+private void applyAndroidHomeDesign(WebView view) {
+    String css = """
+        .topbar, .hero, .offer-banner {
+            display: none !important;
+        }
+
+        body {
+            background: #f8f7ff !important;
+            padding-bottom: 95px !important;
+        }
+
+        header {
+            background: linear-gradient(135deg,#5120c9,#32108d) !important;
+            border: none !important;
+        }
+
+        .head {
+            background: transparent !important;
+            padding: 16px 12px !important;
+        }
+
+        .menu-btn, .logo, .logo small,
+        .head-actions button {
+            color: white !important;
+        }
+
+        .search {
+            background: white !important;
+            border-radius: 14px !important;
+        }
+
+        .categories {
+            background: white !important;
+            gap: 24px !important;
+        }
+
+        .quick-cats {
+            grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+            gap: 12px !important;
+            padding: 12px !important;
+            background: white !important;
+            margin: 0 !important;
+        }
+
+        .quick-cat {
+            border-radius: 14px !important;
+            box-shadow: 0 2px 8px #00000010 !important;
+            font-size: 13px !important;
+        }
+
+        .cat-icon {
+            height: 75px !important;
+            border-radius: 14px !important;
+        }
+
+        .service-strip {
+            margin: 12px !important;
+            border: none !important;
+            border-radius: 15px !important;
+            background: #eee9ff !important;
+        }
+
+        .wrap {
+            margin: 20px auto !important;
+            padding: 0 12px !important;
+        }
+
+        .section-head h2 {
+            font-size: 22px !important;
+        }
+
+        .card {
+            border-radius: 15px !important;
+            box-shadow: 0 2px 9px #0000000b !important;
+        }
+
+        .card-img {
+            height: 190px !important;
+        }
+
+        .bottom-nav {
+            border-radius: 22px 22px 0 0 !important;
+            box-shadow: 0 -3px 15px #00000012 !important;
+        }
+
+        .bottom-nav button {
+            min-height: 75px !important;
+            font-size: 12px !important;
+        }
+
+        .bottom-nav button span {
+            font-size: 28px !important;
+        }
+
+        .bottom-nav button.active {
+            color: #5120c9 !important;
+        }
+    """;
+
+    String script =
+        "(function(){"
+        + "var s=document.getElementById('zvAndroidAppStyle');"
+        + "if(!s){s=document.createElement('style');"
+        + "s.id='zvAndroidAppStyle';document.head.appendChild(s);}"
+        + "s.textContent=" + JSONObject.quote(css) + ";"
+        + "var service=document.querySelector('.service-strip');"
+        + "var cats=document.querySelector('.quick-cats');"
+        + "if(service && cats){cats.parentNode.insertBefore(service,cats);}"
+        + "var title=document.getElementById('sectionTitle');"
+        + "if(title){title.textContent='Trending Now 🔥';}"
+        + "var old=document.getElementById('zvCategoryHeading');"
+        + "if(!old && cats){"
+        + "old=document.createElement('h2');"
+        + "old.id='zvCategoryHeading';"
+        + "old.textContent='Shop by Category';"
+        + "old.style.cssText='margin:20px 14px 8px;font-size:22px;font-weight:800';"
+        + "cats.parentNode.insertBefore(old,cats);"
+        + "}"
+        + "})();";
+
+    view.evaluateJavascript(script, null);
+}
+
     private void hideSplash() {
         if (splashView != null &&
                 splashView.getVisibility() == View.VISIBLE) {
@@ -179,6 +302,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 hideSplash();
+                applyAndroidHomeDesign(view);
             }
 
             @Override
