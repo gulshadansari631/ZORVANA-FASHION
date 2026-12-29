@@ -1,33 +1,149 @@
-
 package com.zorvana.customer;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.webkit.WebChromeClient;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebSettings;
 import android.webkit.WebResourceRequest;
-import android.content.Intent;
-import android.net.Uri;
-import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 
 public class MainActivity extends Activity {
 
     private WebView webView;
+    private View splashView;
 
     private static final String WEBSITE_URL =
             "https://zorvana-fashion.pages.dev/";
+
+    private int dp(float value) {
+        return (int) (value *
+                getResources().getDisplayMetrics().density + 0.5f);
+    }
+
+    private View createSplashView() {
+
+        LinearLayout splash = new LinearLayout(this);
+        splash.setOrientation(LinearLayout.VERTICAL);
+        splash.setGravity(Gravity.CENTER);
+        splash.setBackgroundColor(Color.BLACK);
+        splash.setPadding(dp(24), dp(24), dp(24), dp(24));
+
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.mipmap.ic_launcher);
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+
+        LinearLayout.LayoutParams logoParams =
+                new LinearLayout.LayoutParams(dp(250), dp(250));
+        splash.addView(logo, logoParams);
+
+        TextView brand = new TextView(this);
+        brand.setText("ZORVANA");
+        brand.setTextColor(Color.WHITE);
+        brand.setTextSize(30);
+        brand.setGravity(Gravity.CENTER);
+        brand.setTypeface(null, android.graphics.Typeface.BOLD);
+
+        splash.addView(brand);
+
+        TextView fashion = new TextView(this);
+        fashion.setText("—  F A S H I O N  —");
+        fashion.setTextColor(0xFFFFC928);
+        fashion.setTextSize(14);
+        fashion.setGravity(Gravity.CENTER);
+
+        LinearLayout.LayoutParams fashionParams =
+                new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT);
+        fashionParams.topMargin = dp(8);
+        splash.addView(fashion, fashionParams);
+
+        ProgressBar progress = new ProgressBar(this);
+        progress.setIndeterminate(true);
+
+        Drawable indicator = progress.getIndeterminateDrawable();
+        if (indicator != null) {
+            indicator.setColorFilter(
+                    0xFFFFC928,
+                    android.graphics.PorterDuff.Mode.SRC_IN);
+        }
+
+        LinearLayout.LayoutParams progressParams =
+                new LinearLayout.LayoutParams(dp(38), dp(38));
+        progressParams.topMargin = dp(45);
+        splash.addView(progress, progressParams);
+
+        TextView loading = new TextView(this);
+        loading.setText("Loading...");
+        loading.setTextColor(Color.WHITE);
+        loading.setTextSize(16);
+        loading.setGravity(Gravity.CENTER);
+
+        LinearLayout.LayoutParams loadingParams =
+                new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT);
+        loadingParams.topMargin = dp(12);
+        splash.addView(loading, loadingParams);
+
+        return splash;
+    }
+
+    private void hideSplash() {
+        if (splashView != null &&
+                splashView.getVisibility() == View.VISIBLE) {
+            splashView.animate()
+                    .alpha(0f)
+                    .setDuration(250)
+                    .withEndAction(() ->
+                            splashView.setVisibility(View.GONE))
+                    .start();
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        Window window = getWindow();
+        window.setStatusBarColor(Color.BLACK);
+        window.setNavigationBarColor(Color.BLACK);
+        window.clearFlags(
+                WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.BLACK);
+
         webView = new WebView(this);
-        setContentView(webView);
+
+        root.addView(webView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
+
+        splashView = createSplashView();
+
+        root.addView(splashView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
+
+        setContentView(root);
 
         WebSettings settings = webView.getSettings();
-
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
@@ -35,6 +151,8 @@ public class MainActivity extends Activity {
         settings.setUseWideViewPort(true);
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setSupportMultipleWindows(false);
+
+        webView.setBackgroundColor(Color.BLACK);
 
         webView.setWebViewClient(new WebViewClient() {
 
@@ -45,16 +163,29 @@ public class MainActivity extends Activity {
 
                 Uri uri = request.getUrl();
 
-                if ("zorvana-fashion.pages.dev".equals(
-                        uri.getHost())) {
+                if ("zorvana-fashion.pages.dev".equals(uri.getHost())) {
                     return false;
                 }
 
-                Intent intent = new Intent(
-                        Intent.ACTION_VIEW, uri);
-
+                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
                 startActivity(intent);
                 return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                hideSplash();
+            }
+
+            @Override
+            public void onReceivedError(
+                    WebView view,
+                    WebResourceRequest request,
+                    android.webkit.WebResourceError error) {
+
+                if (request.isForMainFrame()) {
+                    hideSplash();
+                }
             }
         });
 
