@@ -1,3 +1,4 @@
+
 package com.zorvana.customer;
 
 import android.app.Activity;
@@ -16,6 +17,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebSettings;
 import android.webkit.WebResourceRequest;
+import android.webkit.ValueCallback;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -26,6 +28,9 @@ public class MainActivity extends Activity {
 
     private WebView webView;
     private View splashView;
+
+    private ValueCallback<Uri[]> filePathCallback;
+    private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
 
     private static final String WEBSITE_URL =
             "https://zorvana-fashion.pages.dev/";
@@ -57,7 +62,6 @@ public class MainActivity extends Activity {
         brand.setTextSize(30);
         brand.setGravity(Gravity.CENTER);
         brand.setTypeface(null, android.graphics.Typeface.BOLD);
-
         splash.addView(brand);
 
         TextView fashion = new TextView(this);
@@ -189,12 +193,66 @@ public class MainActivity extends Activity {
             }
         });
 
-        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebChromeClient(new WebChromeClient() {
+
+            @Override
+            public boolean onShowFileChooser(
+                    WebView webView,
+                    ValueCallback<Uri[]> filePathCallback,
+                    FileChooserParams fileChooserParams) {
+
+                if (MainActivity.this.filePathCallback != null) {
+                    MainActivity.this.filePathCallback.onReceiveValue(null);
+                }
+
+                MainActivity.this.filePathCallback = filePathCallback;
+
+                try {
+                    Intent intent = fileChooserParams.createIntent();
+                    startActivityForResult(
+                            intent,
+                            FILE_CHOOSER_REQUEST_CODE
+                    );
+                    return true;
+
+                } catch (Exception e) {
+                    MainActivity.this.filePathCallback = null;
+                    filePathCallback.onReceiveValue(null);
+                    return false;
+                }
+            }
+        });
 
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
         } else {
             webView.loadUrl(WEBSITE_URL);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(
+            int requestCode,
+            int resultCode,
+            Intent data) {
+
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == FILE_CHOOSER_REQUEST_CODE) {
+
+            if (filePathCallback == null) {
+                return;
+            }
+
+            Uri[] results = null;
+
+            if (resultCode == Activity.RESULT_OK) {
+                results = WebChromeClient.FileChooserParams
+                        .parseResult(resultCode, data);
+            }
+
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
         }
     }
 
@@ -218,6 +276,12 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+
+        if (filePathCallback != null) {
+            filePathCallback.onReceiveValue(null);
+            filePathCallback = null;
+        }
+
         if (webView != null) {
             webView.destroy();
             webView = null;
