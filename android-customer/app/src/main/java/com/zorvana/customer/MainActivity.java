@@ -345,6 +345,23 @@ private void applyAndroidHomeDesign(WebView view) {
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
+                // Keep WebView below Android status bar.
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int topInset = insets.getSystemWindowInsetTop();
+
+            FrameLayout.LayoutParams webParams =
+                    (FrameLayout.LayoutParams) webView.getLayoutParams();
+            webParams.topMargin = topInset;
+            webView.setLayoutParams(webParams);
+
+            FrameLayout.LayoutParams splashParams =
+                    (FrameLayout.LayoutParams) splashView.getLayoutParams();
+            splashParams.topMargin = topInset;
+            splashView.setLayoutParams(splashParams);
+
+            return insets;
+        });
+        root.requestApplyInsets();
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setLoadWithOverviewMode(true);
