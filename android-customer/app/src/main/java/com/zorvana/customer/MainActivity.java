@@ -108,6 +108,7 @@ public class MainActivity extends Activity {
         return splash;
     }
 
+
 private void applyAndroidHomeDesign(WebView view) {
     String css = """
         .topbar, .hero, .offer-banner {
@@ -140,13 +141,50 @@ private void applyAndroidHomeDesign(WebView view) {
         }
 
         .categories {
+            display: flex !important;
             background: white !important;
             gap: 24px !important;
+            padding: 8px 14px 12px !important;
+            overflow-x: auto !important;
+            scrollbar-width: none !important;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none !important;
+        }
+
+        .categories button {
+            flex: 0 0 auto !important;
+            font-size: 15px !important;
+            color: #333 !important;
+        }
+
+        .categories button.active {
+            color: #bd1740 !important;
+        }
+
+        .service-strip {
+            display: grid !important;
+            grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+            margin: 12px !important;
+            padding: 14px 5px !important;
+            border: none !important;
+            border-radius: 15px !important;
+            background: #eee9ff !important;
+        }
+
+        .service-item {
+            font-size: 10px !important;
+        }
+
+        .service-item span {
+            font-size: 23px !important;
         }
 
         .quick-cats {
+            display: grid !important;
             grid-template-columns: repeat(4,minmax(0,1fr)) !important;
-            gap: 12px !important;
+            gap: 10px !important;
             padding: 12px !important;
             background: white !important;
             margin: 0 !important;
@@ -155,7 +193,7 @@ private void applyAndroidHomeDesign(WebView view) {
         .quick-cat {
             border-radius: 14px !important;
             box-shadow: 0 2px 8px #00000010 !important;
-            font-size: 13px !important;
+            font-size: 12px !important;
         }
 
         .cat-icon {
@@ -163,11 +201,11 @@ private void applyAndroidHomeDesign(WebView view) {
             border-radius: 14px !important;
         }
 
-        .service-strip {
-            margin: 12px !important;
-            border: none !important;
-            border-radius: 15px !important;
-            background: #eee9ff !important;
+        #zvCategoryHeading {
+            display: block !important;
+            margin: 20px 14px 8px !important;
+            font-size: 22px !important;
+            font-weight: 800 !important;
         }
 
         .wrap {
@@ -191,11 +229,13 @@ private void applyAndroidHomeDesign(WebView view) {
         .bottom-nav {
             border-radius: 22px 22px 0 0 !important;
             box-shadow: 0 -3px 15px #00000012 !important;
+            padding: 7px 2px !important;
         }
 
         .bottom-nav button {
-            min-height: 75px !important;
+            min-height: 70px !important;
             font-size: 12px !important;
+            gap: 5px !important;
         }
 
         .bottom-nav button span {
@@ -209,27 +249,50 @@ private void applyAndroidHomeDesign(WebView view) {
 
     String script =
         "(function(){"
+        + "function apply(){"
         + "var s=document.getElementById('zvAndroidAppStyle');"
         + "if(!s){s=document.createElement('style');"
         + "s.id='zvAndroidAppStyle';document.head.appendChild(s);}"
         + "s.textContent=" + JSONObject.quote(css) + ";"
+
         + "var service=document.querySelector('.service-strip');"
         + "var cats=document.querySelector('.quick-cats');"
-        + "if(service && cats){cats.parentNode.insertBefore(service,cats);}"
-        + "var title=document.getElementById('sectionTitle');"
-        + "if(title){title.textContent='Trending Now 🔥';}"
-        + "var old=document.getElementById('zvCategoryHeading');"
-        + "if(!old && cats){"
-        + "old=document.createElement('h2');"
-        + "old.id='zvCategoryHeading';"
-        + "old.textContent='Shop by Category';"
-        + "old.style.cssText='margin:20px 14px 8px;font-size:22px;font-weight:800';"
-        + "cats.parentNode.insertBefore(old,cats);"
+
+        + "if(service && cats && service.nextElementSibling!==cats){"
+        + "cats.parentNode.insertBefore(service,cats);"
         + "}"
+
+        + "if(cats){"
+        + "var heading=document.getElementById('zvCategoryHeading');"
+        + "if(!heading){"
+        + "heading=document.createElement('h2');"
+        + "heading.id='zvCategoryHeading';"
+        + "heading.textContent='Shop by Category';"
+        + "cats.parentNode.insertBefore(heading,cats);"
+        + "}"
+        + "}"
+
+        + "var title=document.getElementById('sectionTitle');"
+        + "if(title && title.textContent.trim()==='Latest Products'){"
+        + "title.textContent='Trending Now 🔥';"
+        + "}"
+        + "}"
+
+        + "apply();"
+        + "if(!window.__zvAndroidObserver){"
+        + "window.__zvAndroidObserver=new MutationObserver(function(){apply();});"
+        + "window.__zvAndroidObserver.observe(document.body,"
+        + "{childList:true,subtree:true});"
+        + "}"
+
+        + "setTimeout(apply,300);"
+        + "setTimeout(apply,900);"
+        + "setTimeout(apply,1800);"
         + "})();";
 
     view.evaluateJavascript(script, null);
 }
+
 
     private void hideSplash() {
         if (splashView != null &&
