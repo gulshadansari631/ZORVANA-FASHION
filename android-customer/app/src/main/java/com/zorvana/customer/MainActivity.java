@@ -247,18 +247,26 @@ private void applyAndroidHomeDesign(WebView view) {
         }
     """;
 
+    
     String script =
         "(function(){"
+        + "var observer=null;"
+        + "var applying=false;"
         + "function apply(){"
+        + "if(applying)return;"
+        + "applying=true;"
+        + "if(observer)observer.disconnect();"
+
         + "var s=document.getElementById('zvAndroidAppStyle');"
         + "if(!s){s=document.createElement('style');"
         + "s.id='zvAndroidAppStyle';document.head.appendChild(s);}"
-        + "s.textContent=" + JSONObject.quote(css) + ";"
+        + "if(s.textContent!==" + JSONObject.quote(css) + "){"
+        + "s.textContent=" + JSONObject.quote(css) + ";}"
 
         + "var service=document.querySelector('.service-strip');"
         + "var cats=document.querySelector('.quick-cats');"
-
-        + "if(service && cats && service.nextElementSibling!==cats){"
+        + "if(service && cats && service.parentNode===cats.parentNode"
+        + " && service.nextElementSibling!==cats){"
         + "cats.parentNode.insertBefore(service,cats);"
         + "}"
 
@@ -276,19 +284,21 @@ private void applyAndroidHomeDesign(WebView view) {
         + "if(title && title.textContent.trim()==='Latest Products'){"
         + "title.textContent='Trending Now 🔥';"
         + "}"
-        + "}"
-
-        + "apply();"
-        + "if(!window.__zvAndroidObserver){"
-        + "window.__zvAndroidObserver=new MutationObserver(function(){apply();});"
-        + "window.__zvAndroidObserver.observe(document.body,"
+        + "applying=false;"
+        + "if(observer)observer.observe(document.body,"
         + "{childList:true,subtree:true});"
         + "}"
 
+        + "apply();"
+        + "if(window.MutationObserver){"
+        + "observer=new MutationObserver(function(){apply();});"
+        + "observer.observe(document.body,{childList:true,subtree:true});"
+        + "}"
         + "setTimeout(apply,300);"
         + "setTimeout(apply,900);"
         + "setTimeout(apply,1800);"
         + "})();";
+
 
     view.evaluateJavascript(script, null);
 }
