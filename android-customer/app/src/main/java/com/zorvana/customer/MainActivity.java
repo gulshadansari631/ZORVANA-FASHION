@@ -340,66 +340,110 @@ private void applyAndroidHomeDesign(WebView view) {
         + "setTimeout(apply,1800);"
         + "})();";
 
-    String searchFix =
-        "(function(){"
-        + "function fixSearch(){"
-        + "var input=document.getElementById('searchInput');"
-        + "if(!input)return;"
-        + "window.searchProducts=function(){"
-        + "var q=String(input.value||'').trim().toLowerCase();"
-        + "if(!q){"
-        + "if(typeof showAllProducts==='function')showAllProducts();"
-        + "return;"
-        + "}"
-        + "function runSearch(){"
-        + "var list=(typeof allProducts!=='undefined'&&Array.isArray(allProducts))?allProducts:[];"
-        + "var items=list.filter(function(p){"
-        + "var text=[p.name,p.category,p.product_type,p.description]"
-        + ".map(function(v){return String(v||'').toLowerCase();}).join(' ');"
-        + "return text.includes(q);"
-        + "});"
-        + "document.getElementById('sectionTitle').textContent='Search Results';"
-        + "if(typeof renderGrid==='function')"
-        + "renderGrid('productGrid',items,'No matching products found.');"
-        + "document.querySelectorAll('.home-section').forEach(function(s){s.style.display='none';});"
-        + "document.getElementById('shop').scrollIntoView({behavior:'smooth'});"
-        + "if(typeof setNav==='function')setNav('search');"
-        + "}"
-        + "if(typeof allProducts!=='undefined'&&Array.isArray(allProducts)&&allProducts.length){"
-        + "runSearch();"
-        + "}else if(typeof loadProducts==='function'){"
-        + "loadProducts().then(runSearch);"
-        + "}"
-        + "};"
-        + "input.onkeydown=function(e){"
-        + "if(e.key==='Enter'){e.preventDefault();window.searchProducts();}"
-        + "};"
-        + "}"
-               + "function fixSections(){"
-        + "var cats=document.querySelector('.quick-cats');"
-        + "var service=document.querySelector('.service-strip');"
-        + "var shop=document.getElementById('shop');"
-        + "if(cats){"
-        + "cats.style.setProperty('display','grid','important');"
-        + "cats.style.setProperty('visibility','visible','important');"
-        + "var heading=document.getElementById('zvCategoryHeading');"
-        + "if(!heading){"
-        + "heading=document.createElement('h2');"
-        + "heading.id='zvCategoryHeading';"
-        + "heading.textContent='Shop by Category';"
-        + "}"
-        + "if(cats.parentNode && heading.nextElementSibling!==cats){"
-        + "cats.parentNode.insertBefore(heading,cats);"
-        + "}"
-        + "}"
-        + "if(service){"
-        + "service.style.setProperty('display','grid','important');"
-        + "service.style.setProperty('visibility','visible','important');"
-        + "service.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');"
-        + "if(cats && cats.parentNode){"
-        
+        String searchScreen = """
+        (function(){
+        if(document.getElementById('zvSearchScreen'))return;
 
+        var screen=document.createElement('div');
+        screen.id='zvSearchScreen';
+        screen.style.cssText='display:none;position:fixed;inset:0;z-index:999999;background:white;flex-direction:column;font-family:Arial;';
 
+        var top=document.createElement('div');
+        top.style.cssText='display:flex;align-items:center;gap:12px;padding:15px;background:#f2efff;';
+
+        var back=document.createElement('button');
+        back.textContent='←';
+        back.style.cssText='border:0;background:none;font-size:28px;';
+        back.onclick=function(){screen.style.display='none';};
+
+        var input=document.createElement('input');
+        input.id='zvSearchInput';
+        input.placeholder='Search products...';
+        input.style.cssText='flex:1;min-width:0;padding:13px;border:0;border-radius:12px;font-size:16px;';
+
+        top.appendChild(back);
+        top.appendChild(input);
+        screen.appendChild(top);
+
+        var content=document.createElement('div');
+        content.style.cssText='padding:20px;overflow:auto;';
+
+        var recentTitle=document.createElement('h3');
+        recentTitle.textContent='Recent Searches';
+        content.appendChild(recentTitle);
+
+        var recent=document.createElement('div');
+        content.appendChild(recent);
+
+        function showRecent(){
+          recent.innerHTML='';
+          var items=[];
+          try{items=JSON.parse(localStorage.getItem('zv_recent_searches')||'[]');}catch(e){}
+          items.forEach(function(q){
+            var b=document.createElement('button');
+            b.textContent='◷  '+q;
+            b.style.cssText='display:block;width:100%;text-align:left;padding:12px;border:0;border-bottom:1px solid #eee;background:white;font-size:15px;';
+            b.onclick=function(){runSearch(q);};
+            recent.appendChild(b);
+          });
+        }
+
+        function runSearch(q){
+          q=String(q||'').trim();
+          if(!q)return;
+          var items=[];
+          try{items=JSON.parse(localStorage.getItem('zv_recent_searches')||'[]');}catch(e){}
+          items=[q].concat(items.filter(function(x){return x.toLowerCase()!==q.toLowerCase();})).slice(0,8);
+          localStorage.setItem('zv_recent_searches',JSON.stringify(items));
+          screen.style.display='none';
+          var original=document.getElementById('searchInput');
+          if(original)original.value=q;
+          if(typeof window.searchProducts==='function')window.searchProducts();
+          showRecent();
+        }
+
+        input.onkeydown=function(e){
+          if(e.key==='Enter'){e.preventDefault();runSearch(input.value);}
+        };
+
+        var heading=document.createElement('h3');
+        heading.textContent='Recommended Categories';
+        heading.style.marginTop='28px';
+        content.appendChild(heading);
+
+        var grid=document.createElement('div');
+        grid.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;';
+
+        ['Men','Women','Kids','Shoes','Watches','Accessories'].forEach(function(name){
+          var b=document.createElement('button');
+          b.textContent=name;
+          b.style.cssText='padding:22px 8px;border:1px solid #e4def8;border-radius:14px;background:#f8f6ff;font-size:16px;font-weight:bold;color:#32108d;';
+          b.onclick=function(){runSearch(name);};
+          grid.appendChild(b);
+        });
+
+        content.appendChild(grid);
+        screen.appendChild(content);
+        document.body.appendChild(screen);
+        showRecent();
+
+        window.zvOpenSearch=function(){
+          screen.style.display='flex';
+          input.value='';
+          showRecent();
+          input.focus();
+        };
+
+        var original=document.getElementById('searchInput');
+        if(original){
+          original.onfocus=function(){window.zvOpenSearch();};
+          var button=original.parentElement.querySelector('button');
+          if(button)button.onclick=window.zvOpenSearch;
+        }
+        })();
+        """;
+
+    view.evaluateJavascript(searchScreen, null);
     private void hideSplash() {
         if (splashView != null &&
                 splashView.getVisibility() == View.VISIBLE) {
