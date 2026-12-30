@@ -28,6 +28,8 @@ import org.json.JSONObject;
 public class MainActivity extends Activity {
 
     private WebView webView;
+    private SwipeRefreshLayout swipeRefreshLayout;
+private boolean isRefreshing = false;
     private View splashView;
 
     private ValueCallback<Uri[]> filePathCallback;
