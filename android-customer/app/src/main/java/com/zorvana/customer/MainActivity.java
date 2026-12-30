@@ -405,7 +405,21 @@ private void applyAndroidHomeDesign(WebView view) {
         + "setTimeout(fixSections,500);"
         + "setTimeout(fixSections,1500);"
         + "})();";
-
+    String searchScreen =
+        "(function(){"
+        + "if(document.getElementById('zvSearchScreen'))return;"
+        + "var css=document.createElement('style');"
+        + "css.textContent="
+        + "'#zvSearchScreen{display:none;position:fixed;inset:0;z-index:999999;background:#fff;overflow-y:auto;font-family:Arial,sans-serif;}'"
+        + "+'#zvSearchTop{display:flex;align-items:center;gap:12px;padding:18px 14px;background:#d5e6ff;}'"
+        + "+'#zvSearchBack{border:0;background:none;font-size:28px;color:#222;padding:4px;}'"
+        + "+'#zvSearchInput{flex:1;min-width:0;border:1px solid #9bb9e8;border-radius:30px;padding:14px 18px;font-size:17px;background:white;outline:none;}'"
+        + "+'.zvSearchHeading{font-size:20px;font-weight:700;margin:25px 20px 15px;}'"
+        + "+'#zvRecentList{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px;}'"
+        + "+'.zvRecent{border:1px solid #ddd;border-radius:22px;padding:10px 15px;background:#f7f8fa;font-size:14px;color:#333;}'"
+        + "+'#zvRecommended{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px;padding:15px;background:#e2f4ff;border-radius:18px;}'"
+        + "+'.zvRecommendItem{background:white;border-radius:14px;padding:18px 5px;text-align:center;font-weight:bold;border:0;font-size:14px;color:#222;}'";
+        document.head.appendChild(css);
     view.evaluateJavascript(script, null);
 view.evaluateJavascript(searchFix, null);
 }
