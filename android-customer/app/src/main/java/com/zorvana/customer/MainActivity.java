@@ -536,11 +536,9 @@ root.addView(swipeRefreshLayout,
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             int topInset = insets.getSystemWindowInsetTop();
 
-            FrameLayout.LayoutParams webParams =
-                    (FrameLayout.LayoutParams) webView.getLayoutParams();
-            webParams.topMargin = topInset;
-            webView.setLayoutParams(webParams);
-
+           ViewGroup.MarginLayoutParams webParams =
+        (ViewGroup.MarginLayoutParams) webView.getLayoutParams(); 
+            
             FrameLayout.LayoutParams splashParams =
                     (FrameLayout.LayoutParams) splashView.getLayoutParams();
             splashParams.topMargin = topInset;
