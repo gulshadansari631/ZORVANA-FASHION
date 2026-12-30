@@ -534,19 +534,22 @@ root.addView(swipeRefreshLayout,
         settings.setJavaScriptEnabled(true);
                 // Keep WebView below Android status bar.
         root.setOnApplyWindowInsetsListener((v, insets) -> {
-            int topInset = insets.getSystemWindowInsetTop();
+    int topInset = insets.getSystemWindowInsetTop();
 
-           ViewGroup.MarginLayoutParams webParams =
-        (ViewGroup.MarginLayoutParams) webView.getLayoutParams(); 
-            
-            FrameLayout.LayoutParams splashParams =
-                    (FrameLayout.LayoutParams) splashView.getLayoutParams();
-            splashParams.topMargin = topInset;
-            splashView.setLayoutParams(splashParams);
+    FrameLayout.LayoutParams refreshParams =
+            (FrameLayout.LayoutParams) swipeRefreshLayout.getLayoutParams();
+    refreshParams.topMargin = topInset;
+    swipeRefreshLayout.setLayoutParams(refreshParams);
 
-            return insets;
-        });
-        root.requestApplyInsets();
+    FrameLayout.LayoutParams splashParams =
+            (FrameLayout.LayoutParams) splashView.getLayoutParams();
+    splashParams.topMargin = topInset;
+    splashView.setLayoutParams(splashParams);
+
+    return insets;
+});
+
+root.requestApplyInsets();
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setLoadWithOverviewMode(true);
