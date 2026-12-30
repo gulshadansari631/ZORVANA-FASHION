@@ -124,22 +124,63 @@ private void applyAndroidHomeDesign(WebView view) {
             background: linear-gradient(135deg,#5120c9,#32108d) !important;
             border: none !important;
         }
+.head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 12px 9px !important;
+    width: 100% !important;
+}
 
-        .head {
-            background: transparent !important;
-            padding: 16px 12px !important;
-        }
+.menu-btn {
+    flex: 0 0 26px !important;
+    padding: 0 !important;
+    font-size: 21px !important;
+}
 
-        .menu-btn, .logo, .logo small,
-        .head-actions button {
-            color: white !important;
-        }
+.logo {
+    flex: 0 0 auto !important;
+    font-size: 16px !important;
+}
 
-        .search {
-            background: white !important;
-            border-radius: 14px !important;
-        }
+.logo small {
+    font-size: 8px !important;
+    letter-spacing: 2px !important;
+}
 
+.search {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    display: flex !important;
+    background: white !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+}
+
+.search input {
+    flex: 1 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    padding: 10px 7px !important;
+    font-size: 14px !important;
+}
+
+.search button {
+    flex: 0 0 38px !important;
+    padding: 0 5px !important;
+    font-size: 27px !important;
+}
+
+.head-actions {
+    flex: 0 0 auto !important;
+    gap: 3px !important;
+}
+
+.head-actions button {
+    min-width: 29px !important;
+    font-size: 23px !important;
+}
         .categories {
             display: flex !important;
             background: white !important;
@@ -334,27 +375,32 @@ private void applyAndroidHomeDesign(WebView view) {
         + "if(e.key==='Enter'){e.preventDefault();window.searchProducts();}"
         + "};"
         + "}"
-        + "function fixSections(){"
-        + "var service=document.querySelector('.service-strip');"
+               + "function fixSections(){"
         + "var cats=document.querySelector('.quick-cats');"
-        + "if(service&&cats){"
-        + "cats.parentNode.insertBefore(service,cats);"
-        + "service.style.display='grid';"
-        + "}"
+        + "var service=document.querySelector('.service-strip');"
+        + "var shop=document.getElementById('shop');"
         + "if(cats){"
+        + "cats.style.setProperty('display','grid','important');"
+        + "cats.style.setProperty('visibility','visible','important');"
         + "var heading=document.getElementById('zvCategoryHeading');"
         + "if(!heading){"
         + "heading=document.createElement('h2');"
         + "heading.id='zvCategoryHeading';"
         + "heading.textContent='Shop by Category';"
+        + "}"
+        + "if(cats.parentNode && heading.nextElementSibling!==cats){"
         + "cats.parentNode.insertBefore(heading,cats);"
         + "}"
-        + "heading.style.display='block';"
-        + "cats.style.display='grid';"
+        + "}"
+        + "if(service){"
+        + "service.style.setProperty('display','grid','important');"
+        + "service.style.setProperty('visibility','visible','important');"
+        + "service.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');"
+        + "if(cats && cats.parentNode){"
+        + "cats.parentNode.insertBefore(service,cats);"
         + "}"
         + "}"
-        + "fixSearch();"
-        + "fixSections();"
+        + "}"
         + "setTimeout(fixSearch,500);"
         + "setTimeout(fixSections,500);"
         + "setTimeout(fixSections,1500);"
