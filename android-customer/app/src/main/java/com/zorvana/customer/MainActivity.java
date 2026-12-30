@@ -480,7 +480,7 @@ private void applyAndroidHomeDesign(WebView view) {
         }
         })();
         """;
-
+view.evaluateJavascript("document.querySelector('.topbar').style.display='none';", null);
     view.evaluateJavascript(searchScreen, null);
 }
 
