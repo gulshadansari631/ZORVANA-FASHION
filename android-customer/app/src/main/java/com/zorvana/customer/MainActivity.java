@@ -19,6 +19,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebResourceRequest;
 import android.webkit.ValueCallback;
 import android.widget.FrameLayout;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
