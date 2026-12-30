@@ -444,7 +444,9 @@ private void applyAndroidHomeDesign(WebView view) {
         """;
 
     view.evaluateJavascript(searchScreen, null);
-    private void hideSplash() {
+}
+
+private void hideSplash() {
         if (splashView != null &&
                 splashView.getVisibility() == View.VISIBLE) {
             splashView.animate()
