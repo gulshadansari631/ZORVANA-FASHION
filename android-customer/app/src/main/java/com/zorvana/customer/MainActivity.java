@@ -354,9 +354,11 @@ private void applyAndroidHomeDesign(WebView view) {
           function showResults(){
             var list=(typeof allProducts!=='undefined'&&Array.isArray(allProducts))?allProducts:[];
             var items=list.filter(function(p){
-              return [p.name,p.category,p.product_type,p.description]
-                .map(function(v){return String(v||'').toLowerCase();})
-                .join(' ').includes(q);
+                            return [p.name,p.category,p.product_type,p.description]
+                .some(function(v){
+                  return String(v||'').toLowerCase().split(/[^a-z0-9]+/)
+                    .some(function(word){return word.startsWith(q);});
+                });
             });
 
             var title=document.getElementById('sectionTitle');
