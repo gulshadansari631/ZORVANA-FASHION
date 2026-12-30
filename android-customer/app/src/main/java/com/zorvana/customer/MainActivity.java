@@ -554,6 +554,13 @@ root.addView(swipeRefreshLayout,
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
+        swipeRefreshLayout.setColorSchemeColors(
+        Color.rgb(81, 32, 201));
+
+swipeRefreshLayout.setOnRefreshListener(() -> {
+    isRefreshing = true;
+    webView.reload();
+});
         settings.setSupportMultipleWindows(false);
 
         webView.setBackgroundColor(Color.BLACK);
