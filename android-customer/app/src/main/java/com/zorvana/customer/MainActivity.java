@@ -343,7 +343,42 @@ private void applyAndroidHomeDesign(WebView view) {
         String searchScreen = """
         (function(){
         if(document.getElementById('zvSearchScreen'))return;
+        window.searchProducts=function(){
+          var original=document.getElementById('searchInput');
+          var q=String(original?original.value:'').trim().toLowerCase();
+          if(!q)return;
 
+          function showResults(){
+            var list=(typeof allProducts!=='undefined'&&Array.isArray(allProducts))?allProducts:[];
+            var items=list.filter(function(p){
+              return [p.name,p.category,p.product_type,p.description]
+                .map(function(v){return String(v||'').toLowerCase();})
+                .join(' ').includes(q);
+            });
+
+            var title=document.getElementById('sectionTitle');
+            if(title)title.textContent='Search Results';
+
+            if(typeof renderGrid==='function'){
+              renderGrid('productGrid',items,'No matching products found.');
+            }
+
+            document.querySelectorAll('.home-section').forEach(function(s){
+              s.style.display='none';
+            });
+
+            var shop=document.getElementById('shop');
+            if(shop)shop.scrollIntoView({behavior:'smooth'});
+
+            if(typeof setNav==='function')setNav('search');
+          }
+
+          if(typeof allProducts!=='undefined'&&Array.isArray(allProducts)&&allProducts.length){
+            showResults();
+          }else if(typeof loadProducts==='function'){
+            loadProducts().then(showResults);
+          }
+        };
         var screen=document.createElement('div');
         screen.id='zvSearchScreen';
         screen.style.cssText='display:none;position:fixed;inset:0;z-index:999999;background:white;flex-direction:column;font-family:Arial;';
