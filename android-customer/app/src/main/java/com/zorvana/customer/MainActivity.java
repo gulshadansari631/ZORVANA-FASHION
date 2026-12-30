@@ -397,17 +397,7 @@ private void applyAndroidHomeDesign(WebView view) {
         + "service.style.setProperty('visibility','visible','important');"
         + "service.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');"
         + "if(cats && cats.parentNode){"
-        + "cats.parentNode.insertBefore(service,cats);"
-        + "}"
-        + "}"
-        + "}"
-        + "setTimeout(fixSearch,500);"
-        + "setTimeout(fixSections,500);"
-        + "setTimeout(fixSections,1500);"
-        + "})();";
-    view.evaluateJavascript(script, null);
-view.evaluateJavascript(searchFix, null);
-}
+        
 
 
     private void hideSplash() {
