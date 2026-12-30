@@ -509,12 +509,19 @@ private void hideSplash() {
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
 
-        webView = new WebView(this);
+        swipeRefreshLayout = new SwipeRefreshLayout(this);
 
-        root.addView(webView, new FrameLayout.LayoutParams(
+webView = new WebView(this);
+
+swipeRefreshLayout.addView(webView,
+        new SwipeRefreshLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
+root.addView(swipeRefreshLayout,
+        new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
         splashView = createSplashView();
 
         root.addView(splashView, new FrameLayout.LayoutParams(
