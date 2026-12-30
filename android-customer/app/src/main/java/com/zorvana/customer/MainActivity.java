@@ -587,18 +587,22 @@ swipeRefreshLayout.setOnRefreshListener(() -> {
             public void onPageFinished(WebView view, String url) {
                 hideSplash();
                 applyAndroidHomeDesign(view);
+                swipeRefreshLayout.setRefreshing(false);
+isRefreshing = false;
             }
 
-            @Override
-            public void onReceivedError(
-                    WebView view,
-                    WebResourceRequest request,
-                    android.webkit.WebResourceError error) {
+@Override
+public void onReceivedError(
+        WebView view,
+        WebResourceRequest request,
+        android.webkit.WebResourceError error) {
 
-                if (request.isForMainFrame()) {
-                    hideSplash();
-                }
-            }
+    if (request.isForMainFrame()) {
+        hideSplash();
+        swipeRefreshLayout.setRefreshing(false);
+        isRefreshing = false;
+    }
+}            
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
